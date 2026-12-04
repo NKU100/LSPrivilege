@@ -17,6 +17,27 @@ using namespace lsprivilege;
 int32_t main(void) {
     static_assert(route::select_stack::compact_prio_word(true, 140) == 0x8c00000003ULL);
     static_assert(route::select_stack::compact_prio_word(false, 140) == 140ULL);
+    static_assert([] {
+        constexpr memory::WriteRequest request = memory::WriteRequest::make(
+            0xffffff8000123000ULL, memory::WriteMode::Zero, true);
+        constexpr auto words = route::select_stack::compact_waiter_entry_words(
+            request, 0xffffff8000122ff8ULL, 0);
+        return words.tree_parent_color == 0 && words.tree_right == 0 &&
+               words.tree_left == 0 &&
+               words.pi_parent_color == 0xffffff8000122ff8ULL &&
+               words.pi_right == 0 && words.pi_left == 0;
+    }());
+    static_assert([] {
+        constexpr memory::WriteRequest request = memory::WriteRequest::make(
+            0xffffff8000123000ULL, memory::WriteMode::Zero, false);
+        constexpr uintptr_t replacement = 0xffffff8800000100ULL;
+        constexpr auto words = route::select_stack::compact_waiter_entry_words(
+            request, 0xffffff8000122ff8ULL, replacement);
+        return words.tree_parent_color == replacement && words.tree_right == 0 &&
+               words.tree_left == request.target &&
+               words.pi_parent_color == replacement && words.pi_right == 0 &&
+               words.pi_left == request.target;
+    }());
 
     lsprivilege::race::PiRace race;
     assert(race.reset(0, 0, 1));

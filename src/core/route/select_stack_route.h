@@ -18,6 +18,42 @@
 #endif
 
 namespace lsprivilege::route::select_stack {
+    struct CompactWaiterEntryWords final {
+        uint64_t tree_parent_color;
+        uint64_t tree_right;
+        uint64_t tree_left;
+        uint64_t pi_parent_color;
+        uint64_t pi_right;
+        uint64_t pi_left;
+    };
+
+    /* Value writes use a non-zero replacement parent on both RB nodes. Zero
+     * writes must leave the lock tree childless and put target-8 only on the
+     * PI waiter node, otherwise dequeueing the fake lock waiter makes the
+     * target look like another waiter. */
+    constexpr CompactWaiterEntryWords compact_waiter_entry_words(
+        const lsprivilege::memory::WriteRequest &request,
+        uintptr_t fake_parent, uintptr_t fake_right) noexcept {
+        if (request.preserve_child) {
+            return {
+                .tree_parent_color = fake_right,
+                .tree_right = 0,
+                .tree_left = request.target,
+                .pi_parent_color = fake_right,
+                .pi_right = 0,
+                .pi_left = request.target,
+            };
+        }
+        return {
+            .tree_parent_color = 0,
+            .tree_right = 0,
+            .tree_left = 0,
+            .pi_parent_color = fake_parent,
+            .pi_right = 0,
+            .pi_left = 0,
+        };
+    }
+
     /* Word 10 lands on waiter offset 0x40. Split waiters pack wake_state and
      * prio there. Flat waiters carry prio alone. */
     constexpr uint64_t compact_prio_word(bool split_waiter, int32_t prio) noexcept {
