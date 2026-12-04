@@ -33,6 +33,7 @@ CXX_SRCS := \
   core/route/select_stack_route.cpp \
   core/route/multicast_waiter_route.cpp \
   core/memory/payload_builder.cpp \
+  core/kernelsnitch/cpu_affinity.cpp \
   core/session/runtime_config.cpp \
   core/profile/binary.cpp \
   core/support/util.cpp \
@@ -65,7 +66,8 @@ COMMON_FLAGS := -O2 -flto -Wall -Wextra -Wconversion -Wsign-conversion \
   -Icore -DTARGET_CONFIG_H=\"$(TARGET_CONFIG)\"
 CFLAGS := $(COMMON_FLAGS) -std=gnu11
 CXXFLAGS := $(COMMON_FLAGS) -std=c++23 -fno-rtti
-LDFLAGS := -fPIE -pie -pthread -flto -static-libstdc++
+LDFLAGS := -fPIE -pie -pthread -flto -static-libstdc++ \
+  -Wl,--wrap=sched_setaffinity
 
 HOST_CC ?= cc
 HOST_CXX ?= c++
@@ -130,6 +132,7 @@ NATIVE_HOST_TESTS := \
   tcp_zerocopy_route_test select_stack_route_test \
   target_constants_test native_resource_test \
   profile_binary_test futex_hash_test number_parse_test \
+  cpu_affinity_test \
   runtime_paths_test handoff_probe_test victim_context_test \
   run_state_test address_space_test cpp_link_probe_test
 
@@ -155,6 +158,7 @@ HOST_ATTACK_DATAFLOW_SOURCES := \
   core/session/root_child_frontend.cpp \
   core/session/exploit_session.cpp \
   core/session/zygote_handoff.cpp \
+  core/kernelsnitch/cpu_affinity.cpp \
   core/session/runtime_config.cpp \
   core/memory/heap_context.cpp \
   core/memory/address_space.cpp \
@@ -260,6 +264,14 @@ $(HOST_BUILD_DIR)/heap_context_test: core/tests/heap_context_test.cpp core/memor
 $(HOST_BUILD_DIR)/kernelsnitch_scan_bounds_test: core/tests/kernelsnitch_scan_bounds_test.cpp core/kernelsnitch/scan_bounds.h
 	@mkdir -p $(HOST_BUILD_DIR)
 	$(HOST_CXX) $(HOST_CXXFLAGS) -Icore $< -o $@
+
+$(HOST_BUILD_DIR)/cpu_affinity_test: core/tests/cpu_affinity_test.cpp \
+  core/kernelsnitch/cpu_affinity.cpp core/kernelsnitch/utils.h \
+  core/tests/host/glue_stub.cpp
+	@mkdir -p $(HOST_BUILD_DIR)
+	$(HOST_CXX) $(HOST_CXXFLAGS) -Icore/tests/host/include -Icore \
+	  core/tests/cpu_affinity_test.cpp core/kernelsnitch/cpu_affinity.cpp \
+	  core/tests/host/glue_stub.cpp -pthread -o $@
 
 $(HOST_BUILD_DIR)/route_controller_test: core/tests/route_controller_test.cpp core/route/route_controller.cpp core/support/native_resource.cpp core/support/native_resource.hpp
 	@mkdir -p $(HOST_BUILD_DIR)

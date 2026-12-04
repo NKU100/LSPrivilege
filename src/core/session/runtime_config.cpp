@@ -14,17 +14,6 @@ static void runtime_config_init_cpus(config::RuntimeConfig *config) {
         config->main_cpu = 0;
         config->consumer_cpu = 1;
     }
-
-    cpu_set_t allowed;
-    /* both CPU ids are range-checked against CPU_SETSIZE by init_cpus */
-    if (sched_getaffinity(0, sizeof(allowed), &allowed) == 0 &&
-        (!CPU_ISSET(config->main_cpu, &allowed) || // NOLINT(clang-analyzer-security.ArrayBound)
-         !CPU_ISSET(config->consumer_cpu, &allowed))) { // NOLINT(clang-analyzer-security.ArrayBound)
-        pr_warning("cores %d/%d not in allowed cpuset; falling back to 0/1\n",
-                   config->main_cpu, config->consumer_cpu);
-        config->main_cpu = 0;
-        config->consumer_cpu = 1;
-    }
 }
 
 static int32_t runtime_config_validate_cpus(config::RuntimeConfig *config) {
@@ -38,14 +27,8 @@ static int32_t runtime_config_validate_cpus(config::RuntimeConfig *config) {
                    config->main_cpu, config->consumer_cpu);
         return -1;
     }
-    cpu_set_t allowed;
-    if (sched_getaffinity(0, sizeof(allowed), &allowed) == 0 &&
-        (!CPU_ISSET(config->main_cpu, &allowed) || // NOLINT(clang-analyzer-security.ArrayBound)
-         !CPU_ISSET(config->consumer_cpu, &allowed))) { // NOLINT(clang-analyzer-security.ArrayBound)
-        pr_warning("profile cores %d/%d not in allowed cpuset\n",
-                   config->main_cpu, config->consumer_cpu);
-        return -1;
-    }
+    /* A process can move between cpusets during the exploit. pin_to_core()
+     * resolves these preferences against the current cgroup mask at use time. */
     return 0;
 }
 

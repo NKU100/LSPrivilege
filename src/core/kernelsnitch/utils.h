@@ -141,6 +141,9 @@
 /* CPP02 review: SYSCHK is log-and-continue (it reports the error and returns
  * -1); callers have no better recovery than proceeding, so the form is kept. */
 namespace lsprivilege::kernel {
+    [[nodiscard]] int32_t cpu_for_ordinal(const cpu_set_t &allowed,
+                                          size_t ordinal) noexcept;
+
     static inline void pin_to_core(size_t core) {
         cpu_set_t cpuset;
         CPU_ZERO(&cpuset);
