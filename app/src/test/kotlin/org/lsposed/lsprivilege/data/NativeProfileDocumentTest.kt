@@ -127,14 +127,17 @@ class NativeProfileDocumentTest {
             mapOf(
                 "mcast.waiter_off" to 264L,
                 "mcast.buffer_size" to 0L, // provided 0 must still appear
+                "waiter_prio_off" to 0x40L,
             ),
         ).toBinary()
         val route = entriesOf(bytes, "route.multicast_waiter")
         assertEquals(listOf("waiter_off", "buffer_size"), route.map { it.first })
         assertEquals(264L, route.toMap()["waiter_off"])
         assertEquals(0L, route.toMap()["buffer_size"])
-        /* Nothing in `kernel` was provided, so the section is absent. */
-        assertTrue(entriesOf(bytes, "kernel").isEmpty())
+        assertEquals(
+            listOf("waiter_prio_off" to 0x40L),
+            entriesOf(bytes, "kernel"),
+        )
 
         val decoded = NativeProfileDocument.fromBinary(bytes)!!
         val geometry = (decoded.routeConfig as MulticastConfig).geometry
@@ -142,6 +145,7 @@ class NativeProfileDocumentTest {
         assertEquals(0u, geometry.bufferSize)
         assertNull(decoded.kernelPhysLoad)
         assertNull(decoded.compactWaiter)
+        assertEquals(0x40u, decoded.waiterPrioOff)
     }
 
     @Test
@@ -150,6 +154,19 @@ class NativeProfileDocumentTest {
         assertEquals(-2L, entriesOf(bytes, "route.select_stack").toMap()["waiter_shift"]!!)
         val decoded = NativeProfileDocument.fromBinary(bytes)!!
         assertEquals(-2, (decoded.routeConfig as SelectConfig).waiterShift)
+    }
+
+    @Test
+    fun `select stack carries the flat waiter flag on the wire`() {
+        val bytes = doc(
+            "select_stack",
+            mapOf("pselect_waiter_shift" to -2L, "compact_waiter" to 1L),
+        ).toBinary()
+        val entries = entriesOf(bytes, "route.select_stack").toMap()
+        assertEquals(-2L, entries["waiter_shift"])
+        assertEquals(1L, entries["compact_waiter"])
+        val decoded = NativeProfileDocument.fromBinary(bytes)!!
+        assertEquals(1u.toUByte(), (decoded.routeConfig as SelectConfig).compactWaiter)
     }
 
     @Test

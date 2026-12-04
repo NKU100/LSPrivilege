@@ -77,6 +77,7 @@ selection or an explicit imported/override value).
 release = "6.6.77-android15-8-gca30f3b4bef6-abogki440974771-4k"
 schema_version = 1
 kernel_major = 6
+waiter_prio_off = 68
 route {
   select_stack { waiter_shift = -2 }
 }
@@ -135,6 +136,7 @@ route { multicast_waiter { waiter_off = 96, buffer_size = 264 } }
 | `kernel_major` ∈ {5,6}, `cred.copy_size`, `cred.caps_count`, and the credential-template bounds | required | required | required |
 | `route.tcp_zerocopy.compact_waiter` / `route.multicast_waiter.compact_waiter` | required | | required |
 | `route.select_stack.waiter_shift` | | required (0 is valid) | |
+| `route.select_stack.compact_waiter` when `waiter_prio_off = 64` | | required | |
 | `route.multicast_waiter.waiter_off` (>0), `route.multicast_waiter.buffer_size`, `route.multicast_waiter.task_offset`, `route.multicast_waiter.lock_offset`, `offset.empty_zero_page`, `kernelsnitch.mm_struct_sz`, `cred.ref_count` (>0) | | | required |
 
 Credential-template bounds (general): `cred.usage_offset + 4 ≤ cred.copy_size`;
@@ -187,6 +189,7 @@ addresses into runtime addresses.
 | `offset.slide_nfulnl_logger` / `offset.slide_boot_id` / `offset.slide_loggers_0_1` | KASLR slide anchors |
 | `kernel_phys_load` | Kernel physical load address (0 falls back to the SoC formula) |
 | `kernel_phys_offset` | DRAM base / linear-map `PHYS_OFFSET` used for image→direct-map translation (default: compiled `P0_PHYS_OFFSET = 0x80000000`). Set it for devices whose DRAM base differs (e.g. MTK `0x40000000`). A `boot.img` alone cannot supply it; take it from `/proc/iomem` (the extractor accepts `--iomem`, or a MediaTek `vendor_boot.img`) |
+| `waiter_prio_off` | Byte offset of `prio` in the compact waiter. A flat 5.10 waiter uses `64` (`0x40`). Omit it or use `68` (`0x44`) for the split layout with `wake_state` |
 | `recommend_shizuku` | Whether this kernel recommends the Shizuku path (0/1, default 0 when omitted; advisory only). It is not shown in any editor: for recommended kernels the app **turns the home-screen "Run via Shizuku" switch on at every start**. You can turn it off for the session, and once off the app stops requiring Shizuku for that session |
 | `recommend_zygote` | Whether this kernel recommends the zygote handoff (0/1, default 0 when omitted; advisory only). It may be `1` together with `recommend_shizuku`; the two recommendations have no priority. It is not shown in any editor: for recommended kernels the app **turns the home-screen "Zygote handoff" switch on at every start**. You can turn it off for the session. The recommendation only seeds the switch; the actual switch value is carried as runtime `meta.zygote_enabled` |
 
@@ -195,6 +198,7 @@ addresses into runtime addresses.
 | Field | Meaning |
 |---|---|
 | `route.select_stack.waiter_shift` | Relative shift of the select-route waiter on the stack (0 is valid); under a fallback declaration this is `fallback.route.select_stack.waiter_shift` |
+| `route.select_stack.compact_waiter` | Compact word-table flag for select-stack. It must be `1` when `waiter_prio_off = 64` |
 | `route.tcp_zerocopy.compact_waiter` | Compact-waiter layout flag for the tcp route; the multicast branch needs it too (`route.multicast_waiter.compact_waiter`) |
 
 ### 4.5 multicast_waiter route fields (`route.multicast_waiter`)

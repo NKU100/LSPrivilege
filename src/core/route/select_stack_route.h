@@ -18,6 +18,13 @@
 #endif
 
 namespace lsprivilege::route::select_stack {
+    /* Word 10 lands on waiter offset 0x40. Split waiters pack wake_state and
+     * prio there. Flat waiters carry prio alone. */
+    constexpr uint64_t compact_prio_word(bool split_waiter, int32_t prio) noexcept {
+        return split_waiter ? ((static_cast<uint64_t>(prio) << 32) | 3)
+                            : static_cast<uint64_t>(prio);
+    }
+
     /* Bit-access wrapper for one fd_set; syscall boundaries still receive the raw
  * fd_set so the kernel ABI layout stays untouched. */
     class FdSet final {

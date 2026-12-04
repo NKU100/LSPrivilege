@@ -106,6 +106,7 @@ int32_t main(void) {
     values.misc.compact_waiter = 1;
     values.misc.kernelsnitch_collisions = 4;
     values.misc.mm_struct_sz = 0x400;
+    values.misc.waiter_prio_off = 0x40;
     values.execution.w1_attempts = 15;
     values.execution.race_route_done_timeout_ms = 300000;
     values.execution.handoff_enforce_poll_interval_ms = 100;
@@ -130,6 +131,7 @@ int32_t main(void) {
     assert(parsed.misc.compact_waiter.value_or(0) == 1);
     assert(parsed.misc.kernelsnitch_collisions.value_or(0) == 4);
     assert(parsed.misc.mm_struct_sz.value_or(0) == 0x400);
+    assert(parsed.misc.waiter_prio_off.value_or(0) == 0x40);
     assert(parsed.execution.w1_attempts == 15);
     assert(parsed.execution.race_route_done_timeout_ms == 300000);
     assert(parsed.execution.handoff_enforce_poll_interval_ms == 100);
@@ -145,12 +147,15 @@ int32_t main(void) {
         strict.geometry.pselect_waiter_shift = 0;
         strict.misc.kernel_phys_load = 0;
         strict.misc.mm_struct_sz = 0;
+        strict.misc.waiter_prio_off = 0;
         assert(round_trip(strict, &parsed, release, sizeof(release)) == 0);
         assert(parsed.geometry.pselect_waiter_shift.has_value() &&
                *parsed.geometry.pselect_waiter_shift == 0);
         assert(parsed.misc.kernel_phys_load.has_value() &&
                *parsed.misc.kernel_phys_load == 0);
         assert(parsed.misc.mm_struct_sz.has_value() && *parsed.misc.mm_struct_sz == 0);
+        assert(parsed.misc.waiter_prio_off.has_value() &&
+               *parsed.misc.waiter_prio_off == 0);
 
         /* The same for the multicast route's own section. */
         profile::kernel_offsets mstrict = {};
@@ -177,6 +182,7 @@ int32_t main(void) {
         assert(round_trip(absent, &parsed, release, sizeof(release)) == 0);
         assert(!parsed.geometry.mcast_waiter_off.has_value());
         assert(!parsed.misc.mm_struct_sz.has_value());
+        assert(!parsed.misc.waiter_prio_off.has_value());
         assert(parsed.geometry.mcast_buffer_size.value_or(0) == 264);
     }
 

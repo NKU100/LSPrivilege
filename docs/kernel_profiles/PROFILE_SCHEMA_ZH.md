@@ -65,6 +65,7 @@ filesDir/offsets.conf                     解析/导入的偏移（imported，HO
 release = "6.6.77-android15-8-gca30f3b4bef6-abogki440974771-4k"
 schema_version = 1
 kernel_major = 6
+waiter_prio_off = 68
 route {
   select_stack { waiter_shift = -2 }
 }
@@ -120,6 +121,7 @@ route { multicast_waiter { waiter_off = 96, buffer_size = 264 } }
 | `kernel_major` ∈ {5,6}、`cred.copy_size`、`cred.caps_count` 及凭据模板边界 | 必填 | 必填 | 必填 |
 | `route.tcp_zerocopy.compact_waiter` / `route.multicast_waiter.compact_waiter` | 必填 | | 必填 |
 | `route.select_stack.waiter_shift` | | 必填（0 合法） | |
+| `waiter_prio_off = 64` 时的 `route.select_stack.compact_waiter` | | 必填 | |
 | `route.multicast_waiter.waiter_off`（>0）、`route.multicast_waiter.buffer_size`、`route.multicast_waiter.task_offset`、`route.multicast_waiter.lock_offset`、`offset.empty_zero_page`、`kernelsnitch.mm_struct_sz`、`cred.ref_count`（>0） | | | 必填 |
 
 凭据模板边界（通用）：`cred.usage_offset + 4 ≤ cred.copy_size`；
@@ -169,6 +171,7 @@ route { multicast_waiter { waiter_off = 96, buffer_size = 264 } }
 | `offset.slide_nfulnl_logger` / `offset.slide_boot_id` / `offset.slide_loggers_0_1` | 地址滑移（KASLR）定位点 |
 | `kernel_phys_load` | 内核物理加载地址（0 时按 SoC 公式回退） |
 | `kernel_phys_offset` | DRAM 基址 / linear-map `PHYS_OFFSET`，用于 image→direct-map 换算（缺省用编译期 `P0_PHYS_OFFSET = 0x80000000`）。DRAM 基址不同的设备需填写（如 MTK `0x40000000`）。仅凭 `boot.img` 无法取得，取自 `/proc/iomem`（提取器可用 `--iomem`，或 MediaTek 的 `vendor_boot.img`） |
+| `waiter_prio_off` | compact waiter 内 `prio` 的字节偏移。5.10 flat waiter 使用 `64`（`0x40`）；split 布局省略或写 `68`（`0x44`） |
 | `recommend_shizuku` | 该内核是否建议走 Shizuku（0/1，省略时为 0；仅提示不强制）。不在任何编辑器中显示：推荐内核在**每次启动时自动打开**主页“Run via Shizuku”开关，会话内可手动关闭，关闭后本次会话不再要求 Shizuku |
 | `recommend_zygote` | 该内核是否建议使用 Zygote 交接（0/1，省略时为 0；仅提示不强制）。可以和 `recommend_shizuku` 同时为 1，两者没有优先级。不在任何编辑器中显示：推荐内核在**每次启动时自动打开**主页“Zygote 交接”开关，会话内可手动关闭。该字段只负责推荐，当前开关值通过运行时 `meta.zygote_enabled` 传给 native |
 
@@ -177,6 +180,7 @@ route { multicast_waiter { waiter_off = 96, buffer_size = 264 } }
 | 字段 | 含义 |
 |---|---|
 | `route.select_stack.waiter_shift` | select 路由 waiter 在栈上的相对位移（0 合法）；回退声明下对应 `fallback.route.select_stack.waiter_shift` |
+| `route.select_stack.compact_waiter` | select-stack 的紧凑字表标记；`waiter_prio_off = 64` 时必须为 `1` |
 | `route.tcp_zerocopy.compact_waiter` | tcp 路由的紧凑 waiter 布局标记；multicast 分支下同样需要（`route.multicast_waiter.compact_waiter`） |
 
 ### 4.5 multicast_waiter 路由字段（`route.multicast_waiter`）

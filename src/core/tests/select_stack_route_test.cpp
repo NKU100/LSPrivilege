@@ -15,6 +15,9 @@ using namespace lsprivilege;
 
 
 int32_t main(void) {
+    static_assert(route::select_stack::compact_prio_word(true, 140) == 0x8c00000003ULL);
+    static_assert(route::select_stack::compact_prio_word(false, 140) == 140ULL);
+
     lsprivilege::race::PiRace race;
     assert(race.reset(0, 0, 1));
     lsprivilege::memory::WriteRequest request{};

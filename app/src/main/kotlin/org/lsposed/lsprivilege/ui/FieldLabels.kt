@@ -11,6 +11,8 @@ internal fun fieldLabel(path: String, fallback: String): String =
 
 private fun fieldLabelRes(path: String): Int? = when (path) {
     "route.multicast_waiter.compact_waiter" -> R.string.field_compact_waiter
+    "route.select_stack.compact_waiter" -> R.string.field_compact_waiter
+    "fallback.route.select_stack.compact_waiter" -> R.string.field_compact_waiter
     "fallback.to" -> R.string.field_fallback_to
     "route.tcp_zerocopy.compact_waiter" -> R.string.field_compact_waiter
     "fallback.route.tcp_zerocopy.compact_waiter" -> R.string.field_compact_waiter
@@ -64,6 +66,7 @@ private fun fieldLabelRes(path: String): Int? = when (path) {
     "kernelsnitch.mm_struct_sz" -> R.string.field_mm_struct_sz
     "kernel_phys_load" -> R.string.field_kernel_phys_load
     "kernel_phys_offset" -> R.string.field_kernel_phys_offset
+    "waiter_prio_off" -> R.string.field_waiter_prio_off
     "route.multicast_waiter.buffer_size" -> R.string.field_mcast_buffer_size
     "fallback.route.multicast_waiter.buffer_size" -> R.string.field_mcast_buffer_size
     "route.multicast_waiter.lock_offset" -> R.string.field_mcast_lock_offset

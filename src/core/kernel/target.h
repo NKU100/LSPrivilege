@@ -73,6 +73,7 @@ namespace lsprivilege::kernel {
     inline constexpr int32_t PSELECT_WAITER_WORD_SHIFT = -2;
 
     /* Fake waiter and task layouts. */
+    inline constexpr int32_t FAKE_WAITER_PRIO_OFF_SPLIT = 0x44;
     inline constexpr int32_t FAKE_WAITER_TREE_PRIO_OFF = 0x18;
     inline constexpr int32_t FAKE_WAITER_TREE_DEADLINE_OFF = 0x20;
     inline constexpr int32_t FAKE_WAITER_PI_TREE_ENTRY_OFF = 0x28;
