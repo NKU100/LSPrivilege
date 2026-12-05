@@ -1,6 +1,7 @@
 package org.lsposed.lsprivilege.data
 
 import android.app.Application
+import org.lsposed.lsprivilege.domain.model.CpuPair
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -234,6 +235,30 @@ class UserProfileStoreTest {
             store.save("rec.json", """[{"release": "r", "recommend_zygote": 1}]""")
             assertTrue(store.recommendsZygote("r"))
             assertFalse(store.recommendsZygote("other"))
+        }
+    }
+
+    @Test
+    fun `cpu recommendation comes from the loaded document`() {
+        withStore { store ->
+            store.save(
+                "recommended.conf",
+                """
+                    release = "recommended-release"
+                    execution {
+                      recommended_cpus {
+                        main = 6
+                        consumer = 7
+                      }
+                    }
+                """.trimIndent(),
+            )
+
+            assertEquals(
+                CpuPair(primary = 6, consumer = 7),
+                store.recommendedCpuPair("recommended-release", "recommended.conf"),
+            )
+            assertNull(store.recommendedCpuPair("recommended-release", null))
         }
     }
 
