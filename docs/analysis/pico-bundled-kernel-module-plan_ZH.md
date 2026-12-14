@@ -2,8 +2,11 @@
 
 # PICO 4 Ultra 一键 root 内核模块打包计划（2026-12-11）
 
-状态：实现完成。2026-12-12 CR 加固后的当前 APK 冷启动门禁已通过。
-KernelSU 侧配套产物和 LSPrivilege direct/Zygote/Shizuku 模块路径均已于 2026-12-11 完成真机门禁。
+状态：实现完成。PICO profile 现已同时提供 KernelSU 与 APatch 两个候选。
+KernelSU direct/Zygote/Shizuku 路径已于 2026-12-11 完成真机门禁，并在
+2026-12-14 完成 signed release 门禁；APatch 候选已于 2026-12-15 通过冷启动
+加载、AndroidPatch 安装和重启持久化门禁，并在同日通过 signed release 629
+APK 的双 loader 冷启动门禁。
 
 ## 已确认决策
 
@@ -13,8 +16,9 @@ KernelSU 侧配套产物和 LSPrivilege direct/Zygote/Shizuku 模块路径均已
 - profile 使用布尔字段 `fallback_to_loader_default` 控制没有匹配候选时是否调用 loader 默认路径。
 - 该字段缺省为 `true`，保持 GKI 和现有 profile 的管理器默认行为。
 - 候选已经匹配但文件、大小或 SHA-256 无效时必须 fail closed，禁止静默回退。
-- 当前 PICO profile 只声明已安装的配套 KernelSU Manager 和其 `kernelsu` 候选。
-- loader 选择支持已实现的 `kernelsu` 与 `apatch` 路径。PICO profile 本身不发布 APatch 模块。
+- 当前 PICO profile 声明 `kernelsu` 与 `apatch` 两个运行时替代候选，一次运行只选择一个匹配候选。
+- 自动选择保持 `ManagerScanner` 顺序。同时安装两类 Manager 时默认选择 KernelSU 系候选，用户显式选择 APatch 时才使用 APatch 候选。
+- APatch 候选通过 `apd late-load --module` 加载固件专用 KernelPatch 模块。APatch Manager、`libapd.so` 和 AndroidPatch 用户态安装仍由用户管理。
 - profile 不校验 Manager 包名、Manager 证书或 daemon 摘要。
 - 配套组合指 Manager、daemon 和 KO 使用同一源码基线，KO 编译进目标 Manager 的证书大小与摘要，kernel 与 daemon UAPI 一致，并通过 Manager appid 门禁。
 - 证书身份只属于 KO 构建和门禁记录，不进入 profile，也不由 LSPrivilege 在运行时预校验。
@@ -56,13 +60,33 @@ KernelSU 侧配套产物和 LSPrivilege direct/Zygote/Shizuku 模块路径均已
   `c29bf76aefec1ef5a10a7e79add7e2b30a3cfc384380cc1a9e4949f0235b08a6`。
   该 APK 在 boot ID `e34c620c-f99f-4b20-ae00-be919d942dba` 上通过推荐值驱动
   Zygote、APK 内 KO staging、KernelSU late-load 和非法 override 恢复门禁。
+- PICO profile 现新增 `apatch` 候选，使用
+  `kernel_modules/apatch/android12-5.10-pico-ab176.ko`，SHA-256 为
+  `9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5`，
+  大小为 `178496` 字节。该模块直接由 KernelPatch `0.14.0`
+  （`48c21d793958d9f026c85ef815283718fc5cacdd`）使用 PICO `5.15.8.U`
+  内核头文件和配置构建。
+- 官方 APatch `11307` 自带的 KernelPatch KO 按不同 `task_struct.cred` 偏移
+  （`0x780`，PICO 为 `0x880`）构建。APatch Manager 与 `libapd.so` 保持不变，
+  由 LSPrivilege 通过官方 `apd late-load --module` 接口提供固件专用 KO。
+- APatch `11307`（`me.bmax.apatch`，package UID `10125`）在冷启动上完成自定义
+  KO 一键加载，验证 `SUPERCALL_HELLO`、`/system/bin/kp` uid 0、Manager crown
+  和 SELinux 恢复。AndroidPatch 通过 Manager 界面安装到 `/data/adb/ap`
+  （`apd 11307`，`su_path=/system/bin/su`）并在重启后保留。重启后 LSPrivilege
+  再次加载自定义 KO，`/system/bin/su` 返回 uid 0，SELinux 保持 `Enforcing`。
+- signed release `LSPrivilege-v1.2(629)-arm64-v8a-release.apk` 的 SHA-256 为
+  `8046113ded886267094d0d447f692420778d2fb2d7fb4b8dd36627f700da53a8`。
+  该 APK 通过了显式选择 APatch 的干净冷启动门禁（boot ID
+  `b5fb9cf6-822d-4790-a85c-f3068dffd322`）和双 Manager 已安装时的自动选择
+  冷启动门禁（boot ID `9ac68023-369a-4779-8233-a950ef6f1392`），自动模式
+  按 `ManagerScanner` 顺序选择了 KernelSU。
 - root script 只在 Kotlin 没有提供 daemon 时执行 Manager 发现。PICO 运行中以选中的 `libksud.so` 为权威，脚本记录 `manager source=selected`，没有进入发现回退。
 
 ## 目标与约束
 
-发布路径必须把已测试的 PICO KernelSU 模块打进 LSPrivilege APK。内置 profile 声明按 loader 区分的 APK asset 和模块身份。Kotlin 识别实际安装的管理器，从候选集中选择一个匹配项，校验 APK 资源，并把模块交给 native。
+发布路径必须把已测试的 PICO KernelSU 和 KernelPatch 模块打进 LSPrivilege APK。内置 profile 声明按 loader 区分的 APK asset 和模块身份。Kotlin 识别实际安装的管理器，从候选集中选择一个匹配项，校验 APK 资源，并把模块交给 native。
 
-当前 PICO 正常流程必须是一键操作。安装 LSPrivilege APK 和配套 KernelSU Manager 后，用户打开 LSPrivilege 并点击一次“执行”。流程在 W1 前完成 Manager、daemon、loader 和候选选择，随后完成 W1/W2、Zygote 交接、模块加载和 SELinux 恢复。
+当前 PICO 正常流程必须是一键操作。安装 LSPrivilege APK 和受支持的 root Manager 后，用户打开 LSPrivilege 并点击一次“执行”。流程在 W1 前完成 Manager、daemon、loader 和候选选择，随后完成 W1/W2、Zygote 交接、模块加载和 SELinux 恢复。
 
 模块传输不得假设 root 能读取应用私有路径。direct 和 Shizuku 两条路径都必须先把已校验模块变成 native 可打开的普通文件，再由 root child 在 handoff 窗口内创建 root-owned 临时文件。
 
@@ -74,7 +98,7 @@ KernelSU 侧配套产物和 LSPrivilege direct/Zygote/Shizuku 模块路径均已
 - 不打包第二份 `ksud` daemon。
 - 不在 profile 中校验 Manager 包名、证书或 daemon 摘要。
 - 不依赖 KernelSU PR #4054 已合入。
-- PICO 发布 profile 不增加 APatch 候选。现有 APatch daemon 路径参与 loader 选择与 fail-closed 校验。
+- 不打包或替换 APatch Manager、`libapd.so` 或 AndroidPatch 用户态文件。APatch 候选通过已安装 daemon 加载显式构建的 KernelPatch KO。
 - 不把 root 改成重启后仍然有效的永久状态。
 - 本批次不修改 KernelSU 或其 carrier APK。
 - 不把 PICO 资源提交到上游 PR。
@@ -99,6 +123,22 @@ PICO 首批要求设备安装配套 KernelSU Manager，并由该 Manager 提供 
 | Manager 内嵌 KO | `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`，422,208 字节 | 与当前加载模块一致 |
 | 历史组合 | KO `0ad81625…`、daemon `b9a56c49…`、Manager `95962b11…` | 不属于当前组合 |
 | LSPrivilege KO 候选 | `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`，422,208 字节 | direct/Zygote 与 Shizuku 冷启动门禁均已通过 |
+
+### APatch 候选
+
+APatch 路径使用官方 APatch Manager 和其已安装的 `libapd.so`，由 profile
+选择固件专用 KernelPatch KO。APatch Manager 与 AndroidPatch 用户态文件不打进
+LSPrivilege。
+
+| 项目 | 观察值 | 状态 |
+|---|---|---|
+| Manager APK | `me.bmax.apatch`，官方 APatch `11307`（`6ccd02f`） | 已安装，package UID `10125` |
+| Manager APK SHA-256 | `ebe74d0c404d438bae4a3195708463ec70e9e4e54450b51a991cc9e735e57be5` | 官方 release APK |
+| daemon | `libapd.so`，3,557,608 字节，SHA-256 `0dda7b5297cdfdaf99c633fb1968845370b09302d2145bd5bc075e57ea676a63` | 提供 `apd late-load --module` |
+| 官方内嵌 KO | 按标准 5.10 GKI 布局构建 | 可加载，但从 `0x780` 读取 `task_struct.cred`，PICO 为 `0x880`，supercall 鉴权失败 |
+| LSPrivilege APatch KO | `9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5`，178,496 字节 | KernelPatch `0.14.0` 干净源码、PICO headers/config、Ubuntu Clang 18.1.3 |
+| AndroidPatch 用户态 | `/data/adb/apd`、`/data/adb/ap/bin/*`、版本 `11307`、`su_path=/system/bin/su` | 经 Manager 界面安装，重启后保留 |
+| 冷启动结果 | `apd late-load --module` 退出码 0、`kernelpatch` Live、`su` uid 0、SELinux `Enforcing` | APatch 验证 APK 与重启持久化门禁均通过 |
 
 最终组合必须来自同一源码基线，并按以下顺序构建。
 
@@ -456,6 +496,9 @@ KernelSU PR #4054 合入后可以把配套 `ksud` 替换为上游 Manager 提供
 - [x] 使用干净的 `4d07d2fa` 构建完成 signed release 门禁，覆盖精确“执行”
   点击、推荐值写入 native profile、KO staging 与 late-load、遗留文件清理及
   非法 override 恢复。
+- [x] 为 `apatch` 候选加入固件专用 KernelPatch `0.14.0` KO，并记录完整源码、构建输入、许可证和摘要。
+- [x] 在 PICO 上验证 APatch 官方 Manager `11307`、自定义 KO 加载、AndroidPatch 安装和冷启动持久化。
+- [x] 使用打包了两个 loader 候选和 KernelPatch asset 的最终 signed release APK 通过冷启动门禁。
 
 B3b direct/Zygote 门禁使用 APK SHA-256
 `5d3c20ab1651fcaa6bdc88d20bbcbcc842ef3f908d5582cb583b22f77d153802`，

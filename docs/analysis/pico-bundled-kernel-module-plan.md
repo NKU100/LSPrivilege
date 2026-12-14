@@ -2,9 +2,12 @@ English | [简体中文](pico-bundled-kernel-module-plan_ZH.md)
 
 # PICO 4 Ultra one-click root module packaging plan (2026-12-11)
 
-Status: implementation complete. The final cold-boot gate with the current
-2026-12-12 CR-hardened APK passed. The KernelSU-side artifacts and the LSPrivilege
-direct/Zygote/Shizuku module paths passed device gates on 2026-12-11.
+Status: implementation complete. The PICO profile now ships both KernelSU and
+APatch candidates. The KernelSU direct/Zygote/Shizuku paths passed device gates
+on 2026-12-11 and the signed release gate on 2026-12-14. The APatch candidate
+passed cold-boot loading, AndroidPatch installation, and reboot persistence
+gates on 2026-12-15, and the signed release 629 APK passed clean dual-loader
+cold boots on the same day.
 
 ## Confirmed decisions
 
@@ -14,8 +17,9 @@ direct/Zygote/Shizuku module paths passed device gates on 2026-12-11.
 - The boolean `fallback_to_loader_default` controls whether a missing matching candidate invokes the loader's default path.
 - The field defaults to `true`, preserving manager-default behavior for GKI and existing profiles.
 - A matched candidate with a missing file, wrong size, or wrong SHA-256 fails closed. Silent fallback is prohibited.
-- The current PICO profile declares only the installed paired KernelSU Manager and its `kernelsu` candidate.
-- Loader selection supports the implemented `kernelsu` and `apatch` paths. The PICO profile does not ship an APatch module.
+- The current PICO profile declares two runtime alternatives, a `kernelsu` candidate and an `apatch` candidate. One run selects one matching candidate.
+- Automatic selection keeps the `ManagerScanner` order, so an installation with both Manager families selects the KernelSU-family candidate unless the user explicitly selects APatch.
+- The APatch candidate loads a firmware-specific KernelPatch module through `apd late-load --module`. The APatch Manager, `libapd.so`, and AndroidPatch userspace installation remain user-managed.
 - Profiles do not validate the Manager package, Manager certificate, or daemon digest.
 - A paired set means that the Manager, daemon, and KO use one source baseline, the KO contains the target Manager certificate size and digest, kernel and daemon UAPI versions match, and the Manager appid gate passes.
 - Certificate identity belongs only to the KO build and gate record. It does not enter the profile and LSPrivilege does not pre-validate it at runtime.
@@ -73,13 +77,36 @@ direct/Zygote/Shizuku module paths passed device gates on 2026-12-11.
   It passed on cold-boot ID `e34c620c-f99f-4b20-ae00-be919d942dba` with the
   recommendation-driven Zygote switch, embedded KO staging, KernelSU late-load,
   and invalid-override recovery.
+- The PICO profile now also declares an `apatch` candidate with
+  `kernel_modules/apatch/android12-5.10-pico-ab176.ko`, SHA-256
+  `9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5`, and
+  size `178496` bytes. It is built directly from KernelPatch `0.14.0`
+  (`48c21d793958d9f026c85ef815283718fc5cacdd`) against the PICO `5.15.8.U`
+  kernel headers and configuration.
+- Official APatch `11307` ships a KernelPatch KO built for a different
+  `task_struct.cred` offset (`0x780` versus PICO `0x880`). The APatch Manager
+  and `libapd.so` are unchanged; LSPrivilege supplies the firmware-specific KO
+  through the official `apd late-load --module` interface.
+- APatch `11307` (`me.bmax.apatch`, package UID `10125`) passed a cold-boot
+  one-tap load of the custom KO, verified `SUPERCALL_HELLO`, `/system/bin/kp`
+  uid 0, Manager crowning, and SELinux restoration. AndroidPatch was installed
+  through the Manager UI to `/data/adb/ap` (`apd 11307`, `su_path`
+  `/system/bin/su`) and survived a reboot. After reboot, LSPrivilege loaded the
+  custom KO again and `/system/bin/su` returned uid 0 while SELinux remained
+  `Enforcing`.
+- The signed release `LSPrivilege-v1.2(629)-arm64-v8a-release.apk` has SHA-256
+  `8046113ded886267094d0d447f692420778d2fb2d7fb4b8dd36627f700da53a8`.
+  It passed clean cold boots for explicit APatch selection (boot ID
+  `b5fb9cf6-822d-4790-a85c-f3068dffd322`) and automatic selection with both
+  Managers installed (boot ID `9ac68023-369a-4779-8233-a950ef6f1392`), where
+  the profile selected KernelSU by ManagerScanner priority.
 - The root script uses Manager discovery only when Kotlin did not provide a daemon. For the PICO run, the selected `libksud.so` path remained authoritative and the script recorded `manager source=selected` with no discovery fallback.
 
 ## Goals and constraints
 
-The release path packages the tested PICO KernelSU module inside the LSPrivilege APK. The built-in profile declares loader-keyed APK assets and module identities. Kotlin identifies the installed manager, selects one matching candidate, verifies the APK resource, and hands the module to native.
+The release path packages the tested PICO KernelSU and KernelPatch modules inside the LSPrivilege APK. The built-in profile declares loader-keyed APK assets and module identities. Kotlin identifies the installed manager, selects one matching candidate, verifies the APK resource, and hands the module to native.
 
-The current PICO flow must be one tap. After installing the LSPrivilege APK and the paired KernelSU Manager, the user opens LSPrivilege and presses **Run** once. Manager, daemon, loader, and candidate selection complete before W1. The flow then completes W1/W2, Zygote handoff, module loading, and SELinux restoration.
+The current PICO flow must be one tap. After installing the LSPrivilege APK and a supported root manager, the user opens LSPrivilege and presses **Run** once. Manager, daemon, loader, and candidate selection complete before W1. The flow then completes W1/W2, Zygote handoff, module loading, and SELinux restoration.
 
 Module transport must not assume that root can read an app-private path. Both direct and Shizuku paths first turn the verified module into a regular file native can open. The rooted child then creates a root-owned temporary file during the handoff window.
 
@@ -91,7 +118,7 @@ When no candidate matches, GKI continues to use the Manager or loader's default 
 - Do not bundle a second `ksud` daemon.
 - Do not validate the Manager package, certificate, or daemon digest in the profile.
 - Do not depend on KernelSU PR #4054 being merged.
-- Do not add an APatch candidate to the PICO release profile. The existing APatch daemon path participates in loader selection and fail-closed validation.
+- Do not bundle or replace the APatch Manager, `libapd.so`, or AndroidPatch userspace files. The APatch candidate loads the installed daemon's explicitly built KernelPatch KO.
 - Do not make root persistent across reboot.
 - Do not modify KernelSU or its carrier APK for this batch.
 - Do not send the PICO asset to an upstream pull request.
@@ -117,6 +144,22 @@ covered by the separate Shizuku gate below.
 | Manager-embedded KO | `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`, 422,208 bytes | Same as the currently loaded module |
 | Historical set | KO `0ad81625…`, daemon `b9a56c49…`, Manager `95962b11…` | Not part of the current combination |
 | LSPrivilege KO candidate | `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`, 422,208 bytes | Direct/Zygote and Shizuku cold-boot gates passed |
+
+### APatch candidate
+
+The APatch path uses the official APatch Manager and its installed `libapd.so`,
+with a firmware-specific KernelPatch KO selected by the profile. The APatch
+Manager and AndroidPatch userspace files are not bundled in LSPrivilege.
+
+| Item | Observed value | Status |
+|---|---|---|
+| Manager APK | `me.bmax.apatch`, official APatch `11307` (`6ccd02f`) | Installed, package UID `10125` |
+| Manager APK SHA-256 | `ebe74d0c404d438bae4a3195708463ec70e9e4e54450b51a991cc9e735e57be5` | Official release APK |
+| Daemon | `libapd.so`, 3,557,608 bytes, SHA-256 `0dda7b5297cdfdaf99c633fb1968845370b09302d2145bd5bc075e57ea676a63` | Provides `apd late-load --module` |
+| Official embedded KO | Built for standard 5.10 GKI layout | Loads, but reads `task_struct.cred` at `0x780` instead of PICO `0x880`, so supercall auth fails |
+| LSPrivilege APatch KO | `9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5`, 178,496 bytes | KernelPatch `0.14.0`, clean source, PICO headers/config, Ubuntu Clang 18.1.3 |
+| AndroidPatch userspace | `/data/adb/apd`, `/data/adb/ap/bin/*`, version `11307`, `su_path=/system/bin/su` | Installed through Manager UI; survives reboot |
+| Cold-boot result | `apd late-load --module` exit 0, `kernelpatch` Live, `su` uid 0, SELinux `Enforcing` | APatch validation APK and post-reboot persistence both passed |
 
 The final combination must come from one source baseline and use this build order.
 
@@ -485,6 +528,12 @@ The final gate must verify that the root-script log uses the root-owned temporar
   execute activation, recommendation propagation into the native profile,
   module staging and late-load, stale-file cleanup, and invalid-override
   recovery.
+- [x] Add the firmware-specific KernelPatch `0.14.0` KO for the `apatch`
+  candidate, with full source, build-input, license, and checksum notices.
+- [x] Validate APatch official Manager `11307`, custom KO loading,
+  AndroidPatch installation, and cold-boot persistence on PICO.
+- [x] Pass the final signed release cold-boot gate with the two-loader profile
+  and the KernelPatch asset packaged in the APK.
 
 The B3b direct/Zygote gate used APK SHA-256
 `5d3c20ab1651fcaa6bdc88d20bbcbcc842ef3f908d5582cb583b22f77d153802`

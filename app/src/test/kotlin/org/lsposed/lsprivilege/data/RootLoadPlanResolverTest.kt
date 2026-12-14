@@ -71,6 +71,38 @@ class RootLoadPlanResolverTest {
         assertNull(selected.candidate)
     }
 
+    @Test
+    fun `automatic multi-loader plan selects the first installed matching manager`() {
+        val selected = RootLoadPlanResolver.resolve(
+            requestedPackage = null,
+            daemons = listOf(kernelsuDaemon(), apatchDaemon()),
+            modulePlan = plan(
+                candidate(KernelModuleLoaders.KERNELSU),
+                candidate(KernelModuleLoaders.APATCH),
+            ),
+        )
+
+        assertEquals(kernelsuDaemon().packageName, selected.managerPackage)
+        assertEquals(KernelModuleLoaders.KERNELSU, selected.loader)
+        assertEquals(KernelModuleLoaders.KERNELSU, selected.candidate?.loader)
+    }
+
+    @Test
+    fun `explicit manager selects its matching candidate from a multi-loader plan`() {
+        val selected = RootLoadPlanResolver.resolve(
+            requestedPackage = apatchDaemon().packageName,
+            daemons = listOf(kernelsuDaemon(), apatchDaemon()),
+            modulePlan = plan(
+                candidate(KernelModuleLoaders.KERNELSU),
+                candidate(KernelModuleLoaders.APATCH),
+            ),
+        )
+
+        assertEquals(apatchDaemon().packageName, selected.managerPackage)
+        assertEquals(KernelModuleLoaders.APATCH, selected.loader)
+        assertEquals(KernelModuleLoaders.APATCH, selected.candidate?.loader)
+    }
+
     private fun kernelsuDaemon() = ManagerScanner.DaemonCandidate(
         packageName = "me.weishu.kernelsu",
         binary = File("libksud.so"),
@@ -90,6 +122,6 @@ class RootLoadPlanResolverTest {
         size = 422208,
     )
 
-    private fun plan(candidate: KernelModuleCandidate, fallback: Boolean = false) =
-        KernelModulePlan(listOf(candidate), fallback)
+    private fun plan(vararg candidates: KernelModuleCandidate, fallback: Boolean = false) =
+        KernelModulePlan(candidates.toList(), fallback)
 }

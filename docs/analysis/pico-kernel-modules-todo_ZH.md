@@ -2,8 +2,9 @@
 
 状态：原始问题项、CR 修复批次和 2026-12-14 clean signed release APK 冷启动
 门禁均已完成。运行时缺陷已通过本地提交 `3da59d0c`、`4d07d2f` 修复，并由干净
-`4d07d2fa` 构建的 627 release 完成最终门禁；仅保留 docs-only 证据更新待归档，
-暂不 push、不发布。
+`4d07d2fa` 构建的 627 release 完成最终门禁。2026-12-15 新增 PICO APatch
+候选、固件专用 KernelPatch KO、AndroidPatch 安装和重启持久化门禁，并完成
+双候选 signed release 629 的两轮冷启动门禁。
 
 来源：MiniMax-M4 子代理只读审查，以及本地对相关文件和调用链的复核。
 
@@ -290,7 +291,7 @@
 
 ## 需要决策
 
-- [x] **D1** 候选数组支持多个 loader，每个 loader 首批最多一个候选；PICO profile 本身只发布 KernelSU 候选。
+- [x] **D1** 候选数组支持多个 loader，每个 loader 首批最多一个候选；PICO profile 现同时发布 KernelSU 与 APatch 候选。
 - [x] **D2** 不钉 KernelSU Manager 或 `ksud` 版本，按实际 `late-load --module` 能力阻断。版本号本身不参与判定；help 缺少 option、probe 失败或超时均在 W1 前 fail closed。
 - [x] **D3** Manager 身份校验失败时，只做事后诊断和 UI 提示，还是前置阻断。当前倾向不做 profile 运行时身份校验。
   - 决议为不做 profile 运行时 Manager 包名、证书或 daemon 摘要校验。选择依据是已安装 daemon、loader 能力和 profile 候选，证书身份只作为 KO 构建与门禁证据。
@@ -298,6 +299,7 @@
 - [x] **D4** GPL-2.0 KO 随 fork APK 分发，还是独立下载。
   - 决议为随 fork APK 分发，保证开箱即用。APK asset 同时包含 KO、GPL-2.0 文本、NOTICE 和 SHA256SUMS。
   - 新增分发资产完整性测试，验证源码 commit、`MODULE_LICENSE("GPL")`、GPL 文本和 KO 摘要均随包存在。
+  - 2026-12-15 增加 KernelPatch KO 后，同时打包 `LICENSE-KERNELPATCH-GPL-2.0.txt`，并在 NOTICE 记录 `0.14.0` 源码 commit、PICO headers/config 和工具链。
 - [x] **D5** CPU 推荐改动是否完全移出 PICO 分支。
   - 依赖 #1065。PR 合入后 PICO 分支直接 rebase，并移除工作树中临时承载的同一补丁。
 
@@ -506,6 +508,60 @@
   627 构建取代。本次测试制品是从干净 `4d07d2fa` 构建的 versionCode 627
   APK；归档门禁的 docs-only 提交不包含代码改动，也不会重新构建或替换该
   APK。
+
+### 2026-12-15 APatch 候选与 signed release 629 最终门禁
+
+- PICO profile 现同时包含 `kernelsu` 与 `apatch` 两个候选，保持
+  `fallback_to_loader_default = false`；自动选择仍按 `ManagerScanner`
+  顺序优先 KernelSU 系，显式选择 APatch 时锁定 APatch。
+- 新增 `kernel_modules/apatch/android12-5.10-pico-ab176.ko`，大小 178496
+  字节，SHA-256
+  `9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5`。
+  源码为 KernelPatch `0.14.0`（commit
+  `48c21d793958d9f026c85ef815283718fc5cacdd`），使用 PICO `5.15.8.U`
+  内核头文件和配置、Ubuntu Clang 18.1.3 构建。
+- 新增 `LICENSE-KERNELPATCH-GPL-2.0.txt`，并在 `NOTICE.md`、
+  `SHA256SUMS` 中记录源码、构建输入、模块摘要和许可证；APK 中两个 `.ko`
+  均为 `Stored` 条目。
+- APatch 官方 Manager `11307` 的自带 KO 可按 `apd late-load --module` 加载，
+  但其 `task_struct.cred` 偏移为 `0x780`，PICO 为 `0x880`，因此 supercall
+  鉴权失败。替换为上述 PICO 专用 KO 后，验证了 KernelPatch 加载、syscall
+  45/221 hook、Manager crown、`SUPERCALL_HELLO`、`/system/bin/kp` uid 0
+  和 SELinux 恢复。
+- AndroidPatch 通过官方 Manager 界面完成首次安装，生成 `/data/adb/apd`、
+  `/data/adb/ap/bin/*`、`/data/adb/ap/version=11307` 和
+  `su_path=/system/bin/su`。冷启动后这些文件仍保留，LSPrivilege 重新加载
+  KernelPatch 后 `/system/bin/su` 返回 uid 0。
+- 最终签名 APK：
+  `LSPrivilege-v1.2(629)-arm64-v8a-release.apk`，SHA-256
+  `8046113ded886267094d0d447f692420778d2fb2d7fb4b8dd36627f700da53a8`，
+  签名证书 `CN=LSPrivilege PICO Local Release`，证书 SHA-256
+  `9bda5db9bd7a7353fb8bf8a1e0595e2a390ae6500d93b533f5be33d34108e7e8`。
+- 显式 APatch 干净冷启动门禁：boot ID
+  `b5fb9cf6-822d-4790-a85c-f3068dffd322`。清除旧 staging 后重启，UI 显示
+  “受支持 / 配置已就绪 / 执行”；native 选择 178496 字节 APatch KO，W1/W2
+  为 `clean=1/1`，Zygote handoff 跳过 W3，root script `Seccomp: 0`，
+  `late-load --module` 退出码 0，`kernelpatch` Live，`su` uid 0
+  （`u:r:magisk:s0`），`apd 11307`，SELinux `Enforcing`，pstore 为空，
+  boot ID 未变化。staging 目录 `0700`，仅保留 178496 字节 KO（`0600`）和
+  metadata；遗留占位文件和临时 KO 均已删除。
+- 自动模式干净冷启动门禁：删除临时 `manager_package` 偏好并清空 staging
+  后重启，boot ID `9ac68023-369a-4779-8233-a950ef6f1392`。双 Manager
+  均已安装，自动模式选择 422208 字节 KernelSU KO；W1/W2 为 `clean=1/1`，
+  Zygote handoff 跳过 W3，root script `Seccomp: 0`，`late-load --module`
+  退出码 0，`kernelsu` Live，`su` uid 0（`u:r:ksu:s0`），dmesg 记录
+  `is_manager: 1` 和 `Crowning manager: uid=10137`，SELinux `Enforcing`，
+  pstore 为空，boot ID 未变化，遗留与临时 KO 均已清理。
+- 静态验证：`make -C src native-host-tests host-attack-dataflow-test`、
+  `make -C src lsprivilege zygote-exec lint-tidy`、`:profile-core:test`、
+  定向 App 测试（含 `BuiltinProfilesTest`、`KernelModuleStagerTest`、
+  `RootLoadPlanResolverTest`）、84 个 profile 导出和 release APK 构建均通过。
+  完整 App 测试 `149 tests completed, 2 failed`，失败仍为既有
+  `ExporterAgreementTest` 与 `ProfileMigrationEquivalenceTest`。
+- 门禁记录：
+  `docs/analysis/device-gates/PICO-APATCH-01-20261215-cn-ab176-pass.md`。
+- 原始证据：
+  `$HOME/.codex/artifacts/lsprivilege-release-final-629-20261215`。
 
 ## 审查更正
 

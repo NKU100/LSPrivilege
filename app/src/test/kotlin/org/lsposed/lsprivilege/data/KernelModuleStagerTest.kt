@@ -123,14 +123,23 @@ class KernelModuleStagerTest {
     fun `bundled module notice license and checksum are packaged`() {
         val notice = assetText("kernel_modules/NOTICE.md")
         val license = assetText("kernel_modules/LICENSE-KERNELSU-GPL-2.0.txt")
+        val kernelPatchLicense = assetText("kernel_modules/LICENSE-KERNELPATCH-GPL-2.0.txt")
         val checksums = assetText("kernel_modules/SHA256SUMS")
 
         assertTrue(notice.contains("Source commit: `24d0b541"))
+        assertTrue(notice.contains("Source commit: `48c21d79"))
         assertTrue(notice.contains("MODULE_LICENSE(\"GPL\")"))
         assertTrue(license.contains("GNU GENERAL PUBLIC LICENSE"))
+        assertTrue(kernelPatchLicense.contains("GNU GENERAL PUBLIC LICENSE"))
         assertTrue(
             checksums.contains(
                 "$sha256  ${asset.removePrefix("kernel_modules/")}",
+            ),
+        )
+        assertTrue(
+            checksums.contains(
+                "9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5  " +
+                    "apatch/android12-5.10-pico-ab176.ko",
             ),
         )
     }
