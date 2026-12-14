@@ -27,14 +27,16 @@ KernelSU 侧配套产物和 LSPrivilege direct/Zygote/Shizuku 模块路径均已
 
 ## 当前状态与基线
 
-- 分支为 `codex/pico-4-ultra-cn`，HEAD 为 `adfd2d84`。PICO profile、Zygote 集成、设备门禁和当前运行改动仍未提交。
+- 分支为 `codex/pico-4-ultra-cn`，基线 HEAD 为 `e696b1fa`。推荐值传播修复
+  （`3da59d0c`）和非法 override 恢复修复（`4d07d2f`）已提交，最终 release
+  门禁使用干净的 `4d07d2fa` 构建。
 - PICO-ZYGOTE-01 已在 PICO OS `5.15.8.U`、内核 `5.10.198-perf-g49587cd7a509-ab176` 上通过两次独立冷启动门禁。
 - 当前分支 APK 已包含 PICO profile、`libzygote_exec.so`、固件专用 KO、GPL notice 和摘要。direct/Zygote 路径会从 APK asset 完成选择、校验、staging 和加载。
 - PICO profile 设置 `fallback_to_loader_default = false`，匹配候选不会查询 Manager 同目录的 `libksud_module.so`。该文件路径仅保留给没有显式候选的既有默认流程。
-- I1 在 W1 前把 Manager、daemon、loader 和候选统一解析为一次 `RootLoadPlan`。当前最终发布 APK SHA-256 为 `1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315`。
-- I2 在 I1 后对显式候选执行只读能力探测。upstream `ksud` 缺 `--module` 时在 native 和 W1 前失败；没有候选的默认 loader 路径不探测。当前 I2 APK SHA-256 为 `09a015140eba01ad96b4f3c8a819cdb468775511b6768f1ec49103b97fb3996c`。
+- I1 在 W1 前把 Manager、daemon、loader 和候选统一解析为一次 `RootLoadPlan`。I1 门禁 APK SHA-256 为 `1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315`。
+- I2 在 I1 后对显式候选执行只读能力探测。upstream `ksud` 缺 `--module` 时在 native 和 W1 前失败；没有候选的默认 loader 路径不探测。I2 门禁 APK SHA-256 为 `09a015140eba01ad96b4f3c8a819cdb468775511b6768f1ec49103b97fb3996c`。
 - I3 让 Kotlin 已选择的 daemon 在 root script 中保持权威。`LSPRIVILEGE_KSUD` 非空时只检查和分类该路径，缺失或不可执行会在任何 Manager 发现前退出。I3 APK SHA-256 为 `1b6b64d1d354354c2aae40684443f63ed50b759cfebde519268173c12b7ccd11`。
-- I5 明确二进制打包契约。Kotlin 使用 `AssetManager.ACCESS_STREAMING` 打开 APK asset，`.ko` 条目以未压缩形式打包。最终 APK 中 KO 是 422208 字节的 `Stored` 条目。I5 APK SHA-256 为 `5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664`。
+- I5 明确二进制打包契约。Kotlin 使用 `AssetManager.ACCESS_STREAMING` 打开 APK asset，`.ko` 条目以未压缩形式打包。I5 APK 中 KO 是 422208 字节的 `Stored` 条目。I5 APK SHA-256 为 `5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664`。
 - 最终 B3b 冷启动门禁的 boot ID 为 `11096ce3-ef4b-403d-a653-7fb8268ecd2f`，`kernelsu` 已加载，`su` 返回 uid 0，SELinux 为 `Enforcing`。
 - KernelSU 显式模块 PR #4054 仍为 `OPEN`、`BLOCKED`。当前首发使用配套 Manager、配套 `ksud` 和 PICO KO，不依赖该 PR 已合入。
 - 当前内存中和 Manager 内嵌的模块都是 `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`，大小为 422,208 字节，vermagic 为 `5.10.198-perf-g49587cd7a509-ab176 SMP preempt mod_unload modversions aarch64`，kernel version 32750，UAPI 6。
@@ -50,6 +52,10 @@ KernelSU 侧配套产物和 LSPrivilege direct/Zygote/Shizuku 模块路径均已
   冷启动门禁。执行互斥、参数引用、Manager 路径绑定、模块计划 fail
   closed、遗留模块清理、摘要兼容和覆盖恢复路径均已接入。
 - 临时预发布 <https://github.com/NKU100/KernelSU/releases/tag/pico-ab176-lateload-20261210> 已更新为 CI 证书版本，三个资产与 `SHA256SUMS` 一致，作为本次打包输入。
+- signed release `LSPrivilege-v1.2(627)-arm64-v8a-release.apk` 的 SHA-256 为
+  `c29bf76aefec1ef5a10a7e79add7e2b30a3cfc384380cc1a9e4949f0235b08a6`。
+  该 APK 在 boot ID `e34c620c-f99f-4b20-ae00-be919d942dba` 上通过推荐值驱动
+  Zygote、APK 内 KO staging、KernelSU late-load 和非法 override 恢复门禁。
 - root script 只在 Kotlin 没有提供 daemon 时执行 Manager 发现。PICO 运行中以选中的 `libksud.so` 为权威，脚本记录 `manager source=selected`，没有进入发现回退。
 
 ## 目标与约束
@@ -447,6 +453,9 @@ KernelSU PR #4054 合入后可以把配套 `ksud` 替换为上游 Manager 提供
 - [x] 使用 CR 加固 APK
   `c5964380ece964b3404ee3d8907d1bd6c7de517ad688fac58b889133b6437031`
   完成冷启动门禁，并验证冷启动前的 root-owned 遗留模块被清理。
+- [x] 使用干净的 `4d07d2fa` 构建完成 signed release 门禁，覆盖精确“执行”
+  点击、推荐值写入 native profile、KO staging 与 late-load、遗留文件清理及
+  非法 override 恢复。
 
 B3b direct/Zygote 门禁使用 APK SHA-256
 `5d3c20ab1651fcaa6bdc88d20bbcbcc842ef3f908d5582cb583b22f77d153802`，
@@ -516,3 +525,24 @@ KO、`late-load --module`、uid 0、SELinux 恢复和 pstore 为空检查再次�
 冷启动前的 `.lsprivilege_module.repeat-stale` 和本次临时 KO 均已清理。
 第一次触发因旧 harness 的子串选择器误点“通过 Shizuku 执行”而被排除；
 重新冷启动后使用精确 `^执行$` 节点完成验收。
+
+此前 2026-12-14 的 release 验证发现 UI 显示推荐 Zygote 已启用，但推荐值
+没有写入 native 文档；native 仍执行 W3，root shell 继承 seccomp 后被 `SIGSYS`
+终止。同时还发现非法 builtin-only sparse override 会阻止进入编辑会话，原编辑
+器内的重置按钮因此不可达。修复后 UI 与 native 共用同一套“显式值优先，否则
+采用推荐值”的 toggle 解析，且 profile 无效时参数配置页直接显示“重置覆盖
+设置”。
+
+两笔修复提交为 `3da59d0c` 和 `4d07d2f`，并从干净的 `4d07d2fa` 构建了
+`LSPrivilege-v1.2(627)-arm64-v8a-release.apk`，SHA-256 为
+`c29bf76aefec1ef5a10a7e79add7e2b30a3cfc384380cc1a9e4949f0235b08a6`。
+在冷启动 boot ID `e34c620c-f99f-4b20-ae00-be919d942dba` 上，W1 和 W2 均为
+`clean=1/1`，W3 被跳过，Zygote helper 提交 `zygote child=12696 exec submitted`，
+root script 记录 `Seccomp: 0`，`late-load --module` 退出码为 0，`su` 返回
+uid 0，SELinux 恢复 `Enforcing`，pstore 为空。冷启动前的
+`.lsprivilege_module.release627-stale` 占位文件和本次临时 KO 均已删除。
+627 上的非法 override 负向门禁和 UI 恢复也通过；注入的测试偏好随后被删除，
+重新冷启动后由 `PicoVerify` 确认 `受支持`、`配置已就绪` 和 `执行` 恢复。
+
+本次测试的制品是从干净 `4d07d2fa` 构建的 versionCode 627 APK。用于归档本
+门禁记录的 docs-only 提交不包含代码改动，也不会重新构建或替换该 APK。

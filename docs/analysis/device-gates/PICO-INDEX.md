@@ -20,6 +20,7 @@ tree or uncommitted changes describe that run, not the current checkout.
 | [PICO-I5-01](PICO-I5-01-20261211-cn-ab176-pass.md) | Raw KO asset streaming | PASS |
 | [PICO-FINAL-01](PICO-FINAL-01-20261211-cn-ab176-pass.md) | Pre-CR one-tap cold boot | PASS |
 | [PICO-CR-01](PICO-CR-01-20261212-cn-ab176-pass.md) | CR-hardened one-tap cold boot | PASS |
+| [PICO-RELEASE-01](PICO-RELEASE-01-20261214-cn-ab176-pass.md) | Clean signed release APK 627, recommendation propagation, and invalid-override recovery | PASS |
 
 ## Evidence handling
 

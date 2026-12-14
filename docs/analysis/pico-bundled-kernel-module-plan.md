@@ -29,14 +29,16 @@ direct/Zygote/Shizuku module paths passed device gates on 2026-12-11.
 
 ## Current state and baseline
 
-- Branch `codex/pico-4-ultra-cn` is at `adfd2d84`. The PICO profile, Zygote integration, device gates, and current runtime changes remain uncommitted.
+- Branch `codex/pico-4-ultra-cn` is based on `e696b1fa`. The recommendation
+  propagation fix (`3da59d0c`) and invalid-override recovery fix (`4d07d2f`) are
+  committed. The final release gate uses the clean `4d07d2fa` build.
 - PICO-ZYGOTE-01 passed twice on PICO OS `5.15.8.U`, kernel `5.10.198-perf-g49587cd7a509-ab176`, after independent cold boots.
 - The current branch APK contains the PICO profile, `libzygote_exec.so`, the firmware-specific KO, the GPL notice, and digests. The direct/Zygote path selects, verifies, stages, and loads the APK asset.
 - The PICO profile sets `fallback_to_loader_default = false`, so its matching candidate never consults the Manager-sibling `libksud_module.so`. The sibling path remains only as the existing default for profiles without an explicit candidate.
-- I1 resolves Manager, daemon, loader, and candidate into one `RootLoadPlan` before W1. The final release APK SHA-256 is `1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315`.
+- I1 resolves Manager, daemon, loader, and candidate into one `RootLoadPlan` before W1. The I1 gate APK SHA-256 is `1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315`.
 - I2 performs a read-only capability probe after I1 when a candidate is
   selected. An upstream `ksud` without `--module` fails before native and W1;
-  profiles that use the loader-default path do not probe. The current I2 APK
+  profiles that use the loader-default path do not probe. The I2 gate APK
   SHA-256 is
   `09a015140eba01ad96b4f3c8a819cdb468775511b6768f1ec49103b97fb3996c`.
 - I3 makes a Kotlin-selected daemon authoritative in the root script. A
@@ -46,7 +48,7 @@ direct/Zygote/Shizuku module paths passed device gates on 2026-12-11.
   `1b6b64d1d354354c2aae40684443f63ed50b759cfebde519268173c12b7ccd11`.
 - I5 makes the binary packaging contract explicit. Kotlin opens the APK asset
   with `AssetManager.ACCESS_STREAMING`, while `.ko` entries are packaged
-  uncompressed. The final APK keeps the KO as a 422,208-byte `Stored`
+  uncompressed. The I5 APK keeps the KO as a 422,208-byte `Stored`
   entry. Its I5 APK SHA-256 is
   `5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664`.
 - The final B3b cold-boot gate used boot ID `11096ce3-ef4b-403d-a653-7fb8268ecd2f`, with `kernelsu` loaded, `su` returning uid 0, and SELinux `Enforcing`.
@@ -66,6 +68,11 @@ direct/Zygote/Shizuku module paths passed device gates on 2026-12-11.
   validation, stale-module cleanup, portable digest extraction, and the
   override-reset recovery path.
 - The temporary prerelease at <https://github.com/NKU100/KernelSU/releases/tag/pico-ab176-lateload-20261210> now carries the CI certificate build, and its three assets match `SHA256SUMS`. It is the build input for packaging.
+- The signed release `LSPrivilege-v1.2(627)-arm64-v8a-release.apk` has SHA-256
+  `c29bf76aefec1ef5a10a7e79add7e2b30a3cfc384380cc1a9e4949f0235b08a6`.
+  It passed on cold-boot ID `e34c620c-f99f-4b20-ae00-be919d942dba` with the
+  recommendation-driven Zygote switch, embedded KO staging, KernelSU late-load,
+  and invalid-override recovery.
 - The root script uses Manager discovery only when Kotlin did not provide a daemon. For the PICO run, the selected `libksud.so` path remained authoritative and the script recorded `manager source=selected` with no discovery fallback.
 
 ## Goals and constraints
@@ -474,6 +481,10 @@ The final gate must verify that the root-script log uses the root-owned temporar
 - [x] Pass a cold-boot gate with CR-hardened APK
   `c5964380ece964b3404ee3d8907d1bd6c7de517ad688fac58b889133b6437031`
   and verify removal of a root-owned stale module created before reboot.
+- [x] Pass the clean signed release gate from `4d07d2fa`, including exact
+  execute activation, recommendation propagation into the native profile,
+  module staging and late-load, stale-file cleanup, and invalid-override
+  recovery.
 
 The B3b direct/Zygote gate used APK SHA-256
 `5d3c20ab1651fcaa6bdc88d20bbcbcc842ef3f908d5582cb583b22f77d153802`
@@ -555,3 +566,29 @@ file and the run's temporary KO were both removed. The first trigger attempt
 was excluded because the old harness's substring selector toggled the
 `通过 Shizuku 执行` row; the accepted run used an exact `^执行$` match after
 another cold boot.
+
+Earlier 2026-12-14 release validation exposed that a recommended Zygote
+toggle was displayed but not propagated to the native document, so native
+attempted W3 and the root shell died with `SIGSYS`. It also exposed that an
+invalid built-in-only sparse override made the editor unreachable, including
+its reset button. The fixes apply the same explicit-or-recommended toggle
+resolution to the UI and native patch, and expose `Reset overrides` directly
+on the parameter screen whenever the execution profile is invalid.
+
+The fixes were committed as `3da59d0c` and `4d07d2f`, and the clean
+`LSPrivilege-v1.2(627)-arm64-v8a-release.apk` was built from `4d07d2fa` with
+SHA-256
+`c29bf76aefec1ef5a10a7e79add7e2b30a3cfc384380cc1a9e4949f0235b08a6`.
+On cold-boot ID `e34c620c-f99f-4b20-ae00-be919d942dba`, W1 and W2 both
+reported `clean=1/1`, W3 was skipped, the Zygote helper submitted
+`zygote child=12696 exec submitted`, the root script reported
+`Seccomp: 0`, `late-load --module` exited 0, `su` returned uid 0, SELinux
+returned to `Enforcing`, and pstore was empty. The pre-reboot
+`.lsprivilege_module.release627-stale` placeholder and the run's temporary KO
+were removed. The invalid-override negative gate and UI recovery also passed on
+627; the injected preference was removed, the app was cold-launched again, and
+`PicoVerify` confirmed `受支持`, `配置已就绪`, and `执行`.
+
+The tested artifact is the versionCode 627 build from clean `4d07d2fa`. The
+docs-only commit that records this gate adds no code changes and does not
+rebuild or replace the tested APK.

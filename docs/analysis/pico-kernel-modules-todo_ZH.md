@@ -1,7 +1,9 @@
 # PICO kernel_modules 阻塞问题 TODO（2026-12-11）
 
-状态：本地工作清单，原始问题项、CR 修复批次和 2026-12-12 当前 APK
-冷启动门禁均已完成。暂不提交、不 push、不发布。
+状态：原始问题项、CR 修复批次和 2026-12-14 clean signed release APK 冷启动
+门禁均已完成。运行时缺陷已通过本地提交 `3da59d0c`、`4d07d2f` 修复，并由干净
+`4d07d2fa` 构建的 627 release 完成最终门禁；仅保留 docs-only 证据更新待归档，
+暂不 push、不发布。
 
 来源：MiniMax-M4 子代理只读审查，以及本地对相关文件和调用链的复核。
 
@@ -12,7 +14,8 @@
 - 逐个阻塞问题处理，每一步只保留一个问题对应的代码差异。
 - 每一步修改后，构建独立 APK，在 PICO 4 Ultra 国行真机上跑完整门禁。
 - 当前步骤：阻塞项、主要项、待决策项、次要项和 CR R1-R7 均已完成；
-  当前 CR 加固 APK 的静态门禁和冷启动门禁均通过。
+  干净 627 signed release APK 的静态门禁、冷启动门禁和非法 override
+  恢复门禁均通过。
 - CR R1-R7 是同一轮只读审查后的安全加固批次。各修改有独立单元测试或
   负向断言，但真机验证以最终集成 APK 的一次冷启动门禁为准，没有为
   R1-R7 分别构建七个 APK。
@@ -399,6 +402,10 @@
   - 证据：“重置覆盖设置”已接入 ViewModel 和 Advanced UI，五种 locale
     字符串构建通过；`ControllerKernelModuleIsolationTest` 覆盖非法
     imported 字段和非法 debug override 的恢复。
+  - 2026-12-14 真机负向门禁发现原入口藏在编辑会话之后，非法 override
+    本身会阻止进入编辑会话。参数配置页现在在 profile 无效时直接显示
+    “重置覆盖设置”。真机点击后从“需要加载配置”恢复到
+    “内置配置：自动匹配（当前设备）”。
 
 ### 2026-12-12 CR 静态门禁
 
@@ -452,6 +459,53 @@
   重新冷启动后使用精确 `^执行$` harness 完成验收。
 - 重复门禁证据：
   `$HOME/.codex/artifacts/lsprivilege-cr-repeat2-gate-20261214`。
+
+### 2026-12-14 signed release 最终门禁
+
+- 测试代码提交：`4d07d2fa7a74ed475df788eeca3fabdc88cd080b`（干净），包含
+  `3da59d0c`（推荐值传播）和 `4d07d2f`（非法 override 重置入口）。
+- APK：`LSPrivilege-v1.2(627)-arm64-v8a-release.apk`。
+- APK SHA-256：
+  `c29bf76aefec1ef5a10a7e79add7e2b30a3cfc384380cc1a9e4949f0235b08a6`。
+- 设备安装 base APK 的 SHA-256 与构建 APK 相同。
+- 签名证书：`CN=LSPrivilege PICO Local Release`，SHA-256
+  `9bda5db9bd7a7353fb8bf8a1e0595e2a390ae6500d93b533f5be33d34108e7e8`。
+- 冷启动 boot ID：`e34c620c-f99f-4b20-ae00-be919d942dba`。
+- 冷启动前无 KernelSU、无 `/system/bin/su`，SELinux 为 `Enforcing`。
+- 推荐 Zygote 已写入 native；W1 和 W2 均为 `clean=1/1`，W3 被跳过，日志包含
+  `zygote handoff selected; skipping W3`、`zygote child=12696 exec submitted`
+  和 `KernelSU ready`。
+- profile 的推荐 CPU pin `main=0 consumer=1` 在当前 cpuset 下解析为 CPU 3
+  和 CPU 4。
+- root script 为 uid 0，记录 `Seccomp: 0 Seccomp_filters: 0`，
+  `late-load --module` 退出码 0。
+- 最终 `kernelsu` 为 Live，`su` 返回 uid 0，SELinux 为 `Enforcing`，
+  pstore 为空，boot ID 未变化。
+- 冷启动前的 `.lsprivilege_module.release627-stale` 和本次 root-owned 临时
+  KO 均不存在。
+- app 文件属主为 UID 10136；staging 目录为 `0700`，KO 与 metadata 均为
+  `0600`，KO 为 422208 字节且摘要正确。
+- Manager UID 10137；dmesg 记录 `is_manager: 1`、
+  `Crowning manager: uid=10137`；`ksud` 为
+  `3.3.1-70-g24d0b541 (uapi: 6)`。
+- 非法 `kernel_modules` sparse override 负向门禁通过：主界面显示
+  `需要加载配置`、`加载配置后可继续` 且没有“执行”；参数配置页直接显示
+  `未加载配置` 和“重置覆盖设置”；重置后恢复
+  `内置配置：自动匹配（当前设备）`，并移除无效偏好项；返回主界面恢复
+  `受支持`、`配置已就绪` 和“执行”。测试后移除注入偏好并重新冷启动，
+  `PicoVerify` 再次确认恢复状态。
+- `git diff --check`、定向测试、`:profile-core:test --rerun-tasks`、干净
+  627 release build 和 84 个 profile 导出通过。全量为
+  `147 tests completed, 2 failed`，仍是既有的
+  `ExporterAgreementTest` 与 `ProfileMigrationEquivalenceTest`。
+- 门禁记录：
+  `docs/analysis/device-gates/PICO-RELEASE-01-20261214-cn-ab176-pass.md`。
+- 原始证据：
+  `$HOME/.codex/artifacts/lsprivilege-release-final-627-20261214`。
+- 提交两笔修复后 versionCode 由 625 增至 627，旧的 625 工作树候选已被
+  627 构建取代。本次测试制品是从干净 `4d07d2fa` 构建的 versionCode 627
+  APK；归档门禁的 docs-only 提交不包含代码改动，也不会重新构建或替换该
+  APK。
 
 ## 审查更正
 
