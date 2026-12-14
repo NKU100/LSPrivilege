@@ -114,6 +114,7 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
     private var zygotePreferenceSet = false
     private var pendingParsedDocument: PendingParsedDocument? = null
     private val shizukuRunner = ShizukuExploitRunner(appContext)
+    private val runGate = SingleRunGate()
 
     init {
         buildCpuPairs()
@@ -442,68 +443,84 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
     }
 
     override suspend fun runExploit(pair: CpuPair, onLog: (String) -> Unit): Int =
-        withDebugAttackLog("direct", onLog) { archivedLog, debugDir, writeSidecar ->
-            runExploitBinary(pair, "liblsprivilege.so", archivedLog, debugDir, writeSidecar)
+        runExclusive(onLog) {
+            withDebugAttackLog("direct", onLog) { archivedLog, debugDir, writeSidecar ->
+                runExploitBinary(pair, "liblsprivilege.so", archivedLog, debugDir, writeSidecar)
+            }
         }
 
     override suspend fun runExploitWithShizuku(pair: CpuPair, onLog: (String) -> Unit): Int {
-        return withDebugAttackLog("shizuku", onLog) { archivedLog, debugDir, writeSidecar ->
-            archivedLog("<s> resolving profile")
-            val release = System.getProperty("os.version", "").orEmpty()
-            val config = profileController.load(release, pair)
-            val profileBlob = profileController.nativeDocument(config)
-            archivedLog(
-                "<s> profile resolved hasProfile=${config.hasProfile} " +
-                    "blob=${profileBlob?.size ?: 0} invalid=${config.invalidPaths.size}",
-            )
-            when {
-                !config.hasProfile || profileBlob == null -> {
-                    archivedLog("<s> error: profile is unavailable for $release")
-                    1
-                }
-
-                config.invalidPaths.isNotEmpty() -> {
-                    archivedLog(
-                        "<s> error: profile has ${config.invalidPaths.size} invalid field(s): " +
-                            config.invalidPaths.take(6).joinToString(),
-                    )
-                    1
-                }
-
-                else -> {
-                    /* Mirror the UserService patch so the dumped blob is the
-                     * effective one native will actually receive. */
-                    val runtimeBlob = effectiveRuntimeBlob(profileBlob)
-                    dumpRuntimeProfile(archivedLog, writeSidecar, release, pair, runtimeBlob)
-                    val rootLoadPlan = try {
-                        resolveRootLoadPlan(release, archivedLog)
-                    } catch (error: Exception) {
-                        archivedLog(
-                            "<s> error: root load plan failed: " +
-                                "${error::class.simpleName}: ${error.message}",
-                        )
-                        return@withDebugAttackLog 1
+        return runExclusive(onLog) {
+            withDebugAttackLog("shizuku", onLog) { archivedLog, debugDir, writeSidecar ->
+                archivedLog("<s> resolving profile")
+                val release = System.getProperty("os.version", "").orEmpty()
+                val config = profileController.load(release, pair)
+                val profileBlob = profileController.nativeDocument(config)
+                archivedLog(
+                    "<s> profile resolved hasProfile=${config.hasProfile} " +
+                        "blob=${profileBlob?.size ?: 0} invalid=${config.invalidPaths.size}",
+                )
+                when {
+                    !config.hasProfile || profileBlob == null -> {
+                        archivedLog("<s> error: profile is unavailable for $release")
+                        1
                     }
-                    val staged = try {
-                        stageKernelModule(rootLoadPlan, archivedLog)
-                    } catch (error: Exception) {
+
+                    config.invalidPaths.isNotEmpty() -> {
                         archivedLog(
-                            "<s> error: kernel module staging failed: " +
-                                "${error::class.simpleName}: ${error.message}",
+                            "<s> error: profile has ${config.invalidPaths.size} invalid field(s): " +
+                                config.invalidPaths.take(6).joinToString(),
                         )
-                        return@withDebugAttackLog 1
+                        1
                     }
-                    archivedLog("<b> starting UserService")
-                    resetRunState()
-                    shizukuRunner.run(
-                        pair, safeModeEnabled, forceAttackTest, runtimeBlob, debugDir,
-                        rootLoadPlan.managerPackage, rootLoadPlan.daemon?.absolutePath,
-                        rootLoadPlan.loader ?: KernelModuleLoaders.KERNELSU, staged, archivedLog,
-                    ) { step, status ->
-                        if (status == "disabled") clearRunState() else applyRunStatus(step, status)
+
+                    else -> {
+                        /* Mirror the UserService patch so the dumped blob is the
+                         * effective one native will actually receive. */
+                        val runtimeBlob = effectiveRuntimeBlob(profileBlob)
+                        dumpRuntimeProfile(archivedLog, writeSidecar, release, pair, runtimeBlob)
+                        val rootLoadPlan = try {
+                            resolveRootLoadPlan(release, archivedLog)
+                        } catch (error: Exception) {
+                            archivedLog(
+                                "<s> error: root load plan failed: " +
+                                    "${error::class.simpleName}: ${error.message}",
+                            )
+                            return@withDebugAttackLog 1
+                        }
+                        val staged = try {
+                            stageKernelModule(rootLoadPlan, archivedLog)
+                        } catch (error: Exception) {
+                            archivedLog(
+                                "<s> error: kernel module staging failed: " +
+                                    "${error::class.simpleName}: ${error.message}",
+                            )
+                            return@withDebugAttackLog 1
+                        }
+                        archivedLog("<b> starting UserService")
+                        resetRunState()
+                        shizukuRunner.run(
+                            pair, safeModeEnabled, forceAttackTest, runtimeBlob, debugDir,
+                            rootLoadPlan.managerPackage, rootLoadPlan.daemon?.absolutePath,
+                            rootLoadPlan.loader ?: KernelModuleLoaders.KERNELSU, staged, archivedLog,
+                        ) { step, status ->
+                            if (status == "disabled") clearRunState() else applyRunStatus(step, status)
+                        }
                     }
                 }
             }
+        }
+    }
+
+    private suspend fun runExclusive(onLog: (String) -> Unit, block: suspend () -> Int): Int {
+        if (!runGate.tryEnter()) {
+            onLog("<k> error: another LSPrivilege process is already running")
+            return 1
+        }
+        return try {
+            block()
+        } finally {
+            runGate.leave()
         }
     }
 
