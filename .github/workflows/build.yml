@@ -55,6 +55,36 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      - name: Test native host targets
+        run: make -C src native-host-tests
+
+      - name: Test native attack data flow
+        run: make -C src host-attack-dataflow-test
+
+      - name: Test profile core
+        run: ./gradlew :profile-core:test --no-daemon
+
+      - name: Test app integration
+        run: |
+          ./gradlew :app:testDebugUnitTest --no-daemon \
+            --tests 'org.lsposed.lsprivilege.data.BuiltinProfilesTest' \
+            --tests 'org.lsposed.lsprivilege.data.ControllerInternalsTest' \
+            --tests 'org.lsposed.lsprivilege.data.ControllerKernelModuleIsolationTest' \
+            --tests 'org.lsposed.lsprivilege.data.ControllerOverrideTest' \
+            --tests 'org.lsposed.lsprivilege.data.ControllerResetOverridesTest' \
+            --tests 'org.lsposed.lsprivilege.data.CpuPairSelectionTest' \
+            --tests 'org.lsposed.lsprivilege.data.FlatWaiterProfileValidationTest' \
+            --tests 'org.lsposed.lsprivilege.data.KernelModuleLoaderCapabilityTest' \
+            --tests 'org.lsposed.lsprivilege.data.KernelModuleStagerTest' \
+            --tests 'org.lsposed.lsprivilege.data.ManagerScannerScanTest' \
+            --tests 'org.lsposed.lsprivilege.data.ManagerScannerTest' \
+            --tests 'org.lsposed.lsprivilege.data.NativeProfileDocumentTest' \
+            --tests 'org.lsposed.lsprivilege.data.ProfileProjectionSupportTest' \
+            --tests 'org.lsposed.lsprivilege.data.RootLoadPlanResolverTest' \
+            --tests 'org.lsposed.lsprivilege.data.SingleRunGateTest' \
+            --tests 'org.lsposed.lsprivilege.data.UserProfileStoreTest' \
+            --tests 'org.lsposed.lsprivilege.shizuku.*'
+
       - name: Cache ONDK
         id: ondk-cache
         uses: actions/cache@v6
@@ -69,6 +99,12 @@ jobs:
           mkdir -p "${{ runner.temp }}/ondk"
           curl -fL "$url" -o "${{ runner.temp }}/ondk.tar.xz"
           tar -C "${{ runner.temp }}/ondk" --strip-components=1 -xf "${{ runner.temp }}/ondk.tar.xz"
+
+      - name: Lint native runtime
+        env:
+          ANDROID_NDK_HOME: ${{ runner.temp }}/ondk
+          NDK_ROOT: ${{ runner.temp }}/ondk
+        run: make -C src lint-tidy
 
       - name: Link ONDK Rust toolchain
         run: rustup toolchain link ondk "${{ runner.temp }}/ondk/toolchains/rust"
