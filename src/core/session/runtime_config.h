@@ -21,7 +21,8 @@ namespace lsprivilege::config {
    * home-dir name for CLI runs. */
         std::string ksu_log_path = "/data/local/tmp/.lsprivilege_ksu.log";
         /* ksud/apd binary from LSPRIVILEGE_KSUD, shell-escaped for the root
-         * script; empty keeps the script's own search order. */
+         * script. A non-empty value is authoritative and fails closed if it
+         * cannot be executed; empty keeps the legacy discovery order. */
         std::string ksud_path;
         /* Generic zygote handoff helper. It is a sibling of the packaged
          * liblsprivilege.so, so both the App and the Shizuku UserService

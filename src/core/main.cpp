@@ -16,8 +16,11 @@
 #include "support/fatal_error.hpp"
 #include "support/run_state.hpp"
 #include "route/orchestrator.hpp"
+#include "session/kernel_module_transfer.hpp"
 
 #include <array>
+#include <cerrno>
+#include <cstdlib>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -40,6 +43,9 @@ int main(int argc, char **argv) {
         bool status_record = false;
         const char *prebuilt_path = nullptr;
         const char *dump_dir = nullptr;
+        const char *kernel_module_path = nullptr;
+        const char *kernel_module_sha256 = nullptr;
+        const char *kernel_module_size_arg = nullptr;
         for (int32_t i = 1; i < argc; i++) {
             if (std::string_view(argv[i]) == "--lsprivilege-app-call") {
                 app_call = true;
@@ -51,9 +57,16 @@ int main(int argc, char **argv) {
                 prebuilt_path = argv[++i];
             } else if (std::string_view(argv[i]) == "--dump-kernel-log" && i + 1 < argc) {
                 dump_dir = argv[++i];
+            } else if (std::string_view(argv[i]) == "--kernel-module" && i + 1 < argc) {
+                kernel_module_path = argv[++i];
+            } else if (std::string_view(argv[i]) == "--kernel-module-sha256" && i + 1 < argc) {
+                kernel_module_sha256 = argv[++i];
+            } else if (std::string_view(argv[i]) == "--kernel-module-size" && i + 1 < argc) {
+                kernel_module_size_arg = argv[++i];
             } else {
                 pr_error("usage: %s [--lsprivilege-app-call | --load-prebuilt-profile <bin>]"
-                " [--dump-kernel-log <dir>] [--force-attack] [--enable-status-record]\n", argv[0]);
+                " [--dump-kernel-log <dir>] [--kernel-module <path> --kernel-module-sha256 <sha>"
+                " --kernel-module-size <bytes>] [--force-attack] [--enable-status-record]\n", argv[0]);
                 return 1;
             }
         }
@@ -64,6 +77,35 @@ int main(int argc, char **argv) {
         if (status_record && !app_call) {
             pr_error("--enable-status-record requires --lsprivilege-app-call\n");
             return 1;
+        }
+        const bool has_kernel_module =
+            kernel_module_path != nullptr ||
+            kernel_module_sha256 != nullptr ||
+            kernel_module_size_arg != nullptr;
+        if (has_kernel_module &&
+            (kernel_module_path == nullptr ||
+             kernel_module_sha256 == nullptr ||
+             kernel_module_size_arg == nullptr)) {
+            pr_error("--kernel-module, --kernel-module-sha256 and --kernel-module-size are required together\n");
+            return 1;
+        }
+        if (has_kernel_module) {
+            errno = 0;
+            char *end = nullptr;
+            const unsigned long long parsed_size =
+                    strtoull(kernel_module_size_arg, &end, 10);
+            if (errno != 0 || end == kernel_module_size_arg || *end != '\0' ||
+                parsed_size == 0) {
+                pr_error("invalid --kernel-module-size\n");
+                return 1;
+            }
+            if (session::kernel_module::configure(
+                    kernel_module_path,
+                    kernel_module_sha256,
+                    static_cast<uint64_t>(parsed_size)) != 0) {
+                pr_error("invalid kernel module arguments\n");
+                return 1;
+            }
         }
         support::run_state::configure(status_record);
 

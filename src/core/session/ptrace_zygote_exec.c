@@ -180,6 +180,7 @@ static int remote_exec(pid_t child, const struct user_pt_regs *regs,
                        uint64_t syscall_address, int argc, char **argv) {
     uint64_t scratch = (regs->sp - 0x5000) & ~7ULL;
     uint64_t string = scratch + 0x100;
+    uint64_t string_limit = scratch + 0x1000;
     uint64_t pointers = scratch + 0x1000;
     uint64_t env_pointers = scratch + 0x1100;
 
@@ -191,14 +192,17 @@ static int remote_exec(pid_t child, const struct user_pt_regs *regs,
     uint64_t args[16] = {};
     uint64_t envs[4] = {};
 
-    for (int i = 0; i < argc && i < 15; i++) {
+    if (argc <= 0 || argc > 15) return -1;
+    for (int i = 0; i < argc; i++) {
         size_t length = strlen(argv[i]) + 1;
+        if (string > string_limit || (uint64_t)length > string_limit - string) return -1;
         if (poke(child, string, argv[i], length) != 0) return -1;
         args[i] = string;
         string = (string + length + 7) & ~7ULL;
     }
     for (int i = 0; i < 3; i++) {
         size_t length = strlen(environment[i]) + 1;
+        if (string > string_limit || (uint64_t)length > string_limit - string) return -1;
         if (poke(child, string, environment[i], length) != 0) return -1;
         envs[i] = string;
         string = (string + length + 7) & ~7ULL;

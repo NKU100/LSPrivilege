@@ -36,7 +36,7 @@ namespace lsprivilege::attack {
 
     void slab_drain(void) {}
 
-    void write_root_script(void) {}
+    bool write_root_script(void) { return true; }
 
     uintptr_t perf_find_task(void) { return 0; }
 

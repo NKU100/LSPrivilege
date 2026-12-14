@@ -21,6 +21,7 @@
 #include "route/route_middleware.hpp"
 #include "route/route_policy.hpp"
 #include "session/handoff_probe.hpp"
+#include "session/kernel_module_transfer.hpp"
 #include "session/victim_process.hpp"
 #include "session/zygote_handoff.h"
 #include "support/decls.hpp"
@@ -442,6 +443,16 @@ namespace lsprivilege::session::backend {
             pr_error("runtime configuration failed errno=%d\n", errno);
             throw FatalError{};
         }
+        if (session::kernel_module::prepare_staged() != 0) {
+            pr_error("kernel module preparation failed\n");
+            return StageResult::Failed;
+        }
+        if (session::kernel_module::configured()) {
+            pr_info("runtime kernel module sha256=%s size=%llu\n",
+                    session::kernel_module::expected_sha256().c_str(),
+                    static_cast<unsigned long long>(
+                        session::kernel_module::expected_size()));
+        }
         if (debug_dir && debug_dir[0])
             config::runtime_config_snapshot().debug_dir = debug_dir;
         if (!session.profile.loaded())
@@ -458,7 +469,10 @@ namespace lsprivilege::session::backend {
                 config::runtime_config_snapshot().is_apatch() ? "APatch" : "KernelSU");
             return StageResult::Done;
         }
-        attack::write_root_script();
+        if (!attack::write_root_script()) {
+            pr_error("root script preparation failed; aborting before the attack\n");
+            return StageResult::Failed;
+        }
 
         attack::apply_iomem_cache();
         support::log_startup_context();

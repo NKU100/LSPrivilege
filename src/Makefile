@@ -35,12 +35,16 @@ CXX_SRCS := \
   core/memory/payload_builder.cpp \
   core/kernelsnitch/cpu_affinity.cpp \
   core/session/runtime_config.cpp \
+  core/session/root_script_policy.cpp \
   core/profile/binary.cpp \
+  core/support/atomic_file.cpp \
+  core/support/shell_quote.cpp \
   core/support/util.cpp \
   core/session/exploit_session.cpp \
   core/session/root_child_frontend.cpp \
   core/session/backend/cve_2026_43499_backend.cpp \
   core/session/handoff_probe.cpp \
+  core/session/kernel_module_transfer.cpp \
   core/session/victim_process.cpp \
   core/session/victim_context.cpp \
   core/session/zygote_handoff.cpp \
@@ -134,7 +138,8 @@ NATIVE_HOST_TESTS := \
   profile_binary_test futex_hash_test number_parse_test \
   cpu_affinity_test \
   runtime_paths_test handoff_probe_test victim_context_test \
-  run_state_test address_space_test cpp_link_probe_test
+  kernel_module_transfer_test root_script_policy_test run_state_test \
+  address_space_test atomic_file_test shell_quote_test cpp_link_probe_test
 
 native-host-tests: $(addprefix $(HOST_BUILD_DIR)/,$(NATIVE_HOST_TESTS))
 	@status=0; for test in $^; do $$test || status=1; done; exit $$status
@@ -160,6 +165,7 @@ HOST_ATTACK_DATAFLOW_SOURCES := \
   core/session/zygote_handoff.cpp \
   core/kernelsnitch/cpu_affinity.cpp \
   core/session/runtime_config.cpp \
+  core/session/kernel_module_transfer.cpp \
   core/memory/heap_context.cpp \
   core/memory/address_space.cpp \
   core/race/pi_race.cpp \
@@ -205,6 +211,22 @@ $(HOST_BUILD_DIR)/target_constants_test: core/tests/target_constants_test.cpp co
 $(HOST_BUILD_DIR)/native_resource_test: core/tests/native_resource_test.cpp core/support/native_resource.cpp core/support/native_resource.hpp core/support/native_result.hpp
 	@mkdir -p $(HOST_BUILD_DIR)
 	$(HOST_CXX) $(HOST_CXXFLAGS) -pthread -Icore core/tests/native_resource_test.cpp core/support/native_resource.cpp -o $@
+
+$(HOST_BUILD_DIR)/atomic_file_test: core/tests/atomic_file_test.cpp core/support/atomic_file.cpp core/support/atomic_file.hpp core/support/native_resource.cpp core/support/native_resource.hpp
+	@mkdir -p $(HOST_BUILD_DIR)
+	$(HOST_CXX) $(HOST_CXXFLAGS) -Icore core/tests/atomic_file_test.cpp core/support/atomic_file.cpp core/support/native_resource.cpp -o $@
+
+$(HOST_BUILD_DIR)/kernel_module_transfer_test: core/tests/kernel_module_transfer_test.cpp core/session/kernel_module_transfer.cpp core/session/kernel_module_transfer.hpp core/support/native_resource.cpp core/support/native_resource.hpp
+	@mkdir -p $(HOST_BUILD_DIR)
+	$(HOST_CXX) $(HOST_CXXFLAGS) -Icore core/tests/kernel_module_transfer_test.cpp core/session/kernel_module_transfer.cpp core/support/native_resource.cpp -o $@
+
+$(HOST_BUILD_DIR)/root_script_policy_test: core/tests/root_script_policy_test.cpp core/session/root_script_policy.cpp core/session/root_script_policy.hpp
+	@mkdir -p $(HOST_BUILD_DIR)
+	$(HOST_CXX) $(HOST_CXXFLAGS) -Icore core/tests/root_script_policy_test.cpp core/session/root_script_policy.cpp -o $@
+
+$(HOST_BUILD_DIR)/shell_quote_test: core/tests/shell_quote_test.cpp core/support/shell_quote.cpp core/support/shell_quote.hpp
+	@mkdir -p $(HOST_BUILD_DIR)
+	$(HOST_CXX) $(HOST_CXXFLAGS) -Icore core/tests/shell_quote_test.cpp core/support/shell_quote.cpp -o $@
 
 $(HOST_BUILD_DIR)/run_state_test: core/tests/run_state_test.cpp core/support/run_state.cpp core/support/run_state.hpp
 	@mkdir -p $(HOST_BUILD_DIR)
