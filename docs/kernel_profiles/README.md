@@ -41,6 +41,21 @@ nestable). JSON is valid HOCON, so nothing needs converting.
 Field meanings, the required-field matrix, and validation rules are in the
 [Profile schema](PROFILE_SCHEMA.md).
 
+## Firmware-specific loader modules
+
+Built-in profiles may declare `kernel_modules` when a firmware needs a
+dedicated bootstrap KO for an installed root manager. The matching `.ko`
+belongs under `app/src/main/assets/kernel_modules/<loader>/`, and the profile
+must carry its byte size and lowercase SHA-256. Set
+`fallback_to_loader_default = false` when a matching candidate must load or
+the run must fail, as on PICO.
+
+Keep `NOTICE.md`, the module's license text, and `SHA256SUMS` under
+`app/src/main/assets/kernel_modules/`. These declarations are valid only in
+built-in profiles. Imported profiles, overrides, rendered exports, and
+save-modified files must not contain them. Generic GKI profiles normally omit
+both fields and keep the existing loader default path.
+
 ## Port a kernel
 
 1. **Identify the kernel version.**

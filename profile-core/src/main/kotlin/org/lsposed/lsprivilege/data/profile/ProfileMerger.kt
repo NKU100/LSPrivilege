@@ -15,6 +15,7 @@ import org.lsposed.lsprivilege.data.valueMapOf
  */
 object ProfileMerger {
     private val RouteNames: List<String> = RouteKind.entries.map { it.token }
+    private val BuiltinOnlyTopLevel = setOf("kernel_modules", "fallback_to_loader_default")
 
     /**
      * common execution preset -> built-in -> imported -> sparse override, then
@@ -29,6 +30,8 @@ object ProfileMerger {
         pair: CpuPairView,
         routePresets: Map<String, ValueMap>,
     ): ValueMap {
+        rejectBuiltinOnlyFields("imported", imported)
+        rejectBuiltinOnlyFields("override", overrides)
         val defaults = valueMapOf("release" to deviceRelease).apply {
             if (tuningExecution != null) put("execution", tuningExecution)
         }
@@ -45,6 +48,11 @@ object ProfileMerger {
         fillRouteExecutionDefaults(resolved, routePresets)
         validateResolved(resolved, deviceRelease)
         return resolved
+    }
+
+    private fun rejectBuiltinOnlyFields(layerName: String, layer: ValueMap?) {
+        val key = layer?.keys?.firstOrNull { it in BuiltinOnlyTopLevel } ?: return
+        throw IllegalArgumentException("$layerName profile must not define $key")
     }
 
     private fun applySelectedCpus(resolved: ValueMap, pair: CpuPairView) {

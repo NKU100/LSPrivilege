@@ -74,6 +74,9 @@ kernelsnitch { collisions = 4, mm_struct_sz = 4096 }
 task_struct { prio = 132, cred = 2080, pi_lock = 2316 }
 cred { copy_size = 136, caps_offset = 48, caps_count = 5 }
 offset { init_task = 34464384, init_cred = 34538824 }
+# 可选的内置专属 bootstrap 模块候选
+kernel_modules = []
+fallback_to_loader_default = true
 # execution 调优由 resolver 从 preset 文件提供；只写差异
 ```
 
@@ -85,7 +88,37 @@ offset { init_task = 34464384, init_cred = 34538824 }
 | `route` | object | 显式路由父项，只含一个分支，见第 3 节 |
 | `fallback` | object | 回退声明（`to` + 可选 `route` 分支），见第 3 节 |
 | 几何字段 | object/int | 按命名空间分组：`task_struct` / `cred` / `offset` / `kernelsnitch`。当前路由的全字段与公共几何必须全部出现；无法提供的值写显式 `null`（不要用 `0` 占位）；非当前路由的分支省略，声明的 fallback 除外 |
+| `kernel_modules` | array | 可选的内置专属 loader 候选。每个对象包含 `loader`、`asset`、`sha256`、`size`；导入 profile 和覆盖层不得定义 |
+| `fallback_to_loader_default` | bool | 仅内置 profile 使用的开关。无候选匹配时是否允许 loader 默认路径，缺省为 `true`；导入 profile 和覆盖层不得定义 |
 | `execution` | object | 调优参数（advisory）。通用项来自 `execution-tuning.conf`，路由项来自 `execution-<route>.conf`；两者由 resolver 作为 preset 加载，设备 profile 不 include。只写差异 |
+
+### 2.1 Loader 模块候选
+
+`kernel_modules` 用于选择固件专用 bootstrap 模块，让已安装的 root 管理器接管。
+该字段只属于内置 profile，因为匹配的 KO asset 随 APK 一起分发。
+
+```hocon
+fallback_to_loader_default = false
+kernel_modules = [
+  {
+    loader = "kernelsu"
+    asset = "kernel_modules/kernelsu/<module>.ko"
+    sha256 = "<64 个小写十六进制字符>"
+    size = 422208
+  }
+]
+```
+
+- 每种已实现的 `loader` 最多一个候选。
+- `asset` 必须匹配 `kernel_modules/<loader>/<file>.ko`，不得包含 `..`，
+  且目录段必须等于 `loader`。
+- `sha256` 必须是实际打包字节的小写 SHA-256。
+- `size` 必须是从 1 字节到 8 MiB 的整数。
+- 候选已匹配但 asset 缺失、大小或摘要错误时 fail closed，绝不回退。
+- `fallback_to_loader_default` 只控制“没有候选”的情况。缺省 `true`
+  保持 GKI 和未配置 profile 的既有 loader 默认路径。
+- 导入 profile、sparse 覆盖、resolved render、save-modified 和 native PRIV1
+  文档都不携带这两个字段。
 
 ## 3. 路由（route）机制
 

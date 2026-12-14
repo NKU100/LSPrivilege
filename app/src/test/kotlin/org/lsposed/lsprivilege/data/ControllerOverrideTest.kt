@@ -2,6 +2,7 @@ package org.lsposed.lsprivilege.data
 
 import android.app.Application
 import androidx.core.content.edit
+import org.lsposed.lsprivilege.data.route.SelectConfig
 import org.lsposed.lsprivilege.domain.model.CpuPair
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -21,6 +22,7 @@ import java.nio.file.Files
 class ControllerOverrideTest {
     private val context: Application = RuntimeEnvironment.getApplication()
     private val release = "6.1.118-android14-11-ga3b9c44908dd-ab13320413"
+    private val picoChinaRelease = "5.10.198-perf-g49587cd7a509-ab176"
 
     @Test
     fun `edits persist in preferences and leave stored documents untouched`() = runBlocking {
@@ -363,6 +365,35 @@ class ControllerOverrideTest {
             assertTrue("profile did not resolve", config.hasProfile)
             assertTrue("cred.copy_size was not surfaced", "cred.copy_size" in config.invalidPaths)
             assertTrue("cred.caps_count was not surfaced", "cred.caps_count" in config.invalidPaths)
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `PICO China flat waiter profile resolves through the native wire`() = runBlocking {
+        val root = Files.createTempDirectory("controller-pico-flat").toFile()
+        try {
+            val controller = AndroidProfileConfigController(
+                context = context,
+                filesDir = root,
+                userProfiles = UserProfileStore(
+                    directory = root.resolve("user_profiles"),
+                    assetLoader = AssetConfigLoader(context),
+                ),
+                preferences = context.getSharedPreferences("controller-pico-flat", 0)
+                    .also { it.edit().clear().commit() },
+            )
+            val pair = CpuPair(primary = 0, consumer = 1)
+            val config = controller.load(picoChinaRelease, pair)
+            assertTrue("invalid=${config.invalidPaths}", config.invalidPaths.isEmpty())
+            assertEquals("select_stack", config.route)
+            val document = requireNotNull(controller.nativeDocument(config))
+            val decoded = requireNotNull(NativeProfileDocument.fromBinary(document))
+            assertEquals(0x40u, decoded.waiterPrioOff)
+            assertEquals(1u.toUByte(), (decoded.routeConfig as SelectConfig).compactWaiter)
+            assertEquals(0u, decoded.execution.w3Attempts)
+            assertEquals(1u, decoded.recommendZygote)
         } finally {
             root.deleteRecursively()
         }

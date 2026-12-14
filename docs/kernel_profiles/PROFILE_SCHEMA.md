@@ -86,6 +86,9 @@ kernelsnitch { collisions = 4, mm_struct_sz = 4096 }
 task_struct { prio = 132, cred = 2080, pi_lock = 2316 }
 cred { copy_size = 136, caps_offset = 48, caps_count = 5 }
 offset { init_task = 34464384, init_cred = 34538824 }
+# Optional built-in-only bootstrap module candidates
+kernel_modules = []
+fallback_to_loader_default = true
 # execution tuning is provided by the resolver from the preset files; write only differences
 ```
 
@@ -97,7 +100,39 @@ offset { init_task = 34464384, init_cred = 34538824 }
 | `route` | object | Explicit route parent with exactly one branch; see section 3 |
 | `fallback` | object | Fallback declaration (`to` plus an optional `route` branch); see section 3 |
 | geometry | object/int | Grouped by namespace: `task_struct` / `cred` / `offset` / `kernelsnitch`. Include every field of the active route and the shared geometry; use explicit `null` for unavailable values, never `0` as a placeholder. Omit unused route branches except a declared fallback |
+| `kernel_modules` | array | Optional built-in-only loader candidates. Each object contains `loader`, `asset`, `sha256`, and `size`; imported profiles and overrides must not define it |
+| `fallback_to_loader_default` | bool | Built-in-only switch that permits the loader's default path when no candidate matches. Defaults to `true`; imported profiles and overrides must not define it |
 | `execution` | object | Advisory tuning. General values come from `execution-tuning.conf`, per-route values from `execution-<route>.conf`; the resolver loads both as presets, device profiles don't `include` them. Write only differences |
+
+### 2.1 Loader module candidates
+
+`kernel_modules` selects the firmware-specific bootstrap module that allows an
+installed root manager to take over. It belongs to a built-in profile because
+the matching KO asset is packaged with the APK.
+
+```hocon
+fallback_to_loader_default = false
+kernel_modules = [
+  {
+    loader = "kernelsu"
+    asset = "kernel_modules/kernelsu/<module>.ko"
+    sha256 = "<64 lowercase hexadecimal characters>"
+    size = 422208
+  }
+]
+```
+
+- At most one candidate per implemented `loader` is allowed.
+- `asset` must match `kernel_modules/<loader>/<file>.ko`, must not contain
+  `..`, and its directory must equal `loader`.
+- `sha256` must be the lowercase SHA-256 of the exact packaged bytes.
+- `size` must be an integer from 1 byte through 8 MiB.
+- A matching candidate with a missing asset, wrong size, or wrong digest fails
+  closed and never falls back.
+- `fallback_to_loader_default` only governs the no-candidate case. `true`
+  preserves the existing loader default path for GKI and unconfigured profiles.
+- Imported profiles, sparse overrides, rendered exports, save-modified output,
+  and native PRIV1 documents do not carry these two fields.
 
 ## 3. Route mechanism
 

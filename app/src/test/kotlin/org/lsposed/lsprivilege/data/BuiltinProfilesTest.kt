@@ -5,7 +5,9 @@ import androidx.core.content.edit
 import org.lsposed.lsprivilege.domain.model.CpuPair
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,6 +27,7 @@ import java.nio.file.Files
 class BuiltinProfilesTest {
     private val context: Application = RuntimeEnvironment.getApplication()
     private val pair = CpuPair(primary = 0, consumer = 1)
+    private val picoRelease = "5.10.198-perf-g49587cd7a509-ab176"
 
     private data class Entry(val release: String, val file: String)
 
@@ -40,6 +43,64 @@ class BuiltinProfilesTest {
                 Entry(release, file)
             }
             .filterNot { it.release.endsWith("-template") }
+    }
+
+    @Test
+    fun `PICO profile exposes a typed kernel module plan`() {
+        val plan = BuiltinProfileCatalog(context).kernelModulePlan(picoRelease)
+
+        assertNotNull(plan)
+        assertEquals(false, plan!!.fallbackToLoaderDefault)
+        assertEquals(1, plan.candidates.size)
+        val candidate = plan.candidates.single()
+        assertEquals("kernelsu", candidate.loader)
+        assertEquals(
+            "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
+            candidate.asset,
+        )
+        assertEquals(
+            "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d",
+            candidate.sha256,
+        )
+        assertEquals(422208L, candidate.size)
+    }
+
+    @Test
+    fun `runtime module plan rejects an invalid candidate instead of dropping it`() {
+        val profile = valueMapOf(
+            "fallback_to_loader_default" to false,
+            "kernel_modules" to valueListOf(
+                valueMapOf(
+                    "loader" to "unsupported",
+                    "asset" to "kernel_modules/unsupported/module.ko",
+                    "sha256" to "0".repeat(64),
+                    "size" to 1,
+                ),
+            ),
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parseKernelModulePlan(profile)
+        }
+    }
+
+    @Test
+    fun `runtime module plan rejects a size above the shared limit`() {
+        val profile = valueMapOf(
+            "fallback_to_loader_default" to true,
+            "kernel_modules" to valueListOf(
+                valueMapOf(
+                    "loader" to "kernelsu",
+                    "asset" to "kernel_modules/kernelsu/module.ko",
+                    "sha256" to "0".repeat(64),
+                    "size" to 8L * 1024 * 1024 + 1,
+                ),
+            ),
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parseKernelModulePlan(profile)
+        }
     }
 
     @Test
@@ -66,6 +127,16 @@ class BuiltinProfilesTest {
                     "${entry.release}: invalid fields ${config.invalidPaths}",
                     emptySet<String>(),
                     config.invalidPaths,
+                )
+                val rendered = controller.renderResolved(entry.release, pair)
+                assertNotNull("${entry.release}: profile did not render", rendered)
+                assertFalse(
+                    "${entry.release}: kernel_modules leaked into rendered profile",
+                    rendered!!.contains("kernel_modules"),
+                )
+                assertFalse(
+                    "${entry.release}: loader fallback leaked into rendered profile",
+                    rendered.contains("fallback_to_loader_default"),
                 )
                 val route = config.route
                 assertNotNull("${entry.release}: route unresolved", route)
@@ -149,6 +220,14 @@ class BuiltinProfilesTest {
         } finally {
             root.deleteRecursively()
         }
+    }
+
+    @Test
+    fun `PICO profile recommends Zygote`() {
+        val release = "5.10.198-perf-g49587cd7a509-ab176"
+        val catalog = BuiltinProfileCatalog(context)
+        assertTrue(release in catalog.recommendZygote)
+        assertTrue(release !in catalog.recommendShizuku)
     }
 
     @Test

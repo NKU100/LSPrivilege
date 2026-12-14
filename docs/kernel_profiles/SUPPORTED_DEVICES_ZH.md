@@ -18,14 +18,19 @@ Shizuku 以 shell 用户身份执行攻击，而 shell 没有 seccomp 过滤，�
 未标记的固件不会自动打开该开关，但**任何设备都可以手动开启**：通过 Shizuku 执行同样会跳过
 W3 seccomp bypass，即使并非必需，也能节省时间。
 
+标记为**推荐 Zygote**的固件，其 profile 中 `recommend_zygote = 1`。应用启动时会打开
+Zygote 交接开关。W2 获得 root 后，root script 在 zygote 子进程中执行，不继承 App 的
+seccomp 过滤器，因此会跳过 W3。
+
 按内核版本号（主版本.次版本.修订号）从小到大排好了。版本号相同的行保持原来的先后顺序。原表只有两行位置不对，已经挪好：
 - `6.1.134` 原来排在 `6.1.115` 前面，现在挪到 `6.1.118` 之后。
 - `6.1.138-...g51f8c580613d` 原来夹在 `6.1.145` 中间，现在挪回其他 `6.1.138` 的后面。
 
 | Kernel                                                 | Devices                                                          |
 |--------------------------------------------------------|------------------------------------------------------------------|
+| `5.10.198-perf-g49587cd7a509-ab176`                    | PICO 4 Ultra 国行（PICO OS 5.15.8.U）· 推荐 Zygote                 |
 | `5.10.236-android12-9-00014-gb97c62c4e7d1`             | Sony Xperia 5 IV (SO-54C / PDX-224)                              |
-| `5.15.41-android13-8-g8dc4c75ab7d8-ab1673212412`       | MEIZU 20 Pro · 推荐Shizuku                                        |
+| `5.15.41-android13-8-g8dc4c75ab7d8-ab1673212412`       | MEIZU 20 Pro · 推荐 Shizuku                                       |
 | `5.15.119-android13-8-g6ff5097ee32a-ab1764665171`      | MEIZU 21 Note                                                    |
 | `5.15.167-android13-8-00017-gb1f32b310a30-ab12826353`  | Red Magic 8 Pro                                                  |
 | `5.15.178-android13-8-00025-g7feb0b0b7cd8-ab14134651`  | Sharp AQUOS R8 SH-R80                                            |
@@ -58,14 +63,14 @@ W3 seccomp bypass，即使并非必需，也能节省时间。
 | `6.1.157-android14-11-ga8b0b542991e-ab15601211`        | Infinix GT 30 Pro (X6873), TECNO Camon 40 Pro (TECNO CM7)                                        |
 | `6.1.157-android14-11-gbd23337e42e7-ab14791245`        | Google Pixel 9a (Tensor G4), Google Pixel 7 (Tensor G2)          |
 | `6.1.157-android14-11-g82d681c9b06b-ab14634535`        | Nothing Phone (3a) Pro (A059P)                                   |
-| `6.1.157-android14-11-g27b608536f86-ab14702606`        | Sharp AQUOS sense10 (SH-M33) — Shizuku recommended               |
+| `6.1.157-android14-11-g27b608536f86-ab14702606`        | Sharp AQUOS sense10 (SH-M33) · 推荐 Shizuku                       |
 | `6.1.162-android14-11-gce140c0e5bf5-ab15450923`        | Zenfone 11 Ultra                                                 |
 | `6.1.162-android14-11-g65896c4edca1-ab15242664`      | CMF Phone 2 Pro                                     |
 | `6.1.162-android14-11-g752d9c17787d-ab15574904`        | Google Pixel 9 Pro / 9 Pro Fold (Tensor G4)                      |
 | `6.1.162-android14-11-g5e8b0cffebd1-ab15202165`        | Google Pixel 9a (Tensor G4)                                      |
 | `6.6.30-android15-8-g54dcbfbef792-ab12368803-4k`       | Red Magic Tablet 3 Pro                                           |
 | `6.6.30-android15-8-g6b55ce738535-4k`                  | Redmi 13c                                                        |
-| `6.6.30-android15-8-g24ffe62b0a0e-abogki387229724-4k`  | vivo X200 Pro · 建议使用 Shizuku                                  |
+| `6.6.30-android15-8-g24ffe62b0a0e-abogki387229724-4k`  | vivo X200 Pro · 推荐 Shizuku                                      |
 | `6.6.77-android15-8-g4a507830d890-ab13636293-4k`       | Xiaomi Civi 5 Pro, REDMI K90 / 4 Turbo, POCO F7                  |
 | `6.6.77-android15-8-g63ce7556864c-ab13994517-4k`       | Xiaomi 15                                                        |
 | `6.6.77-android15-8-gca30f3b4bef6-abogki440974771-4k`  | Xiaomi 15 Pro, REDMI K80 Pro / K80 Ultra                         |

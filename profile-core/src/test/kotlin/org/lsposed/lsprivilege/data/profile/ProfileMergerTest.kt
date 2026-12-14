@@ -1,8 +1,11 @@
 package org.lsposed.lsprivilege.data.profile
 
 import org.lsposed.lsprivilege.data.asValueMap
+import org.lsposed.lsprivilege.data.ValueMap
+import org.lsposed.lsprivilege.data.valueListOf
 import org.lsposed.lsprivilege.data.valueMapOf
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class ProfileMergerTest {
@@ -49,4 +52,39 @@ class ProfileMergerTest {
         assertEquals(3L, selected["main"])
         assertEquals(4L, selected["consumer"])
     }
+
+    @Test
+    fun `imported profile cannot define built-in kernel modules`() {
+        val imported = valueMapOf(
+            "kernel_modules" to valueListOf(valueMapOf("loader" to "kernelsu")),
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            merge(imported = imported)
+        }
+    }
+
+    @Test
+    fun `sparse override cannot change loader fallback`() {
+        val overrides = valueMapOf("fallback_to_loader_default" to false)
+        assertThrows(IllegalArgumentException::class.java) {
+            merge(overrides = overrides)
+        }
+    }
+
+    private fun merge(
+        imported: ValueMap? = null,
+        overrides: ValueMap? = null,
+    ): ValueMap = ProfileMerger.resolveMerged(
+        deviceRelease = "r",
+        builtin = valueMapOf(
+            "release" to "r",
+            "kernel_major" to 6L,
+            "execution" to valueMapOf(),
+        ),
+        imported = imported,
+        overrides = overrides,
+        tuningExecution = null,
+        pair = CpuPairView(3, 4),
+        routePresets = emptyMap(),
+    )
 }

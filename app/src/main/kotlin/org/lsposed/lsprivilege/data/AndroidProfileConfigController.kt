@@ -62,7 +62,7 @@ internal class AndroidProfileConfigController(
             ProfileResolver.validateMerged(full, route, fallbackTo).mapTo(mutableSetOf()) { it.fieldPath }
         /* Invalid fields missing from the resolved document still get a row,
          * otherwise the run stays blocked with no red field to fix. */
-        materializeInvalidPaths(full, invalidPaths)
+        materializeInvalidProfilePaths(full, invalidPaths)
         /* The editor shows every field of the active route plus the shared
          * geometry, so a field the profile did not carry appears as an
          * editable `null` row instead of being invisible. */
@@ -436,6 +436,7 @@ internal class AndroidProfileConfigController(
         view["execution"].asValueMap()?.remove("selected_cpus")
         fillRouteExecutionDefaults(view)
         trimRouteTuning(view)
+        view.stripBuiltinOnlyProfileFields()
         return HoconSupport.render(view)
     }
 
@@ -445,6 +446,7 @@ internal class AndroidProfileConfigController(
             release, pair, readAdvancedOverride(release), includeImported = true,
         ) ?: return null
         val view = resolved.copyValue().asValueMap() ?: return null
+        view.stripBuiltinOnlyProfileFields()
         return HoconSupport.render(view)
     }
 
@@ -624,18 +626,6 @@ internal class AndroidProfileConfigController(
     private fun readExecutionTuning(): ValueMap? = runCatching {
         HoconSupport.parseValue(readAsset("$BuiltinDirectory/execution-tuning.conf")).asValueMap()
     }.getOrNull()
-
-    /** Creates null placeholders for invalid fields the document does not carry. */
-    private fun materializeInvalidPaths(profile: ValueMap, invalidPaths: Set<String>) {
-        invalidPaths.forEach { path ->
-            val segments = path.split('.')
-            var node: ValueMap = profile
-            for (index in 0 until segments.size - 1) {
-                node = node.mutableChild(segments[index])
-            }
-            if (!node.containsKey(segments.last())) node[segments.last()] = null
-        }
-    }
 
     /** Initialises a switched-to branch with its fields so they can be filled. */
     private fun routeBranchTemplate(route: String): ValueMap {
@@ -843,6 +833,7 @@ internal class AndroidProfileConfigController(
              * route and its fallback, then drop the groups that are not used. */
             fillRouteExecutionDefaults(exportView)
             trimRouteTuning(exportView)
+            exportView.stripBuiltinOnlyProfileFields()
             File(filesDir, snapshotName(release))
                 .writeText(HoconSupport.render(exportView), StandardCharsets.UTF_8)
             cache(release, buildNativeDocument(release, resolved))

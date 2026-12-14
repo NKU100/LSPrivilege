@@ -37,6 +37,18 @@ LSPrivilege 用 `uname -r` 精确匹配内核版本。匹配不到时应用会�
 
 字段含义、必填矩阵与校验规则见 [Profile 结构文档](PROFILE_SCHEMA_ZH.md)。
 
+## 固件专用 loader 模块
+
+内置 profile 可以为特定固件的已安装 root 管理器声明 `kernel_modules`。
+对应 `.ko` 放在 `app/src/main/assets/kernel_modules/<loader>/`，profile
+同时记录实际字节数和小写 SHA-256。PICO 这类“候选匹配后必须加载，否则拒绝
+运行”的设备设置 `fallback_to_loader_default = false`。
+
+KO 的 `NOTICE.md`、许可证文本和 `SHA256SUMS` 也放在
+`app/src/main/assets/kernel_modules/`。这两个字段只允许出现在内置 profile。
+导入 profile、覆盖层、resolved 导出和 save-modified 文件都不能携带。通用
+GKI profile 通常省略这两个字段，继续使用已有 loader 默认路径。
+
 ## 适配一款内核
 
 1. **确定内核版本。**

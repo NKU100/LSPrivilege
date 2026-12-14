@@ -13,6 +13,7 @@ object ProfileResolver {
         "release", "schema_version", "kernel_major", "recommend_shizuku", "recommend_zygote",
         "route", "fallback", "kernelsnitch", "task_struct", "cred", "offset",
         "kernel_phys_load", "kernel_phys_offset", "waiter_prio_off", "execution",
+        "kernel_modules", "fallback_to_loader_default",
     )
     private val RequiredTopLevel = setOf(
         "release", "schema_version", "kernel_major", "route", "task_struct", "cred", "offset",
@@ -26,6 +27,10 @@ object ProfileResolver {
     private val RequiredOffset = listOf(
         "init_task", "init_cred", "root_task_group", "selinux_enforcing",
     )
+    private val KernelModuleFields = setOf("loader", "asset", "sha256", "size")
+    private val AssetPath = Regex("""kernel_modules/([a-z0-9][a-z0-9_-]*)/[A-Za-z0-9._-]+\.ko""")
+    private val Sha256 = Regex("[0-9a-f]{64}")
+    const val MAX_KERNEL_MODULE_SIZE = 8L * 1024 * 1024
 
     /**
      * Canonical native field lookup over the declared route branches. The v2
@@ -126,6 +131,73 @@ object ProfileResolver {
                     !is Number -> errors += ConfigError("offset.$field", "not a number")
                     else -> if (value.toLong() == 0L) {
                         errors += ConfigError("offset.$field", "zero")
+                    }
+                }
+            }
+        }
+        errors += validateKernelModules(profile)
+        return errors
+    }
+
+    fun validateKernelModules(profile: Map<String, Any?>): List<ConfigError> {
+        val errors = mutableListOf<ConfigError>()
+        profile["fallback_to_loader_default"]?.let { value ->
+            if (value !is Boolean) {
+                errors += ConfigError("fallback_to_loader_default", "not a boolean")
+            }
+        }
+        val rawModules = profile["kernel_modules"] ?: return errors
+        val modules = rawModules as? List<*>
+        if (modules == null) {
+            errors += ConfigError("kernel_modules", "not an array")
+            return errors
+        }
+        val loaders = mutableSetOf<String>()
+        for ((index, raw) in modules.withIndex()) {
+            val prefix = "kernel_modules.$index"
+            val module = raw as? Map<*, *>
+            if (module == null) {
+                errors += ConfigError(prefix, "not an object")
+                continue
+            }
+            for (key in module.keys) {
+                if (key.toString() !in KernelModuleFields) {
+                    errors += ConfigError("$prefix.$key", "unknown field")
+                }
+            }
+            val loader = module["loader"] as? String
+            if (loader.isNullOrEmpty()) {
+                errors += ConfigError("$prefix.loader", "missing or empty")
+            } else if (loader !in KernelModuleLoaders.supported) {
+                errors += ConfigError("$prefix.loader", "unsupported loader")
+            } else if (!loaders.add(loader)) {
+                errors += ConfigError("$prefix.loader", "duplicate loader")
+            }
+            val asset = module["asset"] as? String
+            val match = asset?.let(AssetPath::matchEntire)
+            if (asset.isNullOrEmpty() || asset.contains("..") || match == null) {
+                errors += ConfigError("$prefix.asset", "invalid asset path")
+            } else if (loader != null && match.groupValues[1] != loader) {
+                errors += ConfigError("$prefix.asset", "asset directory does not match loader")
+            }
+            val sha256 = module["sha256"] as? String
+            if (sha256 == null || !Sha256.matches(sha256)) {
+                errors += ConfigError("$prefix.sha256", "invalid SHA-256")
+            }
+            when (val size = module["size"]) {
+                null -> errors += ConfigError("$prefix.size", "missing")
+                else -> {
+                    val value = when (size) {
+                        is Byte -> size.toLong()
+                        is Short -> size.toLong()
+                        is Int -> size.toLong()
+                        is Long -> size
+                        else -> null
+                    }
+                    if (value == null) {
+                        errors += ConfigError("$prefix.size", "not an integer")
+                    } else if (value < 1 || value > MAX_KERNEL_MODULE_SIZE) {
+                        errors += ConfigError("$prefix.size", "out of range")
                     }
                 }
             }

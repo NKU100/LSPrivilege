@@ -1,6 +1,9 @@
 package org.lsposed.lsprivilege.data
 
 import android.content.Context
+import org.lsposed.lsprivilege.data.profile.ProfileResolver
+import org.lsposed.lsprivilege.domain.model.KernelModuleCandidate
+import org.lsposed.lsprivilege.domain.model.KernelModulePlan
 
 /**
  * Runtime catalogue of the bundled profiles, loaded from kernel_profiles/
@@ -14,6 +17,7 @@ internal class BuiltinProfileCatalog(context: Context) {
         val release: String,
         val recommendShizuku: Boolean,
         val recommendZygote: Boolean,
+        val kernelModulePlan: KernelModulePlan?,
         val fields: Map<String, Long>,
     )
 
@@ -39,6 +43,9 @@ internal class BuiltinProfileCatalog(context: Context) {
         entries.associate { it.release to it.fields }
     }
 
+    fun kernelModulePlan(release: String): KernelModulePlan? =
+        entries.firstOrNull { it.release == release }?.kernelModulePlan
+
     private fun loadEntries(): List<Entry> = runCatching {
         val index = readAsset("$BuiltinDirectory/index.conf")
             ?.let { HoconSupport.parseValue(it).asValueMap() } ?: return emptyList()
@@ -50,13 +57,16 @@ internal class BuiltinProfileCatalog(context: Context) {
             if (release.isEmpty() || file.isEmpty()) return@mapNotNull null
             val profile = readAsset("$BuiltinDirectory/$file")
                 ?.let { HoconSupport.parseValue(it).asValueMap() } ?: return@mapNotNull null
-            val fields = flatten(profile)
-            Entry(
-                release = release,
-                recommendShizuku = fields["recommend_shizuku"] == 1L,
-                recommendZygote = fields["recommend_zygote"] == 1L,
-                fields = fields,
-            )
+            runCatching {
+                val fields = flatten(profile)
+                Entry(
+                    release = release,
+                    recommendShizuku = fields["recommend_shizuku"] == 1L,
+                    recommendZygote = fields["recommend_zygote"] == 1L,
+                    kernelModulePlan = parseKernelModulePlan(profile),
+                    fields = fields,
+                )
+            }.getOrNull()
         }
     }.getOrDefault(emptyList())
 
@@ -111,4 +121,30 @@ internal class BuiltinProfileCatalog(context: Context) {
     private companion object {
         const val BuiltinDirectory = "kernel_profiles"
     }
+}
+
+internal fun parseKernelModulePlan(profile: ValueMap): KernelModulePlan? {
+    val errors = ProfileResolver.validateKernelModules(profile)
+    require(errors.isEmpty()) {
+        "invalid kernel_modules: ${errors.joinToString()}"
+    }
+    val modules = profile["kernel_modules"].asValueList() ?: return null
+    val candidates = modules.map { raw ->
+        val module = requireNotNull(raw.asValueMap()) { "kernel module is not an object" }
+        val loader = requireNotNull(module["loader"] as? String) { "kernel module loader missing" }
+        val asset = requireNotNull(module["asset"] as? String) { "kernel module asset missing" }
+        val sha256 = requireNotNull(module["sha256"] as? String) { "kernel module SHA-256 missing" }
+        val size = when (val rawSize = module["size"]) {
+            is Byte -> rawSize.toLong()
+            is Short -> rawSize.toLong()
+            is Int -> rawSize.toLong()
+            is Long -> rawSize
+            else -> error("kernel module size is not an integer")
+        }
+        KernelModuleCandidate(loader, asset, sha256, size)
+    }
+    return KernelModulePlan(
+        candidates = candidates,
+        fallbackToLoaderDefault = profile["fallback_to_loader_default"] as? Boolean ?: true,
+    )
 }

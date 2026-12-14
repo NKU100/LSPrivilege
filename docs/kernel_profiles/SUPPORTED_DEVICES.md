@@ -21,12 +21,18 @@ Rows without the marker don't turn the switch on automatically, but **you can
 enable it manually on any device**. Running via Shizuku skips the W3 seccomp
 bypass there as well, so it saves time even where it isn't required.
 
+Rows marked **Zygote recommended** ship a profile with `recommend_zygote = 1`.
+The app turns on the Zygote handoff switch at startup. After W2 obtains root,
+the root script runs from a zygote child without the App seccomp filter, so W3
+is skipped.
+
 Sorted by kernel version (major.minor.patch), ascending. Rows with the same version keep their original relative order. Only two rows were out of place, and they have been moved:
 - `6.1.134` used to come before `6.1.115`; it now comes after `6.1.118`.
 - `6.1.138-...g51f8c580613d` used to sit in the middle of the `6.1.145` rows; it is back after the other `6.1.138` rows.
 
 | Kernel                                                 | Devices                                                          |
 |--------------------------------------------------------|------------------------------------------------------------------|
+| `5.10.198-perf-g49587cd7a509-ab176`                    | PICO 4 Ultra China (PICO OS 5.15.8.U) · Zygote recommended       |
 | `5.10.236-android12-9-00014-gb97c62c4e7d1`             | Sony Xperia 5 IV (SO-54C / PDX-224)                              |
 | `5.15.41-android13-8-g8dc4c75ab7d8-ab1673212412`       | MEIZU 20 Pro · Shizuku recommended                               |
 | `5.15.119-android13-8-g6ff5097ee32a-ab1764665171`      | MEIZU 21 Note                                                    |
@@ -61,7 +67,7 @@ Sorted by kernel version (major.minor.patch), ascending. Rows with the same vers
 | `6.1.157-android14-11-ga8b0b542991e-ab15601211`        | Infinix GT 30 Pro (X6873), TECNO Camon 40 Pro (TECNO CM7)                                        |
 | `6.1.157-android14-11-gbd23337e42e7-ab14791245`        | Google Pixel 9a (Tensor G4), Google Pixel 7 (Tensor G2)          |
 | `6.1.157-android14-11-g82d681c9b06b-ab14634535`        | Nothing Phone (3a) Pro (A059P)                                   |
-| `6.1.157-android14-11-g27b608536f86-ab14702606`        | Sharp AQUOS sense10 (SH-M33) — Shizuku recommended               |
+| `6.1.157-android14-11-g27b608536f86-ab14702606`        | Sharp AQUOS sense10 (SH-M33) · Shizuku recommended               |
 | `6.1.162-android14-11-gce140c0e5bf5-ab15450923`        | Zenfone 11 Ultra                                                 |
 | `6.1.162-android14-11-g65896c4edca1-ab15242664`      | CMF Phone 2 Pro                                      |
 | `6.1.162-android14-11-g752d9c17787d-ab15574904`        | Google Pixel 9 Pro / 9 Pro Fold (Tensor G4)                      |

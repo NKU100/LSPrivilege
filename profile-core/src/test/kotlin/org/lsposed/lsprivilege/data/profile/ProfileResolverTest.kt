@@ -1,6 +1,7 @@
 package org.lsposed.lsprivilege.data.profile
 
 import org.lsposed.lsprivilege.data.asValueMap
+import org.lsposed.lsprivilege.data.valueListOf
 import org.lsposed.lsprivilege.data.valueMapOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -80,6 +81,111 @@ class ProfileResolverTest {
     }
 
     @Test
+    fun `validateMerged accepts a loader candidate and boolean fallback`() {
+        val profile = validProfile()
+        profile["fallback_to_loader_default"] = false
+        profile["kernel_modules"] = valueListOf(moduleCandidate())
+        assertEquals(emptyList<ConfigError>(), ProfileResolver.validateMerged(profile, "select_stack", "none"))
+    }
+
+    @Test
+    fun `validateMerged accepts one candidate for each implemented loader`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(),
+            moduleCandidate(
+                loader = "apatch",
+                asset = "kernel_modules/apatch/android12-5.10-pico-ab176.ko",
+            ),
+        )
+        assertEquals(emptyList<ConfigError>(), ProfileResolver.validateMerged(profile, "select_stack", "none"))
+    }
+
+    @Test
+    fun `validateMerged rejects duplicate loaders`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(moduleCandidate(), moduleCandidate())
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.1.loader" && it.message == "duplicate loader" })
+    }
+
+    @Test
+    fun `validateMerged rejects an unsupported loader`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(
+                loader = "unknown_loader",
+                asset = "kernel_modules/unknown_loader/android12-5.10-pico-ab176.ko",
+            ),
+        )
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.0.loader" && it.message == "unsupported loader" })
+    }
+
+    @Test
+    fun `validateMerged rejects an asset outside the loader directory`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(asset = "kernel_modules/apatch/android12-5.10-pico-ab176.ko"),
+        )
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.0.asset" })
+    }
+
+    @Test
+    fun `validateMerged rejects dot dot asset names`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(asset = "kernel_modules/kernelsu/..ko"),
+        )
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(
+            errors.any {
+                it.fieldPath == "kernel_modules.0.asset" &&
+                    it.message == "invalid asset path"
+            },
+        )
+    }
+
+    @Test
+    fun `validateMerged rejects invalid digest size and fallback type`() {
+        val profile = validProfile()
+        profile["fallback_to_loader_default"] = "yes"
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(sha256 = "A".repeat(64), size = 0L),
+        )
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(errors.any { it.fieldPath == "fallback_to_loader_default" })
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.0.sha256" })
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.0.size" })
+    }
+
+    @Test
+    fun `validateMerged rejects a floating point candidate size`() {
+        val profile = validProfile()
+        val candidate = moduleCandidate()
+        candidate["size"] = 422208.0
+        profile["kernel_modules"] = valueListOf(candidate)
+
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+
+        assertTrue(
+            errors.any {
+                it.fieldPath == "kernel_modules.0.size" &&
+                    it.message == "not an integer"
+            },
+        )
+    }
+
+    @Test
+    fun `validateMerged rejects unknown candidate fields`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(moduleCandidate() + ("manager" to "kernelsu"))
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.0.manager" })
+    }
+
+    @Test
     fun `executionFromMerged flattens nested values`() {
         val profile = valueMapOf(
             "execution" to valueMapOf(
@@ -107,5 +213,17 @@ class ProfileResolverTest {
         "offset" to valueMapOf(
             "init_task" to 1, "init_cred" to 1, "root_task_group" to 1, "selinux_enforcing" to 1,
         ),
+    )
+
+    private fun moduleCandidate(
+        loader: String = "kernelsu",
+        asset: String = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
+        sha256: String = "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d",
+        size: Long = 422208L,
+    ): MutableMap<String, Any?> = valueMapOf(
+        "loader" to loader,
+        "asset" to asset,
+        "sha256" to sha256,
+        "size" to size,
     )
 }
