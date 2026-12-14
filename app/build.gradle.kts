@@ -72,6 +72,8 @@ android {
     }
     androidResources {
         localeFilters += listOf("en", "zh", "pt", "es", "ar")
+        // Native modules stay byte-addressable in the APK for direct inspection.
+        noCompress += "ko"
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true

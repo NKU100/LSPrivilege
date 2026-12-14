@@ -2,6 +2,7 @@ package org.lsposed.lsprivilege.data
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
 import java.io.File
 
 /** Finds root-manager candidates and orders them for ksud resolution. */
@@ -70,14 +71,54 @@ object ManagerScanner {
         }
     }.getOrDefault(false)
 
-    /** First manager daemon binary (`libksud.so` / `libapd.so`, or Nova's
-     * randomized ksud) in [resolvePackages] order. */
-    fun resolveDaemonBinary(pm: PackageManager, chosen: String?): File? =
-        resolvePackages(chosen).firstNotNullOfOrNull { pkg ->
+    data class DaemonCandidate(
+        val packageName: String,
+        val binary: File,
+        val loader: String,
+    )
+
+    fun loaderFor(binary: File?): String =
+        if (isApatch(binary)) KernelModuleLoaders.APATCH else KernelModuleLoaders.KERNELSU
+
+    internal fun daemonPackages(chosen: String?): List<String> =
+        chosen?.trim()?.takeIf { it.isNotEmpty() }?.let(::listOf) ?: BUILTIN
+
+    fun resolveDaemonCandidates(
+        pm: PackageManager,
+        chosen: String?,
+    ): List<DaemonCandidate> =
+        daemonPackages(chosen).mapNotNull { pkg ->
             runCatching {
                 findDaemonBinary(pkg, pm.getApplicationInfo(pkg, 0).nativeLibraryDir)
+                    ?.let { binary ->
+                        DaemonCandidate(pkg, binary, loaderFor(binary))
+                    }
             }.getOrNull()
         }
+
+    /** First manager daemon binary (`libksud.so` / `libapd.so`, or Nova's
+     * randomized ksud) in strict selection order. */
+    fun resolveDaemonBinary(pm: PackageManager, chosen: String?): File? =
+        resolveDaemonCandidates(pm, chosen).firstOrNull()?.binary
+
+    /** Require a caller-provided daemon path to be the selected package's
+     * canonical native-library daemon, not an arbitrary executable path. */
+    fun daemonBelongsToPackage(
+        pm: PackageManager,
+        packageName: String?,
+        daemonPath: String?,
+    ): Boolean {
+        val selected = packageName?.trim().orEmpty()
+        if (selected.isEmpty() || daemonPath.isNullOrBlank()) return false
+        return runCatching {
+            val nativeLibraryDir =
+                File(pm.getApplicationInfo(selected, 0).nativeLibraryDir).canonicalFile
+            val expected = findDaemonBinary(selected, nativeLibraryDir.path)?.canonicalFile
+                ?: return@runCatching false
+            val requested = File(daemonPath).canonicalFile
+            requested.isFile && requested == expected
+        }.getOrDefault(false)
+    }
 
     /** True when [binary] is APatch's apd daemon (`libapd.so` / `apd`). */
     fun isApatch(binary: File?): Boolean =

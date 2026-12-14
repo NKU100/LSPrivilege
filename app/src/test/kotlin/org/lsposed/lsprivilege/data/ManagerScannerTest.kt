@@ -1,9 +1,11 @@
 package org.lsposed.lsprivilege.data
 
 import org.lsposed.lsprivilege.data.ManagerScanner.Candidate
+import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class ManagerScannerTest {
     private fun candidate(
@@ -54,6 +56,23 @@ class ManagerScannerTest {
             listOf("custom.pkg") + ManagerScanner.BUILTIN,
             ManagerScanner.resolvePackages("custom.pkg"),
         )
+    }
+
+    @Test
+    fun `loader mapping distinguishes APatch from KernelSU daemons`() {
+        assertEquals(KernelModuleLoaders.APATCH, ManagerScanner.loaderFor(File("libapd.so")))
+        assertEquals(KernelModuleLoaders.APATCH, ManagerScanner.loaderFor(File("apd")))
+        assertEquals(KernelModuleLoaders.KERNELSU, ManagerScanner.loaderFor(File("libksud.so")))
+        assertEquals(KernelModuleLoaders.KERNELSU, ManagerScanner.loaderFor(null))
+    }
+
+    @Test
+    fun `explicit daemon resolution checks only the selected package`() {
+        assertEquals(
+            listOf("me.bmax.apatch"),
+            ManagerScanner.daemonPackages("me.bmax.apatch"),
+        )
+        assertEquals(ManagerScanner.BUILTIN, ManagerScanner.daemonPackages(null))
     }
 
     @Test

@@ -155,4 +155,33 @@ class ManagerScannerScanTest {
         assertFalse(result[0].hasKsud)
         assertEquals(null, ManagerScanner.findDaemonBinary("com.example.fakenova", dir.absolutePath))
     }
+
+    @Test
+    fun `daemon path must belong to the selected manager package`() {
+        install("me.weishu.kernelsu", system = false, ksud = true)
+        val info = pm.getApplicationInfo("me.weishu.kernelsu", 0)
+        val daemon = File(info.nativeLibraryDir, "libksud.so")
+
+        assertTrue(
+            ManagerScanner.daemonBelongsToPackage(
+                pm,
+                "me.weishu.kernelsu",
+                daemon.absolutePath,
+            ),
+        )
+        assertFalse(
+            ManagerScanner.daemonBelongsToPackage(
+                pm,
+                "me.weishu.kernelsu",
+                File(app.cacheDir, "libksud.so").apply { writeText("stub") }.absolutePath,
+            ),
+        )
+        assertFalse(
+            ManagerScanner.daemonBelongsToPackage(
+                pm,
+                "missing.package",
+                daemon.absolutePath,
+            ),
+        )
+    }
 }

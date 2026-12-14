@@ -10,6 +10,7 @@ import androidx.core.net.toUri
 import org.lsposed.lsprivilege.BuildConfig
 import org.lsposed.lsprivilege.BuildInfo
 import org.lsposed.lsprivilege.data.ManagerScanner
+import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
 import org.lsposed.lsprivilege.domain.model.CpuPair
 import org.lsposed.lsprivilege.domain.model.DebugSettings
 import org.lsposed.lsprivilege.domain.model.KernelSnapshot
@@ -18,6 +19,8 @@ import org.lsposed.lsprivilege.data.ota.OtaPayloadExtractor
 import org.lsposed.lsprivilege.domain.model.OffsetImportResult
 import org.lsposed.lsprivilege.domain.model.ParseResult
 import org.lsposed.lsprivilege.domain.model.ProfileConfig
+import org.lsposed.lsprivilege.domain.model.RootLoadPlan
+import org.lsposed.lsprivilege.domain.model.StagedKernelModule
 import org.lsposed.lsprivilege.domain.model.UserProfileFile
 import org.lsposed.lsprivilege.domain.repository.LSPrivilegeRepository
 import org.lsposed.lsprivilege.domain.repository.ProfileConfigController
@@ -86,6 +89,7 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
         userProfileStore,
         preferences,
     )
+    private val kernelModuleStager = KernelModuleStager(appContext, filesDir)
     private val cpuPairs = mutableListOf<CpuPair>()
     private val cpuPairLabels = mutableListOf<String>()
     private var selectedCpuPair = 0
@@ -458,11 +462,30 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
                      * effective one native will actually receive. */
                     val runtimeBlob = effectiveRuntimeBlob(profileBlob)
                     dumpRuntimeProfile(archivedLog, writeSidecar, release, pair, runtimeBlob)
+                    val rootLoadPlan = try {
+                        resolveRootLoadPlan(release, archivedLog)
+                    } catch (error: Exception) {
+                        archivedLog(
+                            "<s> error: root load plan failed: " +
+                                "${error::class.simpleName}: ${error.message}",
+                        )
+                        return@withDebugAttackLog 1
+                    }
+                    val staged = try {
+                        stageKernelModule(rootLoadPlan, archivedLog)
+                    } catch (error: Exception) {
+                        archivedLog(
+                            "<s> error: kernel module staging failed: " +
+                                "${error::class.simpleName}: ${error.message}",
+                        )
+                        return@withDebugAttackLog 1
+                    }
                     archivedLog("<b> starting UserService")
                     resetRunState()
                     shizukuRunner.run(
                         pair, safeModeEnabled, forceAttackTest, runtimeBlob, debugDir,
-                        selectedManagerPackage(), archivedLog,
+                        rootLoadPlan.managerPackage, rootLoadPlan.daemon?.absolutePath,
+                        rootLoadPlan.loader ?: KernelModuleLoaders.KERNELSU, staged, archivedLog,
                     ) { step, status ->
                         if (status == "disabled") clearRunState() else applyRunStatus(step, status)
                     }
@@ -607,14 +630,6 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
         return try {
             val binary = File(appContext.applicationInfo.nativeLibraryDir, binaryName)
             require(binary.isFile) { "missing native binary: ${binary.absolutePath}" }
-            val ksud = resolveKsudPath(onLog)
-            val isApatch = ManagerScanner.isApatch(ksud)
-            val daemonTag = if (isApatch) "[apd]" else "[ksu]"
-            if (ksud != null) {
-                onLog("<k> ${if (isApatch) "apd" else "ksud"} ready: ${ksud.absolutePath}")
-            } else {
-                onLog("<k> warning: ksud/apd not found")
-            }
             // U01-S14: a per-run KernelSU log path so a previous run's markers
             // can never satisfy the handoff probe; passed to the native process.
             val ksuLog = File(workDir, ksuLogName(System.currentTimeMillis()))
@@ -642,6 +657,10 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
                 ?: error("profile is unavailable for $release")
             profileBlob = effectiveRuntimeBlob(profileBlob)
             dumpRuntimeProfile(onLog, writeSidecar, release, pair, profileBlob)
+            val rootLoadPlan = resolveRootLoadPlan(release, onLog)
+            val stagedKernelModule = stageKernelModule(rootLoadPlan, onLog)
+            val daemonTag =
+                if (rootLoadPlan.loader == KernelModuleLoaders.APATCH) "[apd]" else "[ksu]"
             val ksuOffset = AtomicLong()
             val nativeOffset = AtomicLong()
             val processRef = AtomicReference<Process?>(null)
@@ -677,6 +696,13 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
             if (!debugDir.isNullOrEmpty()) {
                 argv += listOf("--dump-kernel-log", debugDir)
             }
+            if (stagedKernelModule != null) {
+                argv += listOf(
+                    "--kernel-module", stagedKernelModule.file.absolutePath,
+                    "--kernel-module-sha256", stagedKernelModule.sha256,
+                    "--kernel-module-size", stagedKernelModule.size.toString(),
+                )
+            }
             val command = ProcessBuilder(argv)
                 .directory(workDir)
                 .redirectErrorStream(true)
@@ -686,7 +712,9 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
                     environment()["TMPDIR"] = workDir.absolutePath
                     environment()["HOME"] = workDir.absolutePath
                     environment()["LSPRIVILEGE_KSU_LOG"] = ksuLog.absolutePath
-                    if (ksud != null) environment()["LSPRIVILEGE_KSUD"] = ksud.absolutePath
+                    rootLoadPlan.daemon?.let {
+                        environment()["LSPRIVILEGE_KSUD"] = it.absolutePath
+                    }
                 }
             onLog("<b> starting native: ${binary.absolutePath}")
             resetRunState()
@@ -1069,13 +1097,51 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
 
     private fun firstValidProperty(vararg keys: String): String? = keys.asSequence().firstNotNullOfOrNull { validDeviceName(systemProperty(it)) }
 
-    /** First manager daemon binary (libksud.so / libapd.so) in resolvePackages order, or null. */
-    private fun resolveKsudPath(onLog: (String) -> Unit): File? =
-        ManagerScanner.resolveDaemonBinary(appContext.packageManager, selectedManagerPackage())
-            ?: run {
-                onLog("<k> no manager app with libksud.so / libapd.so found")
-                null
-            }
+    private fun resolveRootLoadPlan(
+        release: String,
+        onLog: (String) -> Unit,
+    ): RootLoadPlan {
+        val profileRelease = profileController.activeBuiltinRelease() ?: release
+        val modulePlan = builtinProfiles.kernelModulePlan(profileRelease)
+        val daemonCandidates = ManagerScanner.resolveDaemonCandidates(
+            appContext.packageManager,
+            selectedManagerPackage(),
+        )
+        val plan = RootLoadPlanResolver.resolve(
+            requestedPackage = selectedManagerPackage(),
+            daemons = daemonCandidates,
+            modulePlan = modulePlan,
+        )
+        if (plan.daemon == null) {
+            onLog("<k> warning: ksud/apd not found")
+        } else {
+            val daemonName =
+                if (plan.loader == KernelModuleLoaders.APATCH) "apd" else "ksud"
+            onLog(
+                "<k> $daemonName ready: ${plan.daemon.absolutePath} " +
+                    "loader=${plan.loader}",
+            )
+        }
+        KernelModuleLoaderCapability.requireExplicitModule(plan, onLog)
+        if (modulePlan != null && plan.candidate == null) {
+            onLog(
+                "<k> kernel module candidate absent for ${plan.loader}; " +
+                    "loader default allowed",
+            )
+        }
+        return plan
+    }
+
+    private fun stageKernelModule(
+        rootLoadPlan: RootLoadPlan,
+        onLog: (String) -> Unit,
+    ): StagedKernelModule? {
+        val candidate = rootLoadPlan.candidate ?: return null
+        val loader = requireNotNull(rootLoadPlan.loader) {
+            "kernel module loader is unavailable"
+        }
+        return kernelModuleStager.stage(loader, candidate, onLog)
+    }
 
     private suspend fun runProcess(
         builder: ProcessBuilder,
