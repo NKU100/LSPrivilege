@@ -72,11 +72,33 @@ Add language-switch links at the top of each version. Chinese prose links to the
 Commit `<hash>` (`<commit message>`)
 ## Device and entry point  # Model, kernel uname -r, entry point, uid/selinux/seccomp, home
 ## Result                  # route_done count and status/clean/step/errno, child is root, handoff, whether a panic occurred
-## Logs                    # Filenames matching the device's Download/lsprivilege-debug-log/<time>/ directory
+## Logs                    # Sanitized archived filenames and the redaction fields applied
 ## Change description      # Behavioral differences covered by this verification
 ```
 
 Keep the S/CPP/U01/NS*/PROFILE-* ID prefixes. Archive failures on the same terms as passes. Failure records state the impact, including panic, reboot, and duration, the root cause, and action items. Use postmortem fields without assigning blame.
+
+### Sanitize gate logs
+
+Raw device logs and UI dumps MUST be redacted before they enter the
+repository. Keep unredacted captures only in private local artifact storage
+when they are needed to reproduce a failure.
+
+Redact or replace:
+
+- serial numbers, IMEI/MEID, Android ID, advertising ID, and other stable
+  device identifiers;
+- phone numbers, account names, email addresses, contacts, notification
+  bodies, and user-visible file names;
+- Wi-Fi SSIDs/BSSIDs, Bluetooth addresses, MAC/IP addresses, and location;
+- ADB pairing codes, signing private keys, passwords, cookies, tokens, and
+  other authentication material.
+
+Keep evidence needed to verify the run, including device model, firmware and
+build identifiers, kernel `uname -r`, route selection, app/package UIDs,
+SELinux/seccomp state, handoff result, module names and sizes, and public
+SHA-256 values. Use stable placeholders such as `serial redacted` or
+`<redacted:ssid>`, and list the redacted categories in the gate record.
 
 ## Workflow
 
@@ -90,6 +112,7 @@ Keep the S/CPP/U01/NS*/PROFILE-* ID prefixes. Archive failures on the same terms
 - [ ] The document type and intended reader are clear
 - [ ] No vague conclusions; facts are traceable and numbers are checkable
 - [ ] Template fields are complete, including commit, date, and log names
+- [ ] Gate logs list the redacted categories and contain no private identifiers
 - [ ] Both languages agree; relative links work
 - [ ] Deletions and archival are reflected in `AGENTS.md`
 

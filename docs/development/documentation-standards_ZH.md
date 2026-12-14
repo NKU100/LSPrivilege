@@ -77,12 +77,29 @@
 对应提交 `<hash>`（`<commit message>`）
 ## 设备与入口   # 型号、kernel uname -r、入口、uid/selinux/seccomp、home
 ## 结果         # route_done 计数与 status/clean/step/errno、child is root、handoff、panic 与否
-## 日志         # 文件名（与设备 Download/lsprivilege-debug-log/<时间>/ 对应）
+## 日志         # 脱敏后的归档文件名与已处理的脱敏类别
 ## 变更说明     # 本次验证针对的行为差异
 ```
 
 编号前缀沿用 S/CPP/U01/NS*/PROFILE-*。失败与通过同等归档。失败记录写清影响（panic/重启/时长）、
 根因与行动项，不追责，按事后剖析的字段写。
+
+### 门禁日志脱敏
+
+原始设备日志和 UI dump 进入仓库前必须脱敏。复现问题确需保留原文时，只保存在本地私有
+artifact 目录。
+
+以下内容必须替换或删除：
+
+- 序列号、IMEI/MEID、Android ID、广告 ID 及其他稳定设备标识；
+- 手机号、账号名、邮箱、联系人、通知正文和用户可见文件名；
+- Wi-Fi SSID/BSSID、蓝牙地址、MAC/IP 地址和位置信息；
+- ADB 配对码、签名私钥、密码、Cookie、Token 及其他认证材料。
+
+用于验证运行的证据应当保留，包括设备型号、固件与 build 标识、kernel `uname -r`、
+route 选择、app/package UID、SELinux/seccomp 状态、handoff 结果、模块名与大小以及
+公开 SHA-256。使用 `serial redacted`、`<redacted:ssid>` 等稳定占位符，并在门禁记录中
+列出已脱敏类别。
 
 ## 流程
 
@@ -96,6 +113,7 @@
 - [ ] 类型选对、读者明确
 - [ ] 没有模糊结论；事实可追溯；数字可核对
 - [ ] 模板字段完整（commit、日期、日志名）
+- [ ] 门禁日志列出脱敏类别，且不含私人标识
 - [ ] 双语同步；链接可用（相对路径）
 - [ ] 删除/归档已反映到 `AGENTS.md`
 
