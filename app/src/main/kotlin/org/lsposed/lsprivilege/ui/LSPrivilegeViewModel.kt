@@ -561,6 +561,25 @@ class LSPrivilegeViewModel(
         send(LSPrivilegeEffect.Toast(R.string.profile_reverted))
     }
 
+    /** Drops sparse overrides for this kernel, leaving builtin/imported input. */
+    fun onResetProfileOverrides() {
+        val snapshot = kernelSnapshot ?: return
+        val pair = snapshot.cpuPairs.getOrNull(snapshot.selectedCpuPair) ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            val config = runCatching {
+                profileController.reset(snapshot.kernelRelease, pair)
+            }.getOrNull()
+            if (config == null) {
+                send(LSPrivilegeEffect.Toast(R.string.execution_save_failed))
+                return@launch
+            }
+            applyExecutionConfig(config, preserveEditing = false)
+            applyAdvancedConfig(config, preserveEditing = false)
+            refreshSnapshot()
+            send(LSPrivilegeEffect.Toast(R.string.profile_overrides_reset))
+        }
+    }
+
     private fun loadEditSession(preserveEditing: Boolean = false) {
         val snapshot = kernelSnapshot ?: return
         val pair = snapshot.cpuPairs.getOrNull(snapshot.selectedCpuPair) ?: return

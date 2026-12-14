@@ -126,6 +126,8 @@
     <string name="profile_save">حفظ</string>
     <string name="profile_save_as">حفظ باسم</string>
     <string name="profile_revert">التراجع عن التعديلات</string>
+    <string name="profile_reset_overrides">إعادة تعيين التجاوزات</string>
+    <string name="profile_overrides_reset">تمت إعادة تعيين التجاوزات</string>
     <string name="profile_saved">تم الحفظ</string>
     <string name="profile_saved_as_new">تم الحفظ كبروفايل جديد</string>
     <string name="profile_reverted">تم التراجع عن التعديلات</string>

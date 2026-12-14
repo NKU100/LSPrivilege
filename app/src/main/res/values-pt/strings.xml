@@ -211,6 +211,8 @@ Substituí-los pelos novos valores?"</string>
 <string name="profile_invalid">Os parâmetros do perfil são inválidos; corrija os campos vermelhos primeiro</string>
 <string name="profile_not_loaded">Nenhuma configuração carregada</string>
 <string name="profile_revert">Reverter edições</string>
+<string name="profile_reset_overrides">Redefinir substituições</string>
+<string name="profile_overrides_reset">Substituições redefinidas</string>
 <string name="profile_reverted">Edições revertidas</string>
 <string name="profile_save">Salvar</string>
 <string name="profile_save_as">Salvar como</string>

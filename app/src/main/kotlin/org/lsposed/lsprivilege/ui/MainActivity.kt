@@ -208,6 +208,7 @@ private fun LSPrivilegeRoute(
             override fun onSaveProfileAs() = viewModel.onSaveProfileAs()
             override fun onExportProfileEdits() = viewModel.onExportProfileEdits()
             override fun onRevertProfileEdits() = viewModel.onRevertProfileEdits()
+            override fun onResetProfileOverrides() = viewModel.onResetProfileOverrides()
             override fun onOpenAdvanced() = viewModel.onOpenAdvanced()
             override fun onCloseAdvanced() = viewModel.onCloseAdvanced()
             override fun onShowAbout() = viewModel.onShowAbout()

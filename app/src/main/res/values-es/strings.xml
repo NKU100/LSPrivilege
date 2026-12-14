@@ -126,6 +126,8 @@
     <string name="profile_save">Guardar</string>
     <string name="profile_save_as">Guardar como</string>
     <string name="profile_revert">Deshacer cambios</string>
+    <string name="profile_reset_overrides">Restablecer ajustes</string>
+    <string name="profile_overrides_reset">Ajustes restablecidos</string>
     <string name="profile_saved">Guardado</string>
     <string name="profile_saved_as_new">Guardado como perfil nuevo</string>
     <string name="profile_reverted">Cambios deshechos</string>

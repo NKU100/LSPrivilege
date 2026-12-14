@@ -130,6 +130,8 @@
     <string name="profile_save">Save</string>
     <string name="profile_save_as">Save as</string>
     <string name="profile_revert">Revert edits</string>
+    <string name="profile_reset_overrides">Reset overrides</string>
+    <string name="profile_overrides_reset">Overrides reset</string>
     <string name="profile_saved">Saved</string>
     <string name="profile_saved_as_new">Saved as a new profile</string>
     <string name="profile_reverted">Edits reverted</string>

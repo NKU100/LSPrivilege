@@ -218,6 +218,7 @@ interface LSPrivilegeActions {
     fun onSaveProfileAs()
     fun onExportProfileEdits()
     fun onRevertProfileEdits()
+    fun onResetProfileOverrides()
     fun onOpenAdvanced()
     fun onCloseAdvanced()
     fun onShowAbout()

@@ -772,6 +772,11 @@ internal fun ProfileOverrideScreen(
                         onClick = actions::onRevertProfileEdits,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    TextButton(
+                        text = stringResource(R.string.profile_reset_overrides),
+                        onClick = actions::onResetProfileOverrides,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
             item(key = "bottom-space") {

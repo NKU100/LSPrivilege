@@ -130,6 +130,8 @@
     <string name="profile_save">保存</string>
     <string name="profile_save_as">另存为</string>
     <string name="profile_revert">回退编辑</string>
+    <string name="profile_reset_overrides">重置覆盖设置</string>
+    <string name="profile_overrides_reset">已重置覆盖设置</string>
     <string name="profile_saved">已保存</string>
     <string name="profile_saved_as_new">已另存为新配置</string>
     <string name="profile_reverted">已回退编辑</string>
