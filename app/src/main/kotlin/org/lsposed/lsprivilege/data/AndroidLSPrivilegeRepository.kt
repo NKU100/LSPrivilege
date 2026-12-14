@@ -49,6 +49,12 @@ internal fun resolveCpuPairSelection(
     return cpuPairs.indexOf(recommendation).takeIf { it >= 0 } ?: selectedIndex
 }
 
+internal fun resolveToggleSelection(
+    preferenceSet: Boolean,
+    explicitValue: Boolean,
+    recommendation: Boolean,
+): Boolean = if (preferenceSet) explicitValue else recommendation
+
 /** Android implementation of the domain repository. All platform I/O lives here. */
 class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
     private companion object {
@@ -175,10 +181,18 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
          * it in both directions. */
         val recommendShizuku = release in builtinProfiles.recommendShizuku ||
             importedOffsetsRecommendShizuku(release)
-        val shizukuActive = if (shizukuPreferenceSet) shizukuEnabled else recommendShizuku
+        val shizukuActive = resolveToggleSelection(
+            preferenceSet = shizukuPreferenceSet,
+            explicitValue = shizukuEnabled,
+            recommendation = recommendShizuku,
+        )
         val recommendZygote = release in builtinProfiles.recommendZygote ||
             importedOffsetsRecommendZygote(release)
-        val zygoteActive = if (zygotePreferenceSet) zygoteEnabled else recommendZygote
+        val zygoteActive = resolveToggleSelection(
+            preferenceSet = zygotePreferenceSet,
+            explicitValue = zygoteEnabled,
+            recommendation = recommendZygote,
+        )
         return KernelSnapshot(
             deviceName = resolveDeviceName(),
             kernelRelease = release,
@@ -1019,7 +1033,15 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
         if (safeModeEnabled) {
             blob = NativeProfileDocument.patchSafeMode(blob) ?: blob
         }
-        return NativeProfileDocument.patchZygoteEnabled(blob, zygoteEnabled) ?: blob
+        val release = System.getProperty("os.version", "").orEmpty()
+        val recommendZygote = release in builtinProfiles.recommendZygote ||
+            importedOffsetsRecommendZygote(release)
+        val zygoteActive = resolveToggleSelection(
+            preferenceSet = zygotePreferenceSet,
+            explicitValue = zygoteEnabled,
+            recommendation = recommendZygote,
+        )
+        return NativeProfileDocument.patchZygoteEnabled(blob, zygoteActive) ?: blob
     }
 
     private fun importedOffsetsMatch(version: String): Boolean =
