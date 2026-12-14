@@ -303,6 +303,15 @@ internal fun ParameterScreen(
                     )
                 }
             }
+            if (!state.executionHasProfile) {
+                item(key = "reset-invalid-overrides") {
+                    TextButton(
+                        text = stringResource(R.string.profile_reset_overrides),
+                        onClick = actions::onResetProfileOverrides,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
             if (state.executionHasProfile) {
                 item(key = "override") {
                     Card {
