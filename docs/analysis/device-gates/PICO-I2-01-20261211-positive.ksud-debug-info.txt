@@ -1,0 +1,9 @@
+version: 32750
+flags: 0x5
+uapi_version: 6
+features: 0x7
+lkm: true
+bundled: false
+late_load: true
+runtime_mode: late-load
+pr_build: false

@@ -1,0 +1,9 @@
+boot_id=094f06d6-b3ff-48f5-ab7e-e8e310a5f901
+uptime=89.50 402.14
+    versionCode=1 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:28:57
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+kernelsu 233472 1 - Live 0xffffffe0cadf3000 (O)
+staging_leftovers:

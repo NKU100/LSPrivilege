@@ -1,0 +1,5 @@
+102.80 452.66
+169e78c3-87f5-496d-bdbb-dec191892ea7
+Enforcing
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+kernelsu 233472 1 - Live 0xffffffec2dd82000 (O)

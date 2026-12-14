@@ -1,0 +1,6 @@
+package:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk
+package:me.weishu.kernelsu uid:10137
+14858
+    versionCode=32750 minSdk=31 targetSdk=37
+    versionName=v3.3.1-70-g24d0b541
+u0_a137      14858 me.weishu.kernelsu

@@ -1,0 +1,11 @@
+boot_id=094f06d6-b3ff-48f5-ab7e-e8e310a5f901
+    versionCode=1 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:30:47
+native_log_bytes=0
+ksu_log_count_after=37
+module_state_after:
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+kernelsu 233472 1 - Live 0xffffffe0cadf3000 (O)
+root_temp_modules:

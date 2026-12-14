@@ -1,0 +1,36 @@
+PICO I1 composite evidence verification
+Generated: 2026-12-11 Asia/Shanghai
+Branch: codex/pico-4-ultra-cn
+Base commit: adfd2d84
+
+Positive multi-loader cold boot
+- Temporary APK and captured installed APK both have SHA-256
+  020b0fb50b977d0a10f53ffd29c60a2f74c1581905e7659a4bcbb24f5888def1.
+- App log contains two loader=kernelsu messages and records the KernelSU asset.
+- Native log contains two successful route_done records with clean=1/1.
+- Native log records child is root and the root-script late-load path.
+- Root-script log records late-load --module exit=0 and KernelSU module loaded.
+- Root state records uid=0, SELinux Enforcing, and kernelsu Live.
+- Checked boot ID: 094f06d6-b3ff-48f5-ab7e-e8e310a5f901.
+
+Negative APatch-only candidate gate
+- Temporary APK and captured installed APK both have SHA-256
+  5a84b99459128b91c901842f39fcb56ed4b2bf8c8e62757ea680552ebbf9e932.
+- App log records profile requires a kernel module candidate failure.
+- Post-failure state records native_log_bytes=0.
+- KernelSU log count remains unchanged at 37.
+- No temporary kernel module remains.
+- Checked boot ID remains 094f06d6-b3ff-48f5-ab7e-e8e310a5f901.
+
+Final release cold boot
+- Built and captured installed APK both have SHA-256
+  1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315.
+- Native log contains two successful route_done records with clean=1/1.
+- Native log records child is root and zygote handoff selected.
+- Root-script log records late-load --module exit=0 and KernelSU module loaded.
+- Native exited with code 0.
+- Final root state records uid=0, SELinux Enforcing, and kernelsu Live.
+- Cleanup state records no staging leftovers and no Shizuku server.
+- Checked boot ID: 1905af99-a89b-4b71-99ce-6b46058dc897.
+
+Result: PASS

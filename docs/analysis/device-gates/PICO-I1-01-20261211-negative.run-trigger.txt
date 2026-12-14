@@ -1,0 +1,6 @@
+before_dir=20261211-172943
+tap_sent=2026-12-11 17:30:51
+after_dir=20261211-172943
+retry_before_dir=20261211-172943
+retry_tap_display8=2026-12-11 17:31:15
+retry_after_dir=20261211-173116

@@ -1,0 +1,491 @@
+# Sanitized evidence copy. Unrelated system lines were omitted; retained context covers LSPrivilege, Zygote, KernelSU, module loading, SELinux, seccomp, and faults.
+[    0.000000] (0)[    0|swapper        ] Kernel command line: stack_depot_disable=on kasan.stacktrace=off kvm-arm.mode=protected cgroup_disable=pressure cgroup.memory=nokmem ramoops_memreserve=2M log_buf_len=1024K kernel.panic_on_rcu_stall=1 loop.max_part=7 pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-5 ftrace_dump_on_oops pstore.compress=none kpti=off swiotlb=noforce cgroup.memory=nokmem,nosocket allow_file_spec_access can.stats_timer=0 disable_dma32=on cpufreq.default_governor=performance kswapd_per_node=2 video=vfb:640x400,bpp=32,memsize=3072000 bootconfig  msm_drm.dsi_display0=qcom,mdss_dsi_sparrow_sharp_dualmipi_2160p_90hz_video: msm_drm.dsi_display1=qcom,mdss_dsi_sparrow_sharp_dualmipi_2160p_90hz_video: msm_drm.panelbacklightcali=1000,985 msm_drm.vcom=025f025b025a0255 msm_geni_serial.con_enabled=0 loglevel=6 rootwait ro init=/init
+[    0.000633] (0)[    0|swapper/0      ] SELinux:  Initializing.
+[    0.112073] (4)[    1|swapper/0      ] pstore: Registered ramoops as persistent store backend
+[    0.112075] (4)[    1|swapper/0      ] ramoops: using 0x200000@0xa7fe00000, ecc: 0
+[    0.263689] (2)[    1|swapper/0      ]     ramoops_memreserve=2M
+[    0.268124] (2)[    1|init           ] init: Loaded kernel module /lib/modules/qcom_hwspinlock.ko
+[    0.269684] (3)[    1|init           ] init: Loaded kernel module /lib/modules/smem.ko
+[    0.274715] (2)[    1|init           ] init: Loaded kernel module /lib/modules/minidump.ko
+[    0.281280] (2)[    1|init           ] init: Loaded kernel module /lib/modules/qcom-scm.ko
+[    0.757349] (5)[    1|init           ] init: Opening SELinux policy
+[    0.758119] (5)[    1|init           ] init: Loading APEX Sepolicy from /system/etc/selinux/apex/SEPolicy.zip
+[    0.758125] (5)[    1|init           ] init: Failed to open package /system/etc/selinux/apex/SEPolicy.zip: No such file or directory
+[    0.761863] (2)[    1|init           ] init: Loading SELinux policy
+[    0.771639] (2)[    1|init           ] SELinux:  Permission bpf in class capability2 not defined in policy.
+[    0.771642] (2)[    1|init           ] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[    0.771646] (2)[    1|init           ] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[    0.771647] (2)[    1|init           ] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[    0.771669] (2)[    1|init           ] SELinux: the above unknown classes and permissions will be denied
+[    0.773509] (2)[    1|init           ] SELinux:  policy capability network_peer_controls=1
+[    0.773511] (2)[    1|init           ] SELinux:  policy capability open_perms=1
+[    0.773512] (2)[    1|init           ] SELinux:  policy capability extended_socket_class=1
+[    0.773513] (2)[    1|init           ] SELinux:  policy capability always_check_network=0
+[    0.773514] (2)[    1|init           ] SELinux:  policy capability cgroup_seclabel=0
+[    0.773515] (2)[    1|init           ] SELinux:  policy capability nnp_nosuid_transition=1
+[    0.773516] (2)[    1|init           ] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    0.773517] (2)[    1|init           ] SELinux:  policy capability ioctl_skip_cloexec=0
+[    0.863615] (3)[   63|kauditd        ] audit: type=1403 audit(829213.975:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    0.870553] (5)[    1|init           ] selinux: SELinux: Loaded file context from:
+[    0.870559] (5)[    1|init           ] selinux: 		/system/etc/selinux/plat_file_contexts
+[    0.870561] (5)[    1|init           ] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[    0.870750] (3)[   63|kauditd        ] audit: type=1404 audit(829213.983:3): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[    0.885320] (2)[    1|init           ] selinux: SELinux: Loaded file context from:
+[    0.885324] (2)[    1|init           ] selinux: 		/system/etc/selinux/plat_file_contexts
+[    0.885327] (2)[    1|init           ] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[    0.885329] (2)[    1|init           ] selinux: 		/product/etc/selinux/product_file_contexts
+[    0.885331] (2)[    1|init           ] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[    0.895776] (2)[    1|init           ] init: Do not have permissions to set 'ro.recovery.ui.stereo_offset' to '800' in property file '/vendor/build.prop': SELinux permission check failed
+[    0.895806] (2)[    1|init           ] init: Do not have permissions to set 'ro.recovery.ui.stereo_row' to '700' in property file '/vendor/build.prop': SELinux permission check failed
+[    0.950570] (5)[  238|ueventd        ] selinux: SELinux: Loaded file context from:
+[    0.950575] (5)[  238|ueventd        ] selinux: 		/system/etc/selinux/plat_file_contexts
+[    0.950577] (5)[  238|ueventd        ] selinux: 		/system_ext/etc/selinux/system_ext_file_contexts
+[    0.950579] (5)[  238|ueventd        ] selinux: 		/product/etc/selinux/product_file_contexts
+[    0.950581] (5)[  238|ueventd        ] selinux: 		/vendor/etc/selinux/vendor_file_contexts
+[    1.199609] (4)[  308|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pico_rtt.ko
+[    1.209738] (4)[  309|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mdt_loader.ko
+[    1.241901] (5)[  321|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-ufs-qmp-14nm.ko
+[    1.262633] (1)[  320|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-ufs-qmp-v3.ko
+[    1.264685] (5)[  311|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/msm_show_resume_irq.ko
+[    1.277572] (2)[  318|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-ufs-qmp-v4-diwali.ko
+[    1.278233] (2)[  316|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-ufs-qmp-v4-lahaina.ko
+[    1.290716] (4)[  399|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cnss_nl.ko
+[    1.291501] (0)[  323|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pinctrl-spmi-mpp.ko
+[    1.292423] (4)[  364|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/eud.ko
+[    1.293055] (0)[  325|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pwm-qti-lpg.ko
+[    1.295126] (0)[  376|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qfprom-sys.ko
+[    1.296429] (0)[  333|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_cpuss_sleep_stats.ko
+[    1.298527] (4)[  393|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/spmi-pmic-arb-debug.ko
+[    1.299754] (0)[  411|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/usb_f_cdev.ko
+[    1.302028] (0)[  373|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_logbuf_vendor_hooks.ko
+[    1.302566] (4)[  335|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cdsp-loader.ko
+[    1.303927] (4)[  359|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pmic-pon-log.ko
+[    1.306296] (3)[  375|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_sync_file.ko
+[    1.306921] (0)[  370|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/bwprof.ko
+[    1.308345] (0)[  379|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/station.ko
+[    1.309274] (1)[  367|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/msm_performance.ko
+[    1.309654] (0)[  387|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/stabmonitor.ko
+[    1.310765] (0)[  367|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/plh_vendor.ko
+[    1.310907] (1)[  369|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/bwmon.ko
+[    1.311015] (4)[  377|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/hwinfo.ko
+[    1.312030] (1)[  314|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_glink.ko
+[    1.312173] (0)[  367|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/plh_scmi.ko
+[    1.312772] (1)[  384|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_glink_smem.ko
+[    1.313482] (1)[  378|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ecall.ko
+[    1.314271] (1)[  402|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-emu.ko
+[    1.314754] (4)[  407|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/lvstest.ko
+[    1.315057] (1)[  384|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_smd.ko
+[    1.316618] (1)[  340|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/sysmon_subsystem_stats.ko
+[    1.319526] (0)[  371|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pmu_vendor.ko
+[    1.319582] (1)[  353|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/glink_pkt.ko
+[    1.320189] (0)[  332|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/gpi.ko
+[    1.322533] (0)[  331|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/bam_dma.ko
+[    1.323176] (3)[  328|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/debugcc-anorak.ko
+[    1.324240] (0)[  329|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/gpucc-anorak.ko
+[    1.324302] (4)[  352|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/smp2p_sleepstate.ko
+[    1.324837] (4)[  366|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/msm_ext_display.ko
+[    1.324842] (1)[  324|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pwm-qcom.ko
+[    1.325074] (0)[  371|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pmu_scmi.ko
+[    1.326009] (1)[  381|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ap72200-regulator.ko
+[    1.326066] (0)[  396|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cnss_utils.ko
+[    1.326149] (4)[  372|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cpufreq_stats_vendor.ko
+[    1.326630] (1)[  310|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mapped_protect.ko
+[    1.326772] (2)[  372|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cpufreq_stats_scmi.ko
+[    1.357119] (5)[  428|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/thermal_pause.ko
+[    1.357157] (4)[  429|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cpu_hotplug.ko
+[    1.357856] (4)[  322|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pinctrl-spmi-gpio.ko
+[    1.360015] (0)[  383|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/msm_rng.ko
+[    1.360387] (5)[  341|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/rproc_qcom_common.ko
+[    1.360752] (0)[  424|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_tsens.ko
+[    1.361638] (3)[  416|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/redriver.ko
+[    1.362222] (0)[  343|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/soc_sleep_stats.ko
+[    1.363678] (0)[  403|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-msm-ssusb-qmp.ko
+[    1.364838] (5)[  406|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ehset.ko
+[    1.365358] (0)[  426|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti_qmi_sensor_v2.ko
+[    1.366472] (0)[  357|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pdr_interface.ko
+[    1.367966] (5)[  341|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qsee_ipc_irq_bridge.ko
+[    1.368009] (0)[  385|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/rdbg.ko
+[    1.368938] (5)[  384|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_ramdump.ko
+[    1.373575] (5)[  397|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/wlan_firmware_service.ko
+[    1.374474] (5)[  327|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/camcc-anorak.ko
+[    1.375848] (0)[  317|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-ufs-qmp-v4-waipio.ko
+[    1.377490] (5)[  362|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_sysmon.ko
+[    1.380625] (5)[  344|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_rimps.ko
+[    1.380770] (0)[  427|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti_qmi_cdev.ko
+[    1.382272] (5)[  405|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-msm-snps-hs.ko
+[    1.382286] (0)[  408|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/usb_f_diag.ko
+[    1.382812] (5)[  401|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/rndis_host.ko
+[    1.383503] (0)[  354|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_glink_spss.ko
+[    1.385593] (5)[  348|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mem-offline.ko
+[    1.388678] (5)[  330|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/videocc-anorak.ko
+[    1.389570] (5)[  342|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/core_hang_detect.ko
+[    1.390843] (5)[  319|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/phy-qcom-ufs-qmp-v4-cape.ko
+[    1.391385] (0)[  400|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cnss_prealloc.ko
+[    1.391776] (5)[  391|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/spidev.ko
+[    1.393342] (0)[  362|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_spss.ko
+[    1.394037] (2)[  390|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/sg.ko
+[    1.395605] (5)[  339|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/subsystem_sleep_stats.ko
+[    1.398794] (0)[  382|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti-ocp-notifier.ko
+[    1.399503] (5)[  345|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/rq_stats.ko
+[    1.413322] (1)[  338|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/smp2p.ko
+[    1.429376] (4)[  483|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/slimbus.ko
+[    1.432235] (2)[  455|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/btpower.ko
+[    1.432590] (1)[  416|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/nb7vpq904m.ko
+[    1.432640] (3)[  504|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qrtr-smd.ko
+[    1.433166] (2)[  422|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/reboot-mode.ko
+[    1.439987] (0)[  326|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pci-msm-drv.ko
+[    1.455580] (4)[  389|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qseecom-mod.ko
+[    1.456625] (4)[  202|kworker/u12:5  ] spmi_pmic_arb_debug 10b14000.qcom,spmi-debug: SPMI PMIC arbiter debug bus disabled by fuse
+[    1.456903] (0)[  394|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pmic_glink.ko
+[    1.463263] (3)[  491|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight.ko
+[    1.474443] (3)[  448|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/bcl_pmic5.ko
+[    1.475407] (5)[  458|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_lpm.ko
+[    1.475983] (3)[  478|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom-vadc-common.ko
+[    1.477778] (3)[  315|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mhi.ko
+[    1.479404] (5)[  374|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/panel_event_notifier.ko
+[    1.481110] (0)[  454|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pico_virtual_sensor.ko
+[    1.483194] (0)[  398|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cnss_plat_ipc_qmi_svc.ko
+[    1.483725] (4)[  312|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mhi_dev_dtr.ko
+[    1.483729] (5)[  313|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mhi_dev_netdev.ko
+[    1.489548] (2)[  556|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/q6_pdr_dlkm.ko
+[    1.489551] (5)[  392|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/spi-msm-geni.ko
+[    1.489555] (0)[  453|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti_devfreq_cdev.ko
+[    1.490120] (1)[  464|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/tz_log.ko
+[    1.490184] (3)[  419|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ipclite.ko
+[    1.490279] (5)[  483|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/slim-qcom-ngd-ctrl.ko
+[    1.490942] (1)[  417|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/pm8941-pwrkey.ko
+[    1.491982] (1)[  456|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/bt_fm_slim.ko
+[    1.492061] (4)[  500|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/stm_core.ko
+[    1.492452] (5)[  354|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/glink_probe.ko
+[    1.493295] (2)[  420|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/synx-driver-v2.ko
+[    1.501802] (1)[  450|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ddr_cdev.ko
+[    1.505298] (5)[  490|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-cti.ko
+[    1.509915] (1)[  471|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_q6v5.ko
+[    1.510075] (3)[  466|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/sps_drv.ko
+[    1.512296] (2)[  357|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/charger-ulog-glink.ko
+[    1.512334] (3)[  358|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/altmode-glink.ko
+[    1.514458] (0)[  356|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti_battery_debug.ko
+[    1.514583] (2)[  410|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/usb_f_ccid.ko
+[    1.515660] (1)[  414|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ucsi_glink.ko
+[    1.515797] (5)[  349|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/memory_dump_v2.ko
+[    1.518137] (3)[  544|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/wcd_core_dlkm.ko
+[    1.518267] (1)[  351|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/smcinvoke_mod.ko
+[    1.518322] (2)[  449|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/bcl_soc.ko
+[    1.520364] (5)[  546|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/swr_dlkm.ko
+[    1.520367] (0)[  465|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qce50.ko
+[    1.520421] (1)[  488|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-etm4x.ko
+[    1.522244] (5)[  543|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/snd_event_dlkm.ko
+[    1.522819] (3)[  418|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/i2c-msm-geni.ko
+[    1.522877] (0)[  505|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qrtr-mhi.ko
+[    1.522943] (2)[  388|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/hdcp.ko
+[    1.522983] (5)[  452|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti_cpufreq_cdev.ko
+[    1.524184] (4)[  549|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/stub_dlkm.ko
+[    1.526875] (4)[  368|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/memlat.ko
+[    1.528365] (5)[  451|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qti_userspace_cdev.ko
+[    1.530625] (1)[  491|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-tpda.ko
+[    1.531281] (5)[  425|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom-spmi-temp-alarm.ko
+[    1.532017] (1)[  365|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/sys_pm_vx.ko
+[    1.534859] (3)[  394|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/spmi-glink-debug.ko
+[    1.536125] (0)[  312|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mhi_dev_uci.ko
+[    1.536196] (2)[  501|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/snd-usb-audio-qmi.ko
+[    1.536980] (0)[  487|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-replicator.ko
+[    1.538689] (3)[  494|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-dummy.ko
+[    1.538957] (1)[  421|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom-pon.ko
+[    1.539708] (0)[  575|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/msm-mmrm.ko
+[    1.540897] (0)[  533|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/audpkt_ion_dlkm.ko
+[    1.541484] (1)[  495|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-remote-etm.ko
+[    1.541847] (2)[  557|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/wsa883x_dlkm.ko
+[    1.542048] (4)[  536|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/q6_dlkm.ko
+[    1.542403] (1)[  350|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/dcc_v2.ko
+[    1.543005] (3)[  559|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/wcd938x_slave_dlkm.ko
+[    1.543020] (4)[  468|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_pil_info.ko
+[    1.543025] (1)[  567|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/wcd937x_slave_dlkm.ko
+[    1.543415] (2)[  481|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/nvmem_qfprom.ko
+[    1.660474] (2)[  627|servicemanager ] SELinux: Multiple same specifications for vendor.qti.gnss.ILocAidlGnss/default.
+[    1.660618] (2)[  627|servicemanager ] SELinux: Multiple same specifications for stabservice.
+[    1.661035] (2)[  627|servicemanager ] SELinux: SELinux: Loaded service context from:
+[    1.661040] (2)[  627|servicemanager ] SELinux: 		/system/etc/selinux/plat_service_contexts
+[    1.661045] (2)[  627|servicemanager ] SELinux: 		/system_ext/etc/selinux/system_ext_service_contexts
+[    1.661051] (2)[  627|servicemanager ] SELinux: 		/product/etc/selinux/product_service_contexts
+[    1.661057] (2)[  627|servicemanager ] SELinux: 		/vendor/etc/selinux/vendor_service_contexts
+[    1.665602] (5)[  629|vndservicemanag] SELinux: SELinux: Loaded vndservice context from:
+[    1.665609] (5)[  629|vndservicemanag] SELinux: 		/vendor/etc/selinux/vndservice_contexts
+[    1.681739] (2)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=626 uid=1069 name=vendor.qti.hardware.perf2.IPerf/default scontext=u:r:lmkd:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+[    2.132352] (4)[  405|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/dwc3-msm.ko
+[    2.132357] (2)[  309|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_va_minidump.ko
+[    2.132361] (3)[  478|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom-spmi-adc5-gen3.ko
+[    2.132364] (5)[  486|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-funnel.ko
+[    2.132369] (0)[  496|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-tgu.ko
+[    2.132649] (1)[  548|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/swr_haptics_dlkm.ko
+[    2.133054] (3)[  492|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-tpdm.ko
+[    2.133365] (0)[  480|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/ipd.ko
+[    2.133387] (1)[  545|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/fsa4480-i2c.ko
+[    2.133403] (4)[  569|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/hdmi_dlkm.ko
+[    2.133710] (3)[  489|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-stm.ko
+[    2.135519] (2)[  493|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-csr.ko
+[    2.136335] (2)[  457|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcom_edac.ko
+[    2.137315] (2)[  460|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/leds-qti-tri-led.ko
+[    2.140039] (1)[  502|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/cfg80211.ko
+[    2.140536] (3)[  575|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/msm_video.ko
+[    2.142714] (3)[  466|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/qcedev-mod.ko
+[    2.156742] (5)[  499|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/coresight-hwevent.ko
+[    2.176936] (5)[  503|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/mac80211.ko
+[    2.191993] (2)[  309|modprobe       ] modprobe: Loaded kernel module /vendor/lib/modules/memcg_swapout_to_zram.ko
+[    2.252099] (5)[  571|modprobe       ] [drm:sde_dbg_init:2501] evtlog_status: enable:11, panic:1, dump:2
+[    2.304092] (2)[  203|kworker/u12:6  ] [drm:sde_dbg_init:2501] evtlog_status: enable:11, panic:1, dump:2
+[    2.492459] (2)[  508|modprobe       ] qca6490: Loading driver v5.2.1.84F +PANIC_ON_BUG; cld:I62e93da4d3; cmn:I1a9dba2eb5; dev:qca6490
+[    2.506156] (4)[  507|modprobe       ] kiwi_v2: Loading driver v5.2.1.84F +PANIC_ON_BUG; cld:I62e93da4d3; cmn:I1a9dba2eb5; dev:kiwi_v2
+[    2.717164] (3)[  696|logd.auditd    ] logd: Loaded bug_map file: /system_ext/etc/selinux/bug_map
+[    2.717474] (4)[  696|logd.auditd    ] logd: Loaded bug_map file: /vendor/etc/selinux/selinux_denial_metadata
+[    2.717870] (3)[  696|logd.auditd    ] logd: Loaded bug_map file: /system/etc/selinux/bug_map
+[    6.468172] (4)[  236|init           ] init: Unable to set property 'persist.vendor.bytedanceswap.size' from uid:1000 gid:1000 pid:2095: SELinux permission check failed
+[    7.503808] (4)[ 1785|binder:1755_1  ] SELinux:  Context u:object_r:lsposed_file:s0 is not valid (left unmapped).
+[    9.255581] (3)[ 2600|binder:2095_8  ] Call trace:
+[   11.674981] (0)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   11.781325] (3)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   11.881735] (1)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   11.921410] (0)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1760 uid=1013 name=vendor.qti.hardware.perf2.IPerf/default scontext=u:r:mediaserver:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+[   11.982605] (3)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   12.082953] (0)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   12.183391] (3)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   12.283730] (0)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=1409 uid=0 name=systransserver scontext=u:r:pxrhmdservice:s0 tcontext=u:object_r:systransserver_service:s0 tclass=service_manager permissive=0
+[   14.485430] (3)[  696|logd.auditd    ] type=1400 audit(1796977311.347:270): avc:  denied  { write } for  comm="CachedAppOptimi" dev="tmpfs" ino=3091 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=0
+[   14.485476] (3)[  696|logd.auditd    ] type=1400 audit(1796977311.347:271): avc:  denied  { write } for  comm="CachedAppOptimi" dev="tmpfs" ino=3091 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=0
+[   14.516244] (3)[  696|logd.auditd    ] type=1400 audit(1796977311.351:272): avc:  denied  { write } for  comm="CachedAppOptimi" dev="tmpfs" ino=3091 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=0
+[   14.516299] (3)[  696|logd.auditd    ] type=1400 audit(1796977311.375:273): avc:  denied  { write } for  comm="CachedAppOptimi" dev="tmpfs" ino=3108 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=0
+[   14.516320] (3)[  696|logd.auditd    ] type=1400 audit(1796977311.375:274): avc:  denied  { write } for  comm="CachedAppOptimi" dev="tmpfs" ino=3108 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=0
+[   17.575787] (1)[  627|servicemanager ] SELinux: avc:  denied  { find } for pid=4171 uid=10121 name=cypressmedia.metrics scontext=u:r:rkpdapp:s0:c512,c768 tcontext=u:object_r:cypressmediametrics_service:s0 tclass=service_manager permissive=0
+[   24.087929] (0)[  696|logd.auditd    ] type=1400 audit(1796977320.951:903): avc:  denied  { write } for  comm="atrace@1.0-serv" name="enable" dev="tracefs" ino=30461 scontext=u:r:hal_atrace_default:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   24.102349] (0)[  236|init           ] init: Unable to set property 'persist.dump.sched.enabled' from uid:0 gid:0 pid:1398: SELinux permission check failed
+[   27.038015] (2)[  628|hwservicemanage] Call trace:
+[   27.277975] (4)[ 7043|sed.lsprivilege] RT Watchdog Timeout (soft): sed.lsprivilege[7043], tgid=7043 timeout=26 tickets prio=98
+[   28.603545] (0)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 8
+[   32.646716] (0)[  236|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:7176: SELinux permission check failed
+[   33.730650] (1)[  696|logd.auditd    ] type=1400 audit(1796977330.595:938): avc:  denied  { read } for  comm="uiautomator" name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=300 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+[   33.730708] (1)[  696|logd.auditd    ] type=1400 audit(1796977330.595:939): avc:  denied  { read } for  comm="uiautomator" name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=300 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+[   39.054330] (0)[  236|init           ] init: Unable to set property 'persist.dump.sched.enabled' from uid:0 gid:0 pid:1398: SELinux permission check failed
+[   39.055449] (0)[  236|init           ] init: Unable to set property 'persist.dump.sched.enabled' from uid:0 gid:0 pid:1398: SELinux permission check failed
+[   39.289831] (1)[  696|logd.auditd    ] type=1400 audit(1796977336.151:945): avc:  denied  { write } for  comm="atrace" name="enable" dev="tracefs" ino=5882 scontext=u:r:atrace:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   40.082558] (0)[  696|logd.auditd    ] type=1400 audit(1796977336.943:946): avc:  denied  { read } for  comm="traced_probes" name="format" dev="tracefs" ino=2849 scontext=u:r:traced_probes:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   40.082628] (0)[  696|logd.auditd    ] type=1400 audit(1796977336.947:947): avc:  denied  { read } for  comm="traced_probes" name="format" dev="tracefs" ino=2855 scontext=u:r:traced_probes:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   40.082662] (0)[  696|logd.auditd    ] type=1400 audit(1796977336.947:948): avc:  denied  { read } for  comm="traced_probes" name="format" dev="tracefs" ino=2861 scontext=u:r:traced_probes:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   40.082687] (0)[  696|logd.auditd    ] type=1400 audit(1796977336.947:949): avc:  denied  { read } for  comm="traced_probes" name="format" dev="tracefs" ino=2867 scontext=u:r:traced_probes:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   40.082878] (0)[  696|logd.auditd    ] type=1400 audit(1796977336.947:950): avc:  denied  { read } for  comm="traced_probes" name="format" dev="tracefs" ino=4337 scontext=u:r:traced_probes:s0 tcontext=u:object_r:debugfs_tracing_debug:s0 tclass=file permissive=0
+[   41.109307] (3)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 12
+[   41.111595] (0)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 8
+[   41.113305] (3)[ 7043|sed.lsprivilege] audit: audit_lost=974 audit_rate_limit=5 audit_backlog_limit=64
+[   41.113310] (3)[ 7043|sed.lsprivilege] audit: rate limit exceeded
+[   53.046890] (2)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 12
+[   53.050870] (2)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 8
+[   53.050936] (2)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 12
+[   53.051014] (2)[  696|logd.auditd    ] type=1400 audit(1796977349.915:1192): avc:  denied  { read } for  comm="sed.lsprivilege" name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=405 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=org.lsposed.lsprivilege
+[   53.216554] (4)[  236|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:7549: SELinux permission check failed
+[   55.051926] (0)[  696|logd.auditd    ] type=1400 audit(1796977351.915:1211): avc:  denied  { read } for  comm="uiautomator" name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=300 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+[   55.051989] (0)[  696|logd.auditd    ] type=1400 audit(1796977351.915:1212): avc:  denied  { read } for  comm="uiautomator" name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=300 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+[   64.536103] (4)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 8
+[   64.538460] (1)[  696|logd.auditd    ] type=1400 audit(1796977361.403:1218): avc:  denied  { read } for  comm="sed.lsprivilege" name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=405 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=org.lsposed.lsprivilege
+[   64.549517] (4)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 12
+[   64.637918] (2)[  236|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:7659: SELinux permission check failed
+[   68.384441] (5)[ 7043|sed.lsprivilege] binder: 7043:7043 transaction failed 29189/-22, size 26720-0 line 3249
+[   78.521530] (1)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 8
+[   88.800040] (4)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 12
+[   90.350705] (0)[  236|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:8480: SELinux permission check failed
+[   91.422257] (1)[  696|logd.auditd    ] type=1400 audit(1796977388.283:1256): avc:  denied  { read } for  comm="uiautomator" name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=300 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+[  100.198888] (0)[ 1862|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(7043 0) to 8
+[  100.204559] (2)[  696|logd.auditd    ] type=1400 audit(1796977397.063:1263): avc:  denied  { read } for  comm="sed.lsprivilege" name="u:object_r:vendor_display_prop:s0" dev="tmpfs" ino=405 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:vendor_display_prop:s0 tclass=file permissive=0 app=org.lsposed.lsprivilege
+[  100.308925] (5)[  236|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:8723: SELinux permission check failed
+[  101.492369] (2)[  696|logd.auditd    ] type=1400 audit(1796977398.355:1278): avc:  denied  { read } for  comm="uiautomator" name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=300 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+[  101.650913] (3)[  236|init           ] init: Unable to set property 'persist.pxr.log.system.bin.audioserver.PxrNotificationClient' from uid:1041 gid:1005 pid:1385: SELinux permission check failed
+[  105.771583] (0)[  696|logd.auditd    ] type=1400 audit(1796977402.635:1304): avc:  denied  { read } for  comm="liblsprivilege." name="enforce" dev="selinuxfs" ino=4 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:selinuxfs:s0 tclass=file permissive=1 app=org.lsposed.lsprivilege
+[  105.964210] (0)[  696|logd.auditd    ] type=1400 audit(1796977402.827:1305): avc:  denied  { open } for  comm="ghostleaf_01234" scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=perf_event permissive=1 app=org.lsposed.lsprivilege
+[  105.964331] (1)[  696|logd.auditd    ] type=1400 audit(1796977402.827:1306): avc:  denied  { kernel } for  comm="ghostleaf_01234" scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=perf_event permissive=1 app=org.lsposed.lsprivilege
+[  109.942010] (0)[  696|logd.auditd    ] type=1400 audit(1796977406.803:1312): avc:  denied  { use } for  comm="ghostleaf_01234" path="pipe:[140386]" dev="pipefs" ino=140386 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fd permissive=1 app=org.lsposed.lsprivilege
+[  109.942072] (0)[  696|logd.auditd    ] type=1400 audit(1796977406.803:1313): avc:  denied  { write } for  comm="ghostleaf_01234" path="pipe:[140386]" dev="pipefs" ino=140386 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fifo_file permissive=1 app=org.lsposed.lsprivilege
+[  109.942178] (1)[  696|logd.auditd    ] type=1400 audit(1796977406.803:1314): avc:  denied  { read } for  comm="ghostleaf_01234" path="pipe:[140385]" dev="pipefs" ino=140385 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fifo_file permissive=1 app=org.lsposed.lsprivilege
+[  112.117516] (0)[  696|logd.auditd    ] type=1400 audit(1796977408.979:1318): avc:  denied  { read } for  comm="liblsprivilege." name="modules" dev="proc" ino=4026532080 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:proc_modules:s0 tclass=file permissive=1 app=org.lsposed.lsprivilege
+[  112.117842] (0)[  696|logd.auditd    ] type=1400 audit(1796977408.979:1319): avc:  denied  { use } for  comm="ghostleaf_01234" path="/data/data/org.lsposed.lsprivilege/files/.lsprivilege_native.log" dev="dm-50" ino=85824 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fd permissive=1 app=org.lsposed.lsprivilege
+[  112.117878] (0)[  696|logd.auditd    ] type=1400 audit(1796977408.979:1320): avc:  denied  { write } for  comm="ghostleaf_01234" path="/data/data/org.lsposed.lsprivilege/files/.lsprivilege_native.log" dev="dm-50" ino=85824 scontext=u:r:kernel:s0 tcontext=u:object_r:app_data_file:s0:c126,c256,c512,c768 tclass=file permissive=1 app=org.lsposed.lsprivilege
+[  112.133744] (0)[  696|logd.auditd    ] type=1400 audit(1796977408.995:1321): avc:  denied  { search } for  comm="ghostleaf_01234" name="12033" dev="proc" ino=146678 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=dir permissive=1 app=org.lsposed.lsprivilege
+[  112.465576] (3)[14801|load_policy    ] SELinux:  Permission bpf in class capability2 not defined in policy.
+[  112.465582] (3)[14801|load_policy    ] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+[  112.465587] (3)[14801|load_policy    ] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+[  112.465589] (3)[14801|load_policy    ] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+[  112.465617] (3)[14801|load_policy    ] SELinux: the above unknown classes and permissions will be denied
+[  112.465625] (3)[14801|load_policy    ] SELinux:  Converting 1801 SID table entries...
+[  112.470865] (3)[14801|load_policy    ] SELinux:  policy capability network_peer_controls=1
+[  112.470868] (3)[14801|load_policy    ] SELinux:  policy capability open_perms=1
+[  112.470869] (3)[14801|load_policy    ] SELinux:  policy capability extended_socket_class=1
+[  112.470870] (3)[14801|load_policy    ] SELinux:  policy capability always_check_network=0
+[  112.470872] (3)[14801|load_policy    ] SELinux:  policy capability cgroup_seclabel=0
+[  112.470873] (3)[14801|load_policy    ] SELinux:  policy capability nnp_nosuid_transition=1
+[  112.470874] (3)[14801|load_policy    ] SELinux:  policy capability genfs_seclabel_symlinks=0
+[  112.470875] (3)[14801|load_policy    ] SELinux:  policy capability ioctl_skip_cloexec=0
+[  112.619795] (0)[  627|servicemanager ] SELinux: avc:  op=load_policy lsm=selinux seqno=2 res=1
+[  112.620787] (0)[  627|servicemanager ] SELinux: Multiple same specifications for vendor.qti.gnss.ILocAidlGnss/default.
+[  112.621007] (0)[  627|servicemanager ] SELinux: Multiple same specifications for stabservice.
+[  112.621716] (0)[  627|servicemanager ] SELinux: SELinux: Loaded service context from:
+[  112.621730] (0)[  627|servicemanager ] SELinux: 		/system/etc/selinux/plat_service_contexts
+[  112.621738] (0)[  627|servicemanager ] SELinux: 		/system_ext/etc/selinux/system_ext_service_contexts
+[  112.621744] (0)[  627|servicemanager ] SELinux: 		/product/etc/selinux/product_service_contexts
+[  112.621750] (0)[  627|servicemanager ] SELinux: 		/vendor/etc/selinux/vendor_service_contexts
+[  112.629816] (1)[  236|init           ] selinux: avc:  op=load_policy lsm=selinux seqno=2 res=1
+[  112.681873] (2)[14814|libksud.so     ] kernelsu: no symbol version for module_layout
+[  112.683441] (2)[14814|libksud.so     ] KernelSU: welcome to KernelSU version 32750, package name me.weishu.kernelsu
+[  112.683445] (2)[14814|libksud.so     ] KernelSU: initializing symbol resolver
+[  112.714934] (2)[14814|libksud.so     ] found variant: sys_call_table
+[  112.737779] (2)[14814|libksud.so     ] KernelSU: sys_call_table=0xffffffea289881b8
+[  112.745434] (2)[14814|libksud.so     ] KernelSU: sys_ni_syscall: 0xffffffea2802a950
+[  112.745436] (2)[14814|libksud.so     ] KernelSU: ni_syscall 1: 42
+[  112.745438] (2)[14814|libksud.so     ] KernelSU: patch syscall 42, 0xffffffea2802a950 -> 0xffffffea2927adc8
+[  112.745473] (2)[14814|libksud.so     ] KernelSU: dispatcher installed at slot 42
+[  112.745475] (2)[14814|libksud.so     ] KernelSU: feature: feature management initialized
+[  112.745477] (2)[14814|libksud.so     ] KernelSU: feature: registered handler for sulog (id=2)
+[  112.745479] (2)[14814|libksud.so     ] KernelSU: feature: registered handler for adb_root (id=3)
+[  112.745480] (2)[14814|libksud.so     ] KernelSU: lsm_hook: init, tracked hooks=0
+[  112.745481] (2)[14814|libksud.so     ] KernelSU: feature: registered handler for selinux_hide (id=4)
+[  112.745485] (2)[14814|libksud.so     ] KernelSU: initialize_fake_status initialized: sequence=0, policyload=0, enforcing=1
+[  112.754956] (2)[14814|libksud.so     ] KernelSU: feature: registered handler for shell_su_adb_only (id=6)
+[  112.754957] (2)[14814|libksud.so     ] KernelSU: KernelSU IOCTL Commands:
+[  112.754959] (2)[14814|libksud.so     ] KernelSU:   GRANT_ROOT         = 0x00004b01
+[  112.754960] (2)[14814|libksud.so     ] KernelSU:   GET_INFO           = 0x80104b02
+[  112.754961] (2)[14814|libksud.so     ] KernelSU:   GET_INFO_LEGACY    = 0x80004b02
+[  112.754962] (2)[14814|libksud.so     ] KernelSU:   REPORT_EVENT       = 0x40004b03
+[  112.754963] (2)[14814|libksud.so     ] KernelSU:   SET_SEPOLICY       = 0xc0004b04
+[  112.754964] (2)[14814|libksud.so     ] KernelSU:   CHECK_SAFEMODE     = 0x80004b05
+[  112.754965] (2)[14814|libksud.so     ] KernelSU:   GET_ALLOW_LIST     = 0xc0004b06
+[  112.754966] (2)[14814|libksud.so     ] KernelSU:   GET_DENY_LIST      = 0xc0004b07
+[  112.754967] (2)[14814|libksud.so     ] KernelSU:   NEW_GET_ALLOW_LIST = 0xc0044b06
+[  112.754968] (2)[14814|libksud.so     ] KernelSU:   NEW_GET_DENY_LIST  = 0xc0044b07
+[  112.754969] (2)[14814|libksud.so     ] KernelSU:   UID_GRANTED_ROOT   = 0xc0004b08
+[  112.754970] (2)[14814|libksud.so     ] KernelSU:   UID_SHOULD_UMOUNT  = 0xc0004b09
+[  112.754971] (2)[14814|libksud.so     ] KernelSU:   GET_MANAGER_APPID  = 0x80004b0a
+[  112.754972] (2)[14814|libksud.so     ] KernelSU:   GET_APP_PROFILE    = 0xc0004b0b
+[  112.754973] (2)[14814|libksud.so     ] KernelSU:   SET_APP_PROFILE    = 0x40004b0c
+[  112.754973] (2)[14814|libksud.so     ] KernelSU:   GET_FEATURE        = 0xc0004b0d
+[  112.754974] (2)[14814|libksud.so     ] KernelSU:   SET_FEATURE        = 0x40004b0e
+[  112.754975] (2)[14814|libksud.so     ] KernelSU:   GET_WRAPPER_FD     = 0x40004b0f
+[  112.754976] (2)[14814|libksud.so     ] KernelSU:   MANAGE_MARK        = 0xc0004b10
+[  112.754977] (2)[14814|libksud.so     ] KernelSU:   NUKE_EXT4_SYSFS    = 0x40004b11
+[  112.754978] (2)[14814|libksud.so     ] KernelSU:   ADD_TRY_UMOUNT     = 0x40004b12
+[  112.754979] (2)[14814|libksud.so     ] KernelSU:   SET_INIT_PGRP      = 0x00004b13
+[  112.754980] (2)[14814|libksud.so     ] KernelSU:   GET_SULOG_FD       = 0x40044b14
+[  112.754981] (2)[14814|libksud.so     ] KernelSU:   DISABLE_ESCAPE_TO_ROOT = 0x00004b15
+[  112.754982] (2)[14814|libksud.so     ] KernelSU:   LOOKUP_SYMBOLS     = 0x40184b16
+[  112.755611] (2)[14814|libksud.so     ] KernelSU: reboot kprobe registered successfully
+[  112.755612] (2)[14814|libksud.so     ] KernelSU: late load mode, skipping kprobe hooks
+[  112.755613] (2)[14814|libksud.so     ] KernelSU: SELinux permissive or disabled, apply rules!
+[  112.757740] (2)[14814|libksud.so     ] KernelSU: old config: 1
+[  112.757742] (2)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+[  112.757743] (2)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+[  112.757745] (2)[14814|libksud.so     ] KernelSU: new config: 3221225473
+[  112.764663] (0)[  696|logd.auditd    ] type=1400 audit(1796977409.627:1622): avc:  denied  { search } for  comm="sh" name="org.lsposed.lsprivilege" dev="dm-50" ino=65166 scontext=u:r:zygote:s0 tcontext=u:object_r:app_data_file:s0:c126,c256,c512,c768 tclass=dir permissive=1
+[  112.764722] (0)[  696|logd.auditd    ] type=1400 audit(1796977409.627:1623): avc:  denied  { append } for  comm="sh" name="lsprivilege-ksu-1796977398549.log" dev="dm-50" ino=132971 scontext=u:r:zygote:s0 tcontext=u:object_r:app_data_file:s0 tclass=file permissive=1
+[  112.764752] (0)[  696|logd.auditd    ] type=1400 audit(1796977409.627:1624): avc:  denied  { open } for  comm="sh" path="/data/user/0/org.lsposed.lsprivilege/files/lsprivilege-ksu-1796977398549.log" dev="dm-50" ino=132971 scontext=u:r:zygote:s0 tcontext=u:object_r:app_data_file:s0 tclass=file permissive=1
+[  112.767648] (4)[14814|libksud.so     ] KernelSU: backup sepolicy success! latest_granting=2
+[  112.769669] (4)[14814|libksud.so     ] KernelSU: old config: 1
+[  112.769673] (4)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+[  112.769674] (4)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+[  112.769675] (4)[14814|libksud.so     ] KernelSU: new config: 3221225473
+[  112.788853] (4)[14814|libksud.so     ] KernelSU: class memfd_file does not exist
+[  112.788857] (4)[14814|libksud.so     ] KernelSU: class memfd_file does not exist
+[  112.788858] (4)[14814|libksud.so     ] KernelSU: class memfd_file does not exist
+[  112.788859] (4)[14814|libksud.so     ] KernelSU: class memfd_file does not exist
+[  112.788860] (4)[14814|libksud.so     ] KernelSU: class memfd_file does not exist
+[  112.795365] (4)[14814|libksud.so     ] KernelSU: Cached su SID: 1832
+[  112.795370] (4)[14814|libksud.so     ] KernelSU: Cached zygote SID: 1066
+[  112.795373] (4)[14814|libksud.so     ] KernelSU: Cached init SID: 81
+[  112.795375] (4)[14814|libksud.so     ] KernelSU: Cached adbd SID: 1755
+[  112.795378] (4)[14814|libksud.so     ] KernelSU: Cached ksu_file SID: 1833
+[  112.798178] (4)[14814|libksud.so     ] KernelSU: allowlist version: 4
+[  112.798182] (4)[14814|libksud.so     ] KernelSU: load_allow_uid, name: com.android.shell, uid: 2000, allow: 1
+[  112.798185] (4)[14814|libksud.so     ] KernelSU: set root profile, key: com.android.shell, uid: 2000, gid: 0, context: u:r:ksu:s0
+[  112.798195] (4)[14814|libksud.so     ] KernelSU: hook_manager: ksu_hook_manager_init called
+[  112.799908] (4)[14814|libksud.so     ] KernelSU: hook_manager: register_syscall_regfunc kretprobe: 0
+[  112.801493] (4)[14814|libksud.so     ] KernelSU: hook_manager: register_syscall_unregfunc kretprobe: 0
+[  112.801494] (4)[14814|libksud.so     ] KernelSU: registered syscall hook for nr=147
+[  112.801495] (4)[14814|libksud.so     ] KernelSU: registered syscall hook for nr=221
+[  112.801497] (4)[14814|libksud.so     ] KernelSU: registered syscall hook for nr=281
+[  112.801498] (4)[14814|libksud.so     ] KernelSU: registered syscall hook for nr=79
+[  112.801499] (4)[14814|libksud.so     ] KernelSU: registered syscall hook for nr=48
+[  112.802916] (4)[14814|libksud.so     ] KernelSU: hook_manager: sys_enter tracepoint registered
+[  112.802919] (4)[14814|libksud.so     ] KernelSU: feature: registered handler for kernel_umount (id=1)
+[  112.802920] (4)[14814|libksud.so     ] KernelSU: feature: registered handler for su_compat (id=0)
+[  112.802967] (4)[14814|libksud.so     ] KernelSU: watching /data/system
+[  112.802968] (4)[14814|libksud.so     ] KernelSU: observer init done
+[  112.809887] (4)[14814|libksud.so     ] KernelSU: Searching manager me.weishu.kernelsu...
+[  112.809898] (4)[14814|libksud.so     ] KernelSU: search_manager: dir: /data/app got magic! 0xf2f52010
+[  112.810193] (4)[14814|libksud.so     ] KernelSU: sha256: 483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551, expected: 483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551
+[  112.810196] (4)[14814|libksud.so     ] KernelSU: Found manager base.apk at path: /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk, is_manager: 1
+[  112.810198] (4)[14814|libksud.so     ] KernelSU: Crowning manager: uid=10137
+[  112.810201] (4)[14814|libksud.so     ] KernelSU: Search manager finished
+[  112.810227] (4)[14814|libksud.so     ] KernelSU: Permissive SELinux, enforcing
+[  112.860367] (4)[14814|libksud.so     ] KernelSU: ksu fd installed: 5 for pid 14814
+[  112.860373] (4)[14814|libksud.so     ] KernelSU: [14814] install ksu fd: 5
+[  112.864466] (4)[14814|libksud.so     ] KernelSU: old config: 1
+[  112.864469] (4)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+[  112.864471] (4)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+[  112.864472] (4)[14814|libksud.so     ] KernelSU: new config: 3221225473
+[  112.877128] (4)[14814|libksud.so     ] KernelSU: target type nsfs does not exist
+[  112.877131] (4)[14814|libksud.so     ] KernelSU: sepol: cmd #3 failed, cmd=1 subcmd=1.
+[  112.877134] (4)[14814|libksud.so     ] KernelSU: target type nsfs does not exist
+[  112.877135] (4)[14814|libksud.so     ] KernelSU: sepol: cmd #4 failed, cmd=1 subcmd=1.
+[  112.890866] (4)[14814|libksud.so     ] KernelSU: old config: 1
+[  112.890870] (4)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+[  112.890871] (4)[14814|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+[  112.890872] (4)[14814|libksud.so     ] KernelSU: new config: 3221225473
+[  112.914314] (4)[14814|libksud.so     ] KernelSU: sulog: set to 0
+[  112.914333] (4)[14814|libksud.so     ] KernelSU: selinux_hide: set to 0
+[  112.914338] (4)[14814|libksud.so     ] KernelSU: su_compat: set to 1
+[  112.914342] (4)[14814|libksud.so     ] KernelSU: kernel_umount: set to 1
+[  112.914347] (4)[14814|libksud.so     ] KernelSU: shell_su_adb_only: set to 0
+[  112.914352] (4)[14814|libksud.so     ] KernelSU: adb_root: set to 0
+[  112.933221] (0)[  627|servicemanager ] SELinux: avc:  op=load_policy lsm=selinux seqno=5 res=1
+[  112.934220] (0)[  627|servicemanager ] SELinux: Multiple same specifications for vendor.qti.gnss.ILocAidlGnss/default.
+[  112.937315] (1)[  236|init           ] selinux: avc:  op=load_policy lsm=selinux seqno=5 res=1
+[  113.005787] (4)[14814|libksud.so     ] KernelSU: ksu fd released
+[  113.029773] (3)[14858|main           ] KernelSU: ksu fd installed: 4 for pid 14858
+[  113.154507] (1)[14883|libksud.so     ] audit: audit_lost=1351 audit_rate_limit=5 audit_backlog_limit=64
+[  113.154513] (1)[14883|libksud.so     ] audit: rate limit exceeded
+[  113.163870] (2)[14883|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 14883
+[  113.163877] (2)[14883|libksud.so     ] KernelSU: [14883] install ksu fd: 4
+[  113.163883] (2)[14883|libksud.so     ] KernelSU: allow root for: 10137
+[  113.165085] (2)[14883|sh             ] KernelSU: ksu fd released
+[  113.182933] (0)[14892|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 14892
+[  113.182939] (0)[14892|libksud.so     ] KernelSU: [14892] install ksu fd: 4
+[  113.182943] (0)[14892|libksud.so     ] KernelSU: allow root for: 10137
+[  113.183967] (1)[14892|sh             ] KernelSU: ksu fd released
+[  113.188242] (2)[14896|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 14896
+[  113.188247] (2)[14896|libksud.so     ] KernelSU: [14896] install ksu fd: 4
+[  113.188251] (2)[14896|libksud.so     ] KernelSU: allow root for: 10137
+[  113.189231] (2)[14896|sh             ] KernelSU: ksu fd released
+[  113.426775] (2)[14913|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 14913
+[  113.426780] (2)[14913|libksud.so     ] KernelSU: [14913] install ksu fd: 4
+[  113.431489] (2)[14913|libksud.so     ] KernelSU: ksu fd released
+[  118.513843] (5)[14974|sh             ] KernelSU: newfstatat su->ksud!
+[  118.513875] (5)[14974|sh             ] KernelSU: faccessat su->ksud!
+[  118.514518] (0)[14977|sh             ] KernelSU: sys_execve su found
+[  118.514972] (0)[14977|3              ] KernelSU: ksu fd installed: 3 for pid 14977
+[  118.523102] (4)[14977|sh             ] KernelSU: ksu fd released
+[  180.377058] (0)[15050|sh             ] KernelSU: newfstatat su->ksud!
+[  180.377097] (0)[15050|sh             ] KernelSU: faccessat su->ksud!
+[  180.377929] (1)[15052|sh             ] KernelSU: sys_execve su found
+[  180.378788] (0)[15052|3              ] KernelSU: ksu fd installed: 3 for pid 15052
+[  180.388544] (0)[15052|sh             ] KernelSU: ksu fd released
+[  185.775659] (0)[15083|sh             ] KernelSU: newfstatat su->ksud!
+[  185.775702] (0)[15083|sh             ] KernelSU: faccessat su->ksud!
+[  185.776528] (1)[15085|sh             ] KernelSU: sys_execve su found
+[  185.777436] (1)[15085|3              ] KernelSU: ksu fd installed: 3 for pid 15085
+[  185.790967] (3)[15085|sh             ] KernelSU: ksu fd released
+[  185.827071] (1)[15087|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 15087
+[  185.827079] (1)[15087|libksud.so     ] KernelSU: [15087] install ksu fd: 4
+[  185.827992] (1)[15087|libksud.so     ] KernelSU: ksu fd released
+[  201.742541] (4)[15099|sh             ] KernelSU: newfstatat su->ksud!
+[  201.742590] (4)[15099|sh             ] KernelSU: faccessat su->ksud!
+[  201.743581] (1)[15101|sh             ] KernelSU: sys_execve su found
+[  201.744512] (1)[15101|3              ] KernelSU: ksu fd installed: 3 for pid 15101
+[  201.759564] (2)[15101|sh             ] KernelSU: ksu fd released
+[  202.432376] (0)[15110|sh             ] KernelSU: newfstatat su->ksud!
+[  202.432398] (0)[15110|sh             ] KernelSU: faccessat su->ksud!
+[  202.432442] (0)[15110|sh             ] KernelSU: sys_execve su found
+[  202.433346] (0)[15110|3              ] KernelSU: ksu fd installed: 3 for pid 15110
+[  202.444614] (4)[15110|sh             ] KernelSU: ksu fd released

@@ -1,0 +1,5 @@
+402.58 2096.40
+11a4d6c8-79fe-4d5f-a6d8-b65a2fc4658b
+Enforcing
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+kernelsu 233472 1 - Live 0xffffffde3edb5000 (O)

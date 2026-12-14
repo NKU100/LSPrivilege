@@ -1,0 +1,19 @@
+boot_id=1905af99-a89b-4b71-99ce-6b46058dc897
+uptime=16.92 32.12
+14
+5.10.198-perf-g49587cd7a509-ab176
+    versionCode=616 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:31:47
+modules:
+su_path=
+selinux=Enforcing
+prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="zygote_enabled" value="true" />
+    <boolean name="shizuku_enabled" value="false" />
+    <string name="manager_package">me.weishu.kernelsu</string>
+    <boolean name="zygote_explicit" value="true" />
+    <boolean name="shizuku_explicit" value="true" />
+</map>

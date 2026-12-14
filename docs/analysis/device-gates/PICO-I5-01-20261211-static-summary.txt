@@ -1,0 +1,24 @@
+I5 static verification
+
+- KernelModuleStagerTest: 5 tests, 0 failures.
+- Full Kotlin: 127 tests completed, 2 failed.
+- The two failures are the existing ExporterAgreementTest and
+  ProfileMigrationEquivalenceTest fixture failures.
+- Native host tests passed.
+- Host attack dataflow test passed.
+- NDK lsprivilege and zygote-exec targets passed.
+- clang-tidy passed.
+- 84 kernel profiles exported.
+- Debug APK build passed.
+- Android lint reports the existing 6 errors and 7 warnings.
+- git diff --check passed.
+
+Packaging
+
+- APK hash:
+  5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664
+- KO ZIP method: Stored
+- KO size: 422208 bytes
+- KO SHA-256:
+  1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d
+- Source asset and APK-extracted KO have identical size and digest.

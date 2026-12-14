@@ -1,0 +1,13 @@
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+502bec03-60c9-44f4-b236-a481958d8514
+ 16:57:30 up 4 min,  0 users,  load average: 5.55, 3.24, 1.39
+kernelsu 233472 1 - Live 0xffffffd525168000 (O)
+total 0
+dr-xr-x---  2 system log  0 1970-01-10 22:52 .
+drwxr-xr-x 12 root   root 0 1970-01-01 08:00 ..
+total 6
+drwx------ 2 shell shell 3452 2026-12-11 16:56 .
+drwxrwxrwx 3 shell shell 3452 2026-12-11 16:56 ..
+shell         6896 shizuku_server
+shell        16618 liblsprivilege.so

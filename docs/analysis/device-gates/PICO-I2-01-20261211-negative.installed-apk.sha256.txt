@@ -1,0 +1,2 @@
+09a015140eba01ad96b4f3c8a819cdb468775511b6768f1ec49103b97fb3996c  $HOME/.codex/artifacts/lsprivilege-i2-loader-capability-negative-20261211/installed.apk
+861f22a17ff6b833a8874e5a2ab833b47806f9b5535b9036997851d5b7882d35  $HOME/.codex/artifacts/lsprivilege-i2-loader-capability-negative-20261211/loader-probe.apk

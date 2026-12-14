@@ -1,0 +1,2 @@
+boot_id_expected=169e78c3-87f5-496d-bdbb-dec191892ea7
+boot_id_observed=boot_id=169e78c3-87f5-496d-bdbb-dec191892ea7

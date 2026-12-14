@@ -1,0 +1,37 @@
+Warning: This version of UI Automator is deprecated. New tests should be written using
+UI Automator 2.0 which is available as part of the Android Testing Support Library.
+See https://developer.android.com/training/testing/ui-testing/uiautomator-testing.html
+for more details.
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+org.lsposed.picogate.PicoVerify:
+INSTRUMENTATION_STATUS: id=UiAutomatorTestRunner
+INSTRUMENTATION_STATUS: test=testVerify
+INSTRUMENTATION_STATUS: class=org.lsposed.picogate.PicoVerify
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+scrollable=true
+scrollBackward=false
+supportedAtTop=true
+readyAtTop=true
+scrollForward=false
+scrollForward=false
+supported=false
+ready=false
+execute=true
+execute bounds=[779,820][821,847]
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=UiAutomatorTestRunner
+INSTRUMENTATION_STATUS: test=testVerify
+INSTRUMENTATION_STATUS: class=org.lsposed.picogate.PicoVerify
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=
+Test results for WatcherResultPrinter=.
+Time: 4.266
+
+OK (1 test)
+
+
+INSTRUMENTATION_STATUS_CODE: -1

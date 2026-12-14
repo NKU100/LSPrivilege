@@ -1,0 +1,42 @@
+PICO I3 composite evidence verification
+Generated: 2026-12-11 Asia/Shanghai
+Branch: codex/pico-4-ultra-cn
+Base commit: adfd2d84
+
+Static checks
+- root_script_policy_test passed.
+- Native host tests and host attack dataflow test passed.
+- NDK native build and clang-tidy passed.
+- 84 kernel profiles exported and the debug APK built.
+- Targeted Kotlin tests passed.
+- Full Kotlin result: 125 tests completed, 2 failed.
+- The two failures are the existing ExporterAgreementTest and
+  ProfileMigrationEquivalenceTest fixture failures.
+- Android lint reports the same six existing translation and package-query
+  errors.
+- cmp_disasm.py reports RESULT: PASS with address relocations only.
+- APK SHA-256:
+  1b6b64d1d354354c2aae40684443f63ed50b759cfebde519268173c12b7ccd11
+
+Cold gate
+- Device: PICO 4 Ultra CN, PICO OS 5.15.8.U.
+- Kernel: 5.10.198-perf-g49587cd7a509-ab176.
+- Boot ID remains:
+  11a4d6c8-79fe-4d5f-a6d8-b65a2fc4658b
+- Pre-run KernelSU and su are absent. SELinux is Enforcing.
+- UI reports supported and ready, with one exact execute action.
+- App daemon equals root-script daemon.
+- Root script records manager source=selected and mod=kernelsu.
+- No manager source=discovered record exists.
+- Both route_done records report clean=1/1.
+- Zygote handoff and root-owned 422208-byte KO staging succeeded.
+- late-load --module exits 0 and KernelSU reaches Live.
+
+Final state
+- su returns uid 0 with u:r:ksu:s0.
+- SELinux is Enforcing and pstore is empty.
+- No temporary KO remains.
+- No panic, Oops, BUG, paging fault, or unexpected reboot occurred.
+- KernelSU records is_manager=1 and Crowning manager uid=10137.
+
+Result: PASS

@@ -1,0 +1,7 @@
+LAYOUT-SHIFT owner_thread: 69 instructions, 1 annotated address operands differ
+LAYOUT-SHIFT waiter_thread: 903 instructions, 17 annotated address operands differ
+LAYOUT-SHIFT consumer_thread: 177 instructions, 7 annotated address operands differ
+LAYOUT-SHIFT run_main_route_threads: 417 instructions, 9 annotated address operands differ
+LAYOUT-SHIFT do_kernel5_fake_lock_route: 171 instructions, 10 annotated address operands differ
+LAYOUT-SHIFT do_one_write: 126 instructions, 3 annotated address operands differ
+RESULT: PASS

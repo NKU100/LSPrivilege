@@ -1,0 +1,1 @@
+1b6b64d1d354354c2aae40684443f63ed50b759cfebde519268173c12b7ccd11  $HOME/.codex/artifacts/lsprivilege-i3-root-manager-authority-20261211/installed.apk

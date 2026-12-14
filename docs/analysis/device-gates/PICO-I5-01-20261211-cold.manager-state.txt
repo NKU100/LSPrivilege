@@ -1,0 +1,3 @@
+[  102.509401] (3)[15870|libksud.so     ] KernelSU: welcome to KernelSU version 32750, package name me.weishu.kernelsu
+[  102.636660] (4)[15870|libksud.so     ] KernelSU: Found manager base.apk at path: /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk, is_manager: 1
+[  102.636662] (4)[15870|libksud.so     ] KernelSU: Crowning manager: uid=10137

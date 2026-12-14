@@ -1,0 +1,12 @@
+boot_id=c4663c2b-9497-414b-b327-3df16471154f
+uptime=428.94 2270.19
+    versionCode=1 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:11:47
+runtime_tree:
+expected_target_leftovers:
+root_state:
+kernelsu 233472 1 - Live 0xffffffe5062c6000 (O)
+Enforcing
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+pstore:

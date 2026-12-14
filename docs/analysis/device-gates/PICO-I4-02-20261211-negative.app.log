@@ -1,0 +1,27 @@
+<k> LSPrivilege 1.2+1 build 2026-12-11 17:11:19
+<k> debug log: Download/lsprivilege-debug-log/20261211-171445/lsprivilege-shizuku-0.log
+<k> debug dump dir: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-171445
+<s> resolving profile
+<s> profile resolved hasProfile=true blob=2026 invalid=0
+<k> runtime profile written: profile.conf/profile.bin
+<k> kernel module staging reused /data/user/0/org.lsposed.lsprivilege/files/kernel_modules/1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko
+<k> kernel module staged loader=kernelsu asset=kernel_modules/kernelsu/android12-5.10-pico-ab176.ko sha256=1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d size=422208 path=/data/user/0/org.lsposed.lsprivilege/files/kernel_modules/1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko
+<b> starting UserService
+<s> checking Shizuku status
+<s> status=READY
+<s> ping=true
+<s> uid=2000
+<s> version=13
+<s> serviceVersion=13
+<s> patch=5
+<s> preV11=false
+<s> perm=0
+<s> selinux=u:r:shell:s0
+<s> pkg=13.6.0.r1086.2650830c
+<b> binding UserService
+<b> Shizuku UserService connected
+<s> sending kernel module over AIDL PFD sha256=1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d size=422209
+<s> kernel does not require Shizuku; running on user request
+<s> Shizuku ready: uid=2000 Seccomp=0
+<s> kernel: 5.10.198-perf-g49587cd7a509-ab176
+<s> error: kernel module size mismatch

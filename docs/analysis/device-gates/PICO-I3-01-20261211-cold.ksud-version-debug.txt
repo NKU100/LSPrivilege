@@ -1,0 +1,12 @@
+    versionCode=32750 minSdk=31 targetSdk=37
+    versionName=v3.3.1-70-g24d0b541
+ksud 3.3.1-70-g24d0b541 (uapi: 6)
+version: 32750
+flags: 0x5
+uapi_version: 6
+features: 0x7
+lkm: true
+bundled: false
+late_load: true
+runtime_mode: late-load
+pr_build: false

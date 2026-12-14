@@ -1,0 +1,19 @@
+[*] root script start uid=0 euid=0
+[*] seccomp=Seccomp:	0 Seccomp_filters:	0
+[*] module source=victim path=/data/local/tmp/.lsprivilege_module.PS7s2s
+[*] manager source=selected ksud=/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64/libksud.so mod=kernelsu
+[*] ksud_file=-rwxr-xr-x 1 system system 4161752 1981-01-01 01:01 /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64/libksud.so
+[*] module=/data/local/tmp/.lsprivilege_module.PS7s2s file=-rw------- 1 root root 422208 2026-12-11 19:16 /data/local/tmp/.lsprivilege_module.PS7s2s
+[*] uname=5.10.198-perf-g49587cd7a509-ab176
+[*] iomem cache: cached 13111 bytes
+[*] fixup: attempt 1
+1+0 records in
+1+0 records out
+1 bytes (1 B) copied, 0.001 s, 0.9 K/s
+[*] policyload before=0 after=2
+[*] policy fixup rc=0
+[*] late-load --module /data/local/tmp/.lsprivilege_module.PS7s2s
+[*] late-load exit=0
+[*] temp su uid=0; watching kernelsu.ko
+[+] KernelSU module loaded
+[!] debug dump: cannot write /storage/emulated/0/Download/lsprivilege-debug-log/20261211-191617

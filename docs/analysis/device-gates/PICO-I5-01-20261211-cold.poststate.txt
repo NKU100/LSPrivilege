@@ -1,0 +1,21 @@
+Fri Dec 11 20:07:08 CST 2026
+selinux_enforce=1
+boot_id=169e78c3-87f5-496d-bdbb-dec191892ea7
+
+uptime=119.84 549.83
+kernelsu 233472 1 - Live 0xffffffec2dd82000 (O)
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+getenforce=Enforcing
+temp_modules:
+pstore:
+total 0
+dr-xr-x---  2 system log  0 1970-01-11 02:03 .
+drwxr-xr-x 12 root   root 0 1970-01-01 08:00 ..
+app_staging:
+total 431
+drwx------ 2 u0_a126 u0_a126   3452 2026-12-11 20:06 .
+drwxrwx--x 4 u0_a126 u0_a126   8192 2026-12-11 20:06 ..
+-rw------- 1 u0_a126 u0_a126 422208 2026-12-11 20:06 1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko
+-rw------- 1 u0_a126 u0_a126    344 2026-12-11 20:06 kernel-module.json
+1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d  /data/user/0/org.lsposed.lsprivilege/files/kernel_modules/1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko
+{"loader":"kernelsu","asset":"kernel_modules\/kernelsu\/android12-5.10-pico-ab176.ko","sha256":"1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d","size":422208,"path":"\/data\/user\/0\/org.lsposed.lsprivilege\/files\/kernel_modules\/1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko","staged_at":1796990799776}

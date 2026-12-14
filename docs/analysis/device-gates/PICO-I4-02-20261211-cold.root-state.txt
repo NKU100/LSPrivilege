@@ -1,0 +1,11 @@
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+c4663c2b-9497-414b-b327-3df16471154f
+ 17:11:37 up 3 min,  0 users,  load average: 2.81, 2.13, 0.92
+kernelsu 233472 1 - Live 0xffffffe5062c6000 (O)
+total 0
+dr-xr-x---  2 system log  0 1970-01-10 23:07 .
+drwxr-xr-x 12 root   root 0 1970-01-01 08:00 ..
+total 6
+drwx------ 2 shell shell 3452 2026-12-11 17:09 .
+drwxrwxrwx 3 shell shell 3452 2026-12-11 17:09 ..

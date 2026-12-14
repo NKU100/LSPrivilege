@@ -1,0 +1,21 @@
+boot_id=ef51ce41-85ae-43a4-a899-0f0bf4fc6796
+
+uptime=17.14 32.45
+uname=5.10.198-perf-g49587cd7a509-ab176
+selinux=Enforcing
+modules:
+su=/system/bin/sh: su: inaccessible or not found
+pstore:
+manager_path=package:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk
+probe_path=native_bytes=0
+ksu_logs=38
+prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="zygote_enabled" value="true" />
+    <boolean name="shizuku_enabled" value="false" />
+    <string name="manager_package">me.weishu.kernelsu</string>
+    <boolean name="zygote_explicit" value="true" />
+    <boolean name="shizuku_explicit" value="true" />
+</map>
+temp_modules:

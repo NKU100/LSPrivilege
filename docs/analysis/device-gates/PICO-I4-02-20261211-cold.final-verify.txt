@@ -1,0 +1,6 @@
+I4_FINAL_VERIFY=PASS
+boot_id=c4663c2b-9497-414b-b327-3df16471154f
+apk_sha256=6467e51865306125d57f97cae988176ec49a70de144ea23ec24a26a7c71d7017
+second_cold_boot=pass
+negative_size_mismatch=pass
+cleanup=pass

@@ -1,0 +1,153 @@
+$HOME/Documents/LSPrivilege/gradle/wrapper/gradle-wrapper.properties:3: Warning: A newer version of Gradle than 9.7.1 is available: 9.9.4 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-9.7.1-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+$HOME/Documents/LSPrivilege/app/build.gradle.kts:185: Warning: Upgrade androidx.compose.foundation for keyboard and mouse support [GradleDependency]
+    implementation("androidx.compose.foundation:foundation:1.12.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+$HOME/Documents/LSPrivilege/app/build.gradle.kts:187: Warning: A newer version of com.typesafe:config than 1.4.9 is available: 1.4.10 [NewerVersionAvailable]
+    implementation("com.typesafe:config:1.4.9")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$HOME/Documents/LSPrivilege/app/build.gradle.kts:198: Warning: A newer version of org.robolectric:robolectric than 4.17 is available: 4.18.1 [NewerVersionAvailable]
+    testImplementation("org.robolectric:robolectric:4.17")
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+$HOME/Documents/LSPrivilege/app/src/main/res/values/strings.xml:88: Error: "zygote_label" is not translated in "ar" (Arabic), "pt" (Portuguese), "es" (Spanish) [MissingTranslation]
+    <string name="zygote_label">Zygote handoff</string>
+            ~~~~~~~~~~~~~~~~~~~
+$HOME/Documents/LSPrivilege/app/src/main/res/values/strings.xml:89: Error: "zygote_summary" is not translated in "ar" (Arabic), "pt" (Portuguese), "es" (Spanish) [MissingTranslation]
+    <string name="zygote_summary">Skip the W3 seccomp bypass by running the root script from a zygote64 child</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+$HOME/Documents/LSPrivilege/app/src/main/res/values/strings.xml:90: Error: "zygote_status_enabled" is not translated in "ar" (Arabic), "pt" (Portuguese), "es" (Spanish) [MissingTranslation]
+    <string name="zygote_status_enabled">Enabled for this session</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$HOME/Documents/LSPrivilege/app/src/main/res/values/strings.xml:91: Error: "zygote_recommended_hint" is not translated in "ar" (Arabic), "pt" (Portuguese), "es" (Spanish) [MissingTranslation]
+    <string name="zygote_recommended_hint">This kernel recommends the Zygote handoff</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$HOME/Documents/LSPrivilege/app/src/main/res/values/strings.xml:229: Error: "field_waiter_prio_off" is not translated in "ar" (Arabic), "pt" (Portuguese), "es" (Spanish) [MissingTranslation]
+    <string name="field_waiter_prio_off">waiter_prio_off</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "MissingTranslation":
+   If an application has more than one locale, then all the strings declared
+   in one language should also be translated in all other languages.
+
+   If the string should not be translated, you can add the attribute
+   translatable="false" on the <string> element, or you can define all your
+   non-translatable strings in a resource file called donottranslate.xml. Or,
+   you can ignore the issue with a tools:ignore="MissingTranslation"
+   attribute.
+
+   You can tell lint (and other tools) which language is the default language
+   in your res/values/ folder by specifying tools:locale="languageCode" for
+   the root <resources> element in your resource file. (The tools prefix
+   refers to the namespace declaration http://schemas.android.com/tools.)
+
+$HOME/Documents/LSPrivilege/app/src/main/res/values-pt/strings.xml:57: Warning: Did you mean "cred_ref!" instead of "cred_ref1"? [Typos]
+<string name="field_cred_ref1_image">cred_ref1_image</string>
+                                     ~~~~~~~~~
+$HOME/Documents/LSPrivilege/app/src/main/res/values-pt/strings.xml:58: Warning: Did you mean "cred_ref!" instead of "cred_ref1"? [Typos]
+<string name="field_cred_ref1_offset">cred_ref1_offset</string>
+                                      ~~~~~~~~~
+
+   Explanation for issues of type "Typos":
+   This check looks through the string definitions, and if it finds any words
+   that look like likely misspellings, they are flagged.
+
+$HOME/Documents/LSPrivilege/app/src/main/AndroidManifest.xml:6: Error: A <queries> declaration should generally be used instead of QUERY_ALL_PACKAGES; see https://g.co/dev/packagevisibility for details [QueryAllPackagesPermission]
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "QueryAllPackagesPermission":
+   If you need to query or interact with other installed apps, you should be
+   using a <queries> declaration in your manifest. Using the
+   QUERY_ALL_PACKAGES permission in order to see all installed apps is rarely
+   necessary, and most apps on Google Play are not allowed to have this
+   permission.
+
+   https://g.co/dev/packagevisibility
+
+$HOME/Documents/LSPrivilege/app/src/main/kotlin/org/lsposed/lsprivilege/ui/LSPrivilegeUI.kt:577: Warning: Use the KTX function createBitmap instead? [UseKtx]
+                android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888).also { bitmap ->
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+6 errors, 7 warnings

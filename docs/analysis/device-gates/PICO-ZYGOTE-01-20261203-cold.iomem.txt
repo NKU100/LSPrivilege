@@ -1,0 +1,316 @@
+# 5.10.198-perf-g49587cd7a509-ab176
+00100000-002f41ff : 100000.clock-controller clock-controller@100000
+00408000-00408fff : 408000.qcom,ipcc qcom,ipcc@ed18000
+00448000-00448fff : 448000.qcom,ipcc_compute_l0 qcom,ipcc_compute_l0@448000
+00980000-00983fff : 980000.i2c i2c@980000
+009c0000-009c1fff : 9c0000.qcom,qupv3_0_geni_se qcom,qupv3_0_geni_se@9c0000
+00a80000-00a83fff : a80000.i2c i2c@a80000
+00a8c000-00a8ffff : a8c000.i2c i2c@a8c000
+00a94000-00a97fff : a94000.i2c i2c@a94000
+00ac0000-00ac1fff : ac0000.qcom,qupv3_1_geni_se qcom,qupv3_1_geni_se@ac0000
+01500000-0151307f : 1500000.interconnect interconnect@1500000
+01680000-0169307f : 1680000.interconnect interconnect@1680000
+016c0000-016cc07f : 16c0000.interconnect interconnect@16c0000
+016e0000-016e907f : 16e0000.interconnect interconnect@16e0000
+01700000-0171507f : 1700000.interconnect interconnect@1700000
+01740000-0175c0ff : 1740000.interconnect interconnect@1740000
+0188101c-0188101f : 188101c.remoteproc-spss sp2soc_irq_status
+01881024-01881027 : 188101c.remoteproc-spss sp2soc_irq_clr
+01881028-0188102b : 188101c.remoteproc-spss sp2soc_irq_mask
+0188103c-0188103f : 188101c.remoteproc-spss rmb_err
+01881100-01881103 : 188101c.remoteproc-spss rmb_general_purpose
+01882014-01882017 : 188101c.remoteproc-spss rmb_err_spare2
+01d84000-01d86fff : 1d84000.ufshc ufs_mem
+01d87000-01d87e0f : 1d87000.ufsphy_mem phy_mem
+01d88000-01d8ffff : 1d84000.ufshc ufs_ice
+01d90000-01d98fff : 1d84000.ufshc ufs_ice_hwkm
+03304000-03323fff : 3304000.bamdma bam
+03340000-0336bfff : 3340000.slim ctrl
+03c40000-03c571ff : 3c40000.interconnect interconnect@3c40000
+03d90000-03d99fff : 3d90000.clock-controller clock-controller@3d90000
+03da0000-03ddffff : 3da0000.kgsl-smmu base
+03de2000-03de201f : 3da0000.kgsl-smmu tcu-base
+03de8000-03de8fff : 3de8000.gpu_qtb base
+03dec000-03decfff : 3de8000.gpu_qtb debugchain-base
+088e0000-088e1fff : 88e0000.qcom,msm-eud eud_base
+088e2000-088e2003 : 88e3000.hsphy eud_enable_reg
+088e3000-088e311b : 88e3000.hsphy hsusb_phy_base
+0a60c100-0a60d93b : a600000.dwc3 dwc3@a600000
+0aaf0000-0aafffff : aaf0000.clock-controller clock-controller@aaf0000
+0ade0000-0adfffff : ade0000.clock-controller clock-controller@ade0000
+0af00000-0af1ffff : af00000.clock-controller clock-controller@af00000
+0af20000-0af2ffff : af20000.rsc drv-0
+0c222000-0c2221fe : c263000.thermal-sensor thermal-sensor@c263000
+0c223000-0c2231fe : c265000.thermal-sensor thermal-sensor@c265000
+0c263000-0c2631fe : c263000.thermal-sensor thermal-sensor@c263000
+0c265000-0c2651fe : c265000.thermal-sensor thermal-sensor@c265000
+0c300000-0c3003ff : c300000.power-controller power-controller@c300000
+0c42d000-0c430fff : spmi-0 cnfg
+0c432000-0c435fff : spmi-1 cnfg
+0c4c0000-0c4cffff : spmi-0 intr
+0c4d0000-0c4dffff : spmi-1 intr
+0f000000-0fffffff : f000000.pinctrl pinctrl@f000000
+10002000-10002fff : stm-base
+  10002000-10002fff : 10002000.stm stm-base
+10003000-10003fff : tpdm-base
+10004000-10004fff : tpda-base
+  10004000-10004fff : 10004000.tpda tpda-base
+1000f000-1000ffff : tpdm-base
+  1000f000-1000ffff : 1000f000.tpdm tpdm-base
+10010000-10010fff : cti@10010000
+  10010000-10010fff : 10010000.cti cti@10010000
+10041000-10041fff : funnel-base
+  10041000-10041fff : 10041000.funnel funnel-base
+10042000-10042fff : funnel-base
+  10042000-10042fff : 10042000.funnel funnel-base
+10045000-10045fff : funnel-base
+  10045000-10045fff : 10045000.funnel funnel-base
+10046000-10046fff : replicator-base
+  10046000-10046fff : 10046000.replicator replicator-base
+10048000-10048fff : tmc-base
+  10048000-10048fff : 10048000.tmc tmc-base
+1004e000-1004efff : replicator-base
+  1004e000-1004efff : 1004e000.replicator replicator-base
+1004f000-1004ffff : tmc-base
+  1004f000-1004ffff : 1004f000.tmc tmc-base
+1082c000-1082cfff : tpdm-base
+  1082c000-1082cfff : 1082c000.tpdm tpdm-base
+10830000-10830fff : tpdm-base
+  10830000-10830fff : 10830000.tpdm tpdm-base
+10831000-10831fff : cti@10831000
+  10831000-10831fff : 10831000.cti cti@10831000
+10832000-10832fff : funnel-base
+  10832000-10832fff : 10832000.funnel funnel-base
+10841000-10841fff : tpdm-base
+  10841000-10841fff : 10841000.tpdm tpdm-base
+10844000-10844fff : tpdm-base
+  10844000-10844fff : 10844000.tpdm tpdm-base
+10845000-10845fff : cti@10845000
+  10845000-10845fff : 10845000.cti cti@10845000
+10846000-10846fff : funnel-base
+  10846000-10846fff : 10846000.funnel funnel-base
+10884000-10884fff : cti@10884000
+  10884000-10884fff : 10884000.cti cti@10884000
+10900000-10900fff : tpdm-base
+  10900000-10900fff : 10900000.tpdm tpdm-base
+10901000-10901fff : cti@10901000
+  10901000-10901fff : 10901000.cti cti@10901000
+10902000-10902fff : funnel-base
+  10902000-10902fff : 10902000.funnel funnel-base
+10980000-10980fff : tpdm-base
+  10980000-10980fff : 10980000.tpdm tpdm-base
+10982000-10982fff : cti@10982000
+  10982000-10982fff : 10982000.cti cti@10982000
+10984000-10984fff : cti@10984000
+  10984000-10984fff : 10984000.cti cti@10984000
+10985000-10985fff : funnel-base
+  10985000-10985fff : 10985000.funnel funnel-base
+10986000-10986fff : funnel-base-dummy
+1098b000-1098bfff : cti@1098b000
+  1098b000-1098bfff : 1098b000.cti cti@1098b000
+109c0000-109c0fff : tpdm-base
+  109c0000-109c0fff : 109c0000.tpdm tpdm-base
+109c1000-109c1fff : tpda-base
+  109c1000-109c1fff : 109c1000.tpda tpda-base
+109c2000-109c2fff : funnel-base
+  109c2000-109c2fff : 109c2000.funnel funnel-base
+10ac0000-10ac0fff : tpdm-base
+  10ac0000-10ac0fff : 10ac0000.tpdm tpdm-base
+10ac1000-10ac1fff : tpda-base
+  10ac1000-10ac1fff : 10ac1000.tpda tpda-base
+10ac2000-10ac2fff : funnel-base
+  10ac2000-10ac2fff : 10ac2000.funnel funnel-base
+10b00000-10b00fff : cti@10b00000
+  10b00000-10b00fff : 10b00000.cti cti@10b00000
+10b04000-10b04fff : funnel-base
+  10b04000-10b04fff : 10b04000.funnel funnel-base
+10b05000-10b05fff : tmc-base
+  10b05000-10b05fff : 10b05000.tmc tmc-base
+10b06000-10b06fff : replicator-base
+  10b06000-10b06fff : 10b06000.replicator replicator-base
+10b08000-10b08fff : tpda-base
+  10b08000-10b08fff : 10b08000.tpda tpda-base
+10b09000-10b09fff : tpdm-base
+  10b09000-10b09fff : 10b09000.tpdm tpdm-base
+10b0a000-10b0afff : tpdm-base
+  10b0a000-10b0afff : 10b0a000.tpdm tpdm-base
+10b0b000-10b0bfff : tpdm-base
+  10b0b000-10b0bfff : 10b0b000.tpdm tpdm-base
+10b0c000-10b0cfff : tpdm-base
+  10b0c000-10b0cfff : 10b0c000.tpdm tpdm-base
+10b0d000-10b0dfff : tpdm-base
+  10b0d000-10b0dfff : 10b0d000.tpdm tpdm-base
+10b0e000-10b0efff : tgu-base
+  10b0e000-10b0efff : 10b0e000.tgu tgu-base
+10b0f000-10b0ffff : tgu-base
+  10b0f000-10b0ffff : 10b0f000.tgu tgu-base
+10b10000-10b10fff : tgu-base
+  10b10000-10b10fff : 10b10000.tgu tgu-base
+10b13000-10b13fff : cti@10b13000
+  10b13000-10b13fff : 10b13000.cti cti@10b13000
+10c08000-10c08fff : tpdm-base
+  10c08000-10c08fff : 10c08000.tpdm tpdm-base
+10c0b000-10c0bfff : tpda-base
+  10c0b000-10c0bfff : 10c0b000.tpda tpda-base
+10c0c000-10c0cfff : funnel-base
+  10c0c000-10c0cfff : 10c0c000.funnel funnel-base
+10c28000-10c28fff : tpdm-base
+  10c28000-10c28fff : 10c28000.tpdm tpdm-base
+10c2a000-10c2afff : cti@10c2a000
+  10c2a000-10c2afff : 10c2a000.cti cti@10c2a000
+10c2b000-10c2bfff : cti@10c2b000
+  10c2b000-10c2bfff : 10c2b000.cti cti@10c2b000
+10c2e000-10c2efff : tpda-base
+  10c2e000-10c2efff : 10c2e000.tpda tpda-base
+10c2f000-10c2ffff : funnel-base
+  10c2f000-10c2ffff : 10c2f000.funnel funnel-base
+10c3a000-10c3afff : funnel-base
+  10c3a000-10c3afff : 10c3a000.funnel funnel-base
+10c50000-10c50fff : tpdm-base
+  10c50000-10c50fff : 10c50000.tpdm tpdm-base
+10c60000-10c60fff : tpdm-base
+  10c60000-10c60fff : 10c60000.tpdm tpdm-base
+10cc2000-10cc2fff : cti@10cc2000
+  10cc2000-10cc2fff : 10cc2000.cti cti@10cc2000
+10cc3000-10cc3fff : cti@10cc3000
+  10cc3000-10cc3fff : 10cc3000.cti cti@10cc3000
+10cc4000-10cc4fff : cti@10cc4000
+  10cc4000-10cc4fff : 10cc4000.cti cti@10cc4000
+10cc5000-10cc5fff : cti@10cc5000
+  10cc5000-10cc5fff : 10cc5000.cti cti@10cc5000
+10cc6000-10cc6fff : cti@10cc6000
+  10cc6000-10cc6fff : 10cc6000.cti cti@10cc6000
+10d02000-10d02fff : cti@10d02000
+  10d02000-10d02fff : 10d02000.cti cti@10d02000
+10d05000-10d05fff : funnel-base
+  10d05000-10d05fff : 10d05000.funnel funnel-base
+10d06000-10d06fff : funnel-base-dummy
+10d08000-10d08fff : cti@10d08000
+  10d08000-10d08fff : 10d08000.cti cti@10d08000
+10d09000-10d09fff : cti@10d09000
+  10d09000-10d09fff : 10d09000.cti cti@10d09000
+10d0a000-10d0afff : cti@10d0a000
+  10d0a000-10d0afff : 10d0a000.cti cti@10d0a000
+10d0c000-10d0cfff : tpda-base
+  10d0c000-10d0cfff : 10d0c000.tpda tpda-base
+10d0d000-10d0dfff : funnel-base
+  10d0d000-10d0dfff : 10d0d000.funnel funnel-base
+10d20000-10d20fff : tpdm-base
+  10d20000-10d20fff : 10d20000.tpdm tpdm-base
+10d21000-10d21fff : cti@10d21000
+  10d21000-10d21fff : 10d21000.cti cti@10d21000
+10d22000-10d22fff : funnel-base
+  10d22000-10d22fff : 10d22000.funnel funnel-base
+10d30000-10d30fff : tpdm-base
+  10d30000-10d30fff : 10d30000.tpdm tpdm-base
+10d31000-10d31fff : cti@10d31000
+  10d31000-10d31fff : 10d31000.cti cti@10d31000
+10d32000-10d32fff : funnel-base
+  10d32000-10d32fff : 10d32000.funnel funnel-base
+10d40000-10d40fff : tpdm-base
+  10d40000-10d40fff : 10d40000.tpdm tpdm-base
+10d41000-10d41fff : tpdm-base
+  10d41000-10d41fff : 10d41000.tpdm tpdm-base
+10d42000-10d42fff : tpdm-base
+  10d42000-10d42fff : 10d42000.tpdm tpdm-base
+10d43000-10d43fff : tpdm-base
+  10d43000-10d43fff : 10d43000.tpdm tpdm-base
+12040000-12040fff : etm0
+12140000-12140fff : etm1
+12240000-12240fff : etm2
+12340000-12340fff : etm3
+12440000-12440fff : etm4
+12540000-12540fff : etm5
+12800000-12800fff : funnel-base
+  12800000-12800fff : 12800000.funnel funnel-base
+12810000-12810fff : funnel-base
+  12810000-12810fff : 12810000.funnel funnel-base
+12860000-12860fff : tpdm-base
+  12860000-12860fff : 12860000.tpdm tpdm-base
+12861000-12861fff : tpdm-base
+  12861000-12861fff : 12861000.tpdm tpdm-base
+12863000-12863fff : tpda-base
+  12863000-12863fff : 12863000.tpda tpda-base
+128a0000-128a0fff : tpdm-base
+  128a0000-128a0fff : 128a0000.tpdm tpdm-base
+128b0000-128b0fff : tpdm-base
+  128b0000-128b0fff : 128b0000.tpdm tpdm-base
+128e0000-128e0fff : cti@128e0000
+  128e0000-128e0fff : 128e0000.cti cti@128e0000
+128f0000-128f0fff : cti@128f0000
+  128f0000-128f0fff : 128f0000.cti cti@128f0000
+12900000-12900fff : cti@12900000
+  12900000-12900fff : 12900000.cti cti@12900000
+15000000-150fffff : 15000000.apps-smmu base
+151c6000-151c601f : 15000000.apps-smmu tcu-base
+151c9000-151c9fff : 151c9000.anoc_1_tbu base
+151cd000-151cdfff : 151cd000.anoc_2_tbu base
+151d1000-151d1fff : 151d1000.mmnoc_sf_0_tbu base
+151d5000-151d5fff : 151d5000.mmnoc_sf_1_tbu base
+151d9000-151d9fff : 151d9000.mdp_00_tbu base
+151dd000-151ddfff : 151dd000.mdp_01_tbu base
+151e1000-151e1fff : 151e1000.mdp_10_tbu base
+151e5000-151e5fff : 151e5000.mdp_11_tbu base
+151e9000-151e9fff : 151e9000.nsp_0_tbu base
+151ed000-151edfff : 151ed000.nsp_1_tbu base
+151f1000-151f1fff : 151f1000.lpass_tbu base
+151f5000-151f5fff : 151f5000.anoc_pcie_tbu base
+151f9000-151f9fff : 151f9000.camnoc_hf_0_tbu base
+151fd000-151fdfff : 151fd000.camnoc_hf_1_tbu base
+15700000-1571ffff : 15700000.clock-controller clock-controller@15700000
+15720000-1572ffff : 15720000.rsc drv-0
+16280000-163fffff : 10002000.stm stm-stimulus-base
+17421000-17421fff : arch_mem_timer
+17a20000-17a2ffff : 17a00000.rsc drv-2
+17d91000-17d91fff : 17d91000.qcom,cpufreq-hw freq-domain0
+17d92000-17d92fff : 17d91000.qcom,cpufreq-hw freq-domain1
+19095000-190952ff : 19095000.llcc-pmu lagg-base
+19100000-191a907f : 19100000.interconnect interconnect@19100000
+19e00000-1a5fffff : 19e00000.cache-controller llcc_base
+1a600000-1a7fffff : 19e00000.cache-controller llcc_broadcast_base
+221c8000-221c8fff : 221c8000.qfprom qfprom@221c8000
+320c0000-320cffff : 320c0000.interconnect interconnect@320C0000
+60200000-63ffffff : qcom,pcie@1c00000
+  60200000-603fffff : PCI Bus 0000:01
+    60200000-603fffff : 0000:01:00.0
+      60200000-603fffff : cnss
+  60400000-605fffff : PCI Bus 0000:01
+  60600000-60600fff : 0000:00:00.0
+80000000-80dfffff : reserved
+811d0000-819fffff : System RAM
+81a00000-81cf3fff : reserved
+81cf4000-81cfefff : System RAM
+81cff000-81efffff : reserved
+81f00000-825fffff : System RAM
+82600000-827fffff : reserved
+82800000-88cfffff : System RAM
+88d00000-8c3fffff : reserved
+8c400000-8d4fffff : System RAM
+8d500000-8d51bfff : reserved
+8d51c000-8d5fffff : System RAM
+8d600000-8e6fffff : reserved
+8e700000-d7ffffff : System RAM
+  a8000000-aa08ffff : Kernel code
+  aa090000-aa2affff : reserved
+  aa2b0000-aa52ffff : Kernel data
+  affff000-afffffff : reserved
+  b7221000-b72bafff : reserved
+  b7422000-b7ffefff : reserved
+  bfc00000-c7a8ffff : reserved
+dc430000-dc6fffff : reserved
+dc700000-ffffffff : System RAM
+  e8000000-ffbfffff : reserved
+  ffffe000-ffffefff : reserved
+800000000-8398fffff : System RAM
+839f00000-83bcfffff : System RAM
+840000000-a7fffffff : System RAM
+  a6f580000-a7d1fffff : reserved
+  a7d210000-a7d28ffff : reserved
+  a7d290000-a7d290fff : reserved
+  a7d291000-a7d352fff : reserved
+  a7d353000-a7d353fff : reserved
+  a7d354000-a7d354fff : reserved
+  a7d355000-a7d364fff : reserved
+  a7d365000-a7d366fff : reserved
+  a7d367000-a7d378fff : reserved
+  a7d379000-a7fffffff : reserved

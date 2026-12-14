@@ -1,0 +1,11 @@
+Load kernelsu.ko and execute late-load stage scripts
+
+Usage: ksud-upstream-main-3435170b late-load [OPTIONS]
+
+Options:
+      --magica [<MAGICA>]            Use adb root to execute late-load for jailbreaking by Magica
+      --allow-shell                  Pass allow_shell=1 when loading kernelsu.ko
+      --post-magica                  Restore adb properties after magica late-load
+      --kmi <KMI>                    Specify kernel KMI version instead of auto-detection
+      --package-name <PACKAGE_NAME>  manager package name [default: me.weishu.kernelsu]
+  -h, --help                         Print help

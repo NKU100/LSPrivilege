@@ -1,0 +1,13 @@
+Fri Dec 11 19:17:07 CST 2026
+selinux_enforce=1
+boot_id=11a4d6c8-79fe-4d5f-a6d8-b65a2fc4658b
+
+uptime=439.76 2310.66
+kernelsu 233472 1 - Live 0xffffffde3edb5000 (O)
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+getenforce=Enforcing
+temp_modules:
+pstore:
+total 0
+dr-xr-x---  2 system log  0 1970-01-11 01:08 .
+drwxr-xr-x 12 root   root 0 1970-01-01 08:00 ..

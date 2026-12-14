@@ -1,0 +1,7 @@
+selected_daemon=/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64/libksud.so
+app_loader=kernelsu
+script_daemon=/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64/libksud.so
+script_mod_name=kernelsu
+same_daemon=true
+loader_to_mod_matches=true
+discovery_used=false

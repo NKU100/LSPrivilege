@@ -1,0 +1,2 @@
+1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315  $HOME/.codex/artifacts/lsprivilege-i1-final-release-20261211/installed.apk
+1c054e7e79397031f9334a8c0231d3fe9a447c4bdfb3f6826c0f3ba8c8e57315  build/app/outputs/apk/debug/LSPrivilege-v1.2(616)-arm64-v8a-debug.apk

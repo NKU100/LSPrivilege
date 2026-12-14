@@ -1,0 +1,4 @@
+MANAGER_SOURCE=selected
+  echo "[!] selected daemon is missing or not executable: $KSUD" >>"$LOG"
+echo "[*] manager source=$MANAGER_SOURCE ${DAEMON_NAME}=$KSUD mod=$MOD_NAME" >>"$LOG"
+MANAGER_SOURCE=discovered

@@ -1,0 +1,7 @@
+    versionCode=1086 minSdk=24 targetSdk=36
+    versionName=13.6.0.r1086.2650830c
+package:/data/app/~~Y-4JInolKRXYpVti9dzvRw==/moe.shizuku.privileged.api-yo4MVzts4v4u_VST_Aj_wg==/base.apk
+shell         6896     1 shizuku_server              shizuku_server
+shell        19944  3212 sh                          sh -c ps -A -o USER,PID,PPID,NAME,ARGS | grep shizuku_server | head -n 4
+shell        19947 19944 grep                        grep shizuku_server
+        moe.shizuku.manager.permission.API_V23: granted=true

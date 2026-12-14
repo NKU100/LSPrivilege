@@ -1,0 +1,17 @@
+boot_id=c4663c2b-9497-414b-b327-3df16471154f
+
+uptime=248.49 1268.70
+
+packages
+    versionCode=1 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:11:47
+
+runtime
+
+leftover_targets
+
+modules
+kernelsu 233472 1 - Live 0xffffffe5062c6000 (O)
+Enforcing
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0

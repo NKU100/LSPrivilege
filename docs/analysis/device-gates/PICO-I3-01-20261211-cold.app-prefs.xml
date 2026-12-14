@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="zygote_enabled" value="true" />
+    <boolean name="shizuku_enabled" value="false" />
+    <string name="manager_package">me.weishu.kernelsu</string>
+    <boolean name="zygote_explicit" value="true" />
+    <boolean name="shizuku_explicit" value="true" />
+</map>

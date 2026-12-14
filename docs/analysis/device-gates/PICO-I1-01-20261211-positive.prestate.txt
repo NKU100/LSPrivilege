@@ -1,0 +1,10 @@
+boot_id=094f06d6-b3ff-48f5-ab7e-e8e310a5f901
+uptime=19.43 39.23
+14
+5.10.198-perf-g49587cd7a509-ab176
+    versionCode=1 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:28:57
+modules:
+su_path=
+selinux=Enforcing

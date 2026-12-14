@@ -1,0 +1,10 @@
+boot_id=ef51ce41-85ae-43a4-a899-0f0bf4fc6796
+uptime=84.07 340.76
+selinux=Enforcing
+modules:
+kernelsu 233472 1 - Live 0xffffffd8cad58000 (O)
+su=uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+pstore:
+temp_modules:
+native_bytes=8114
+ksu_logs=39

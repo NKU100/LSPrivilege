@@ -1,0 +1,6 @@
+<k> LSPrivilege 1.2+1 build 2026-12-11 17:28:10
+<k> debug log: Download/lsprivilege-debug-log/20261211-173116/lsprivilege-direct-0.log
+<k> debug dump dir: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-173116
+<k> profile: hasProfile=true invalid=0 release=5.10.198-perf-g49587cd7a509-ab176
+<k> runtime profile written: profile.conf/profile.bin
+<-> error: IllegalStateException: profile requires a kernel module candidate for one of kernelsu

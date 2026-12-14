@@ -1,0 +1,46 @@
+PICO I5 composite evidence verification
+Generated: 2026-12-11 Asia/Shanghai
+Branch: codex/pico-4-ultra-cn
+Base commit: adfd2d84
+
+Static checks
+- KernelModuleStagerTest passed 5/5.
+- Native host tests, host dataflow, NDK build, and clang-tidy passed.
+- Full Kotlin result: 127 tests completed, 2 failed.
+- The two failures are the existing ExporterAgreementTest and
+  ProfileMigrationEquivalenceTest fixture failures.
+- Android lint reports the same six existing translation and package-query
+  errors.
+- APK SHA-256:
+  5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664
+
+APK asset contract
+- The KO entry is Stored with no compression.
+- The installed APK entry is 422208 bytes.
+- The APK-extracted KO SHA-256 is
+  1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.
+- The source asset and another unpack operation produced the same digest.
+
+Cold gate
+- Device: PICO 4 Ultra CN, PICO OS 5.15.8.U.
+- Kernel: 5.10.198-perf-g49587cd7a509-ab176.
+- Final raw-read boot ID:
+  169e78c3-87f5-496d-bdbb-dec191892ea7
+- The app-private kernel_modules directory was empty before this cold boot.
+- A first trial reused an old staging file and was rejected as I5 evidence.
+- Pre-run KernelSU and su are absent. SELinux is Enforcing.
+- UI reports supported and ready.
+- App logs kernel module asset verified and staged, not reused.
+- Staged file is 422208 bytes with the expected digest and mode 0600.
+- Both route_done records report clean=1/1.
+- Zygote handoff and root-owned KO staging succeeded.
+- late-load --module exits 0 and KernelSU reaches Live.
+
+Final state
+- su returns uid 0 with u:r:ksu:s0.
+- SELinux is Enforcing and pstore is empty.
+- No temporary root-side KO remains.
+- No panic, Oops, BUG, paging fault, or unexpected reboot occurred.
+- KernelSU records is_manager=1 and Crowning manager uid=10137.
+
+Result: PASS

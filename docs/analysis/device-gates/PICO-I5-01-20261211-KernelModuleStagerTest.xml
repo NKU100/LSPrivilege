@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.lsposed.lsprivilege.data.KernelModuleStagerTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-11T12:00:16.135Z" hostname="ADAMXZHENG-MC0" time="0.053">
+  <properties/>
+  <testcase name="asset larger than the declared size fails without a staged artifact" classname="org.lsposed.lsprivilege.data.KernelModuleStagerTest" time="0.01"/>
+  <testcase name="candidate loader must match the selected loader" classname="org.lsposed.lsprivilege.data.KernelModuleStagerTest" time="0.008"/>
+  <testcase name="asset is verified staged privately and metadata is written" classname="org.lsposed.lsprivilege.data.KernelModuleStagerTest" time="0.015"/>
+  <testcase name="digest mismatch fails and leaves no staged artifact" classname="org.lsposed.lsprivilege.data.KernelModuleStagerTest" time="0.009"/>
+  <testcase name="missing binary asset fails without a staged artifact" classname="org.lsposed.lsprivilege.data.KernelModuleStagerTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

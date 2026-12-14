@@ -1,0 +1,26 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+org.lsposed.picogate.PicoRunOnce:
+INSTRUMENTATION_STATUS: id=UiAutomatorTestRunner
+INSTRUMENTATION_STATUS: test=testRunOnce
+INSTRUMENTATION_STATUS: class=org.lsposed.picogate.PicoRunOnce
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+execute bounds=[779,842][821,869]
+accessibility click=true
+coordinate click=true
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: id=UiAutomatorTestRunner
+INSTRUMENTATION_STATUS: test=testRunOnce
+INSTRUMENTATION_STATUS: class=org.lsposed.picogate.PicoRunOnce
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=
+Test results for WatcherResultPrinter=.
+Time: 5.206
+
+OK (1 test)
+
+
+INSTRUMENTATION_STATUS_CODE: -1

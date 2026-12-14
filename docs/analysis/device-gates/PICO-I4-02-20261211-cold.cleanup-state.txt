@@ -1,0 +1,28 @@
+boot_id=c4663c2b-9497-414b-b327-3df16471154f
+uptime=519.54 2778.58
+    versionCode=616 minSdk=31 targetSdk=37
+    versionName=1.2
+    lastUpdateTime=2026-12-11 17:15:32
+shizuku_packages:
+shizuku_server_pid=
+prefs:
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="zygote_enabled" value="true" />
+    <boolean name="shizuku_enabled" value="false" />
+    <string name="manager_package">me.weishu.kernelsu</string>
+    <boolean name="zygote_explicit" value="true" />
+    <boolean name="shizuku_explicit" value="true" />
+</map>
+runtime:
+drwxrwxrwx 3 shell shell 3452 2026-12-11 17:09 /data/local/tmp/lsprivilege
+screen_off_timeout=30000
+stay_on_while_plugged_in=0
+power_state:
+  mWakefulness=Asleep
+  mStayOn=true
+  mStayOnWhilePluggedInSetting=0
+root_state:
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+kernelsu 233472 1 - Live 0xffffffe5062c6000 (O)

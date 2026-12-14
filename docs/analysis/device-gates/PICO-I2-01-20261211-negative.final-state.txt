@@ -1,0 +1,12 @@
+boot_id=3a3819c2-daae-4efd-8251-e1e9cd6702a6
+
+selinux=Enforcing
+
+modules:
+su=/system/bin/sh: su: inaccessible or not found
+native_bytes=0
+ksu_logs=38
+temp_modules:
+pstore:
+dmesg:
+dmesg: klogctl: Permission denied

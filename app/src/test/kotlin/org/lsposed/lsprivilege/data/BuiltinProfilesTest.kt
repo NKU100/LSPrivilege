@@ -224,9 +224,10 @@ class BuiltinProfilesTest {
     }
 
     @Test
-    fun `PICO profile recommends Zygote`() {
+    fun `PICO profile recommends Zygote and the ordinal CPU pair`() {
         val release = "5.10.198-perf-g49587cd7a509-ab176"
         val catalog = BuiltinProfileCatalog(context)
+        assertEquals(CpuPair(primary = 0, consumer = 1), catalog.recommendedCpuPair(release))
         assertTrue(release in catalog.recommendZygote)
         assertTrue(release !in catalog.recommendShizuku)
     }

@@ -1,0 +1,44 @@
+PICO I2 composite evidence verification
+Generated: 2026-12-11 Asia/Shanghai
+Branch: codex/pico-4-ultra-cn
+Base commit: adfd2d84
+
+Static checks
+- KernelModuleLoaderCapabilityTest passed.
+- Full Kotlin result: 125 tests completed, 2 failed.
+- The two failures are the existing ExporterAgreementTest and
+  ProfileMigrationEquivalenceTest fixture failures.
+- Native host tests, host dataflow test, NDK build, clang-tidy,
+  profile export, and debug APK build passed.
+- Android lint still reports the same six pre-existing translation and
+  package-query errors.
+- liblsprivilege.so and libzygote_exec.so are byte-identical to the I1 APK.
+- APK SHA-256:
+  09a015140eba01ad96b4f3c8a819cdb468775511b6768f1ec49103b97fb3996c.
+
+Negative gate
+- Test daemon: upstream ksud 3.3.1-68-g3435170b.
+- Its late-load help has no --module option.
+- App result: ksud does not support late-load --module.
+- native_log_bytes=0.
+- KSU log count remains 38.
+- No module, root, temporary KO, panic, or reboot.
+- Boot ID remains 3a3819c2-daae-4efd-8251-e1e9cd6702a6.
+- SELinux remains Enforcing and pstore remains empty.
+
+Positive gate
+- Paired daemon: ksud 3.3.1-70-g24d0b541, UAPI 6.
+- App records loader capability verified.
+- Two route_done records report clean=1/1.
+- Zygote handoff, root-owned KO, late-load exit=0, and KernelSU Live pass.
+- su returns uid 0 with u:r:ksu:s0.
+- SELinux is Enforcing, pstore is empty, and no temporary KO remains.
+- Boot ID remains ef51ce41-85ae-43a4-a899-0f0bf4fc6796.
+
+Cleanup
+- Temporary probe Manager is uninstalled.
+- Real Manager selection is restored.
+- Shizuku is disabled, Zygote is enabled, and the versionCode 616 APK remains
+  installed.
+
+Result: PASS

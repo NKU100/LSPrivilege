@@ -1,0 +1,65 @@
+# Sanitized evidence copy. Unrelated system lines were omitted; retained context covers LSPrivilege, Zygote, KernelSU, module loading, SELinux, seccomp, and faults.
+12-11 17:31:12.078  2096  2197 D single3DApp: [FEAT_SINGLE3D][40] MSG_UPDATE_VRAPP n:org.lsposed.lsprivilege n.uid:10126 n.displayType:5
+12-11 17:31:12.078  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] isConsideredVrApp ret:false pkg:org.lsposed.lsprivilege uid:10126 reason:next in appSet2D
+12-11 17:31:12.083  2096  2197 D PowerEvents: [FEAT_POWER_MONITOR_COMMON][0] front app： me.weishu.kernelsu after screen off
+12-11 17:31:12.087  2096  2225 I PowerModeService: [FEAT_POWER_MODE][0] front org.lsposed.lsprivilege
+12-11 17:31:12.087  2096  2225 I PowerModeService: [FEAT_POWER_MODE][0] front me.weishu.kernelsu
+12-11 17:31:12.119  2096  2938 I ResManagerLowRefreshPolicy: updateFocusWindow pkg org.lsposed.lsprivilege, pid 15762, displayId 8
+12-11 17:31:12.119  2096  2938 I WindowManager: updateFocusedWindowLocked, displayId: 8, focus: Window{994ec8f u0 org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity}, isTop: true
+12-11 17:31:12.125 15244 15244 I ViewRootImplExt: setScaleInfo, ViewRootImpl[me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:31:12.143     0     0 I KERNEL  : [  124.303568] T1810] (1)[ 1810|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(15762 0) to 12
+12-11 17:31:12.143     0     0 I KERNEL  : [  124.303997] T1810] (1)[ 1810|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(15762 0) to 8
+12-11 17:31:12.129 15762 15762 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:31:12.152  2096  2938 I WindowManager: finishDrawingWindow uid:10126 pid:15762 packageName: org.lsposed.lsprivilege isvrapp:false
+12-11 17:31:12.152  2096  2938 I AppStartEventOwner: notifyEvent done. uid 10126 pid 15762 event 1 pkg org.lsposed.lsprivilege timeCost=0ms isVrApp false
+12-11 17:31:12.157  2096  2179 I WindowManager: finishDrawingWindow uid:10137 pid:15244 packageName: me.weishu.kernelsu isvrapp:false
+12-11 17:31:12.157  2096  2179 I AppStartEventOwner: notifyEvent done. uid 10137 pid 15244 event 1 pkg me.weishu.kernelsu timeCost=0ms isVrApp false
+12-11 17:31:12.181  2096  3847 I WindowManager: finishDrawingWindow uid:10137 pid:15244 packageName: me.weishu.kernelsu isvrapp:false
+12-11 17:31:12.181  2096  3847 I AppStartEventOwner: notifyEvent done. uid 10137 pid 15244 event 1 pkg me.weishu.kernelsu timeCost=0ms isVrApp false
+12-11 17:31:12.182  2096  2599 I WindowManager: finishDrawingWindow uid:10126 pid:15762 packageName: org.lsposed.lsprivilege isvrapp:false
+12-11 17:31:12.182  2096  2599 I AppStartEventOwner: notifyEvent done. uid 10126 pid 15762 event 1 pkg org.lsposed.lsprivilege timeCost=0ms isVrApp false
+12-11 17:31:12.346     0     0 E KERNEL  : [  124.506795] T233] (0)[  233|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:15930: SELinux permission check failed
+12-11 17:31:13.259  1402  5011 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1410  4867 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  2448  2448 I PxrAppSplashManager: ActivityStartingListener packageName == org.lsposed.lsprivilege
+12-11 17:31:13.260  1410  3203 V EyeTrackingService: [###][###:77]: onEventChange, activity_status activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1411  1616 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1418  1552 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1425  5483 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1439  1593 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1439  2015 E Stationservice: KEYLOG:stationservice power control onEventChange, activity_status activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity
+12-11 17:31:13.260  1418  2086 I PxrMRService: [###][###:106]: onEventChange:key=activity_status value=activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity.
+12-11 17:31:13.260  1425  2690 I PxrSeethroughService: [PxrSeethroughServiceCore][###][###:101]: [sleep/wakeUp] event=activity_status, value=activityStarting:org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity startFlag=565288856
+12-11 17:31:13.263  2096  2956 D WindowManager: allowReuse, startActivity: ActivityRecord{28cfcc2 u0 org.lsposed.lsprivilege/.ui.MainActivity, findRecord: ActivityRecord{f17c4c9 u0 org.lsposed.lsprivilege/.ui.MainActivity t7}
+12-11 17:31:13.263  2096  2956 D WindowManager: reuse prev task: Task{26a92c7 #7 type=standard A=10126:org.lsposed.lsprivilege}, findRecord: ActivityRecord{f17c4c9 u0 org.lsposed.lsprivilege/.ui.MainActivity t7}, rootActivity: ActivityRecord{f17c4c9 u0 org.lsposed.lsprivilege/.ui.MainActivity t7}
+12-11 17:31:13.263  2096  2956 D WindowManager: allowReuse, startActivity: ActivityRecord{28cfcc2 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, findRecord: null
+12-11 17:31:13.263  2096  2956 W SYSTEM_EXT: VDM handleStartActivity : ActivityInfo{b16ead3 org.lsposed.lsprivilege.ui.MainActivity}, sourceActivityInfo : null, callingPackage : com.android.shell, intent=Intent { flg=0x10000000 cmp=org.lsposed.lsprivilege/.ui.MainActivity }, currentResumed: true
+12-11 17:31:13.264  2096  2956 W SYSTEM_EXT: VDM quick allow start activity in vrShell : org.lsposed.lsprivilege/.ui.MainActivity,space3DCameraComponent:null,aigcSceneComponent:null
+12-11 17:31:13.264  2096  2956 I ActivityTaskManager: check if allow start activity : ActivityRecord{28cfcc2 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, source: null, startResult: 0
+12-11 17:31:13.264  2096  2956 I ActivityTaskManager: calculateDisplayId for activity: ActivityRecord{28cfcc2 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, candidateTask: Task{26a92c7 #7 type=standard A=10126:org.lsposed.lsprivilege}, launchParams: com.android.server.wm.LaunchParamsController$LaunchParams@b9a662f4
+12-11 17:31:13.265  2096  2956 W ActivityTaskManager: addStartActivityResTeaTrackerEvent res: true, activity: ActivityInfo{b16ead3 org.lsposed.lsprivilege.ui.MainActivity}
+12-11 17:31:13.266  2096  2956 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.lsposed.lsprivilege/.ui.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-11 17:31:14.442 15762 15762 W sed.lsprivilege: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, allowed)
+12-11 17:31:14.465 15762 15777 I sed.lsprivilege: setMaxDequeuedBufferCount increase from 2 to 4
+12-11 17:31:16.226  3527  3815 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-173116/lsprivilege-direct-0.log.txt. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:31:16.262 15762 15762 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:31:16.684  3527  3815 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-173116/profile.conf. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:31:16.697  3527  3815 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-173116/profile.bin. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:31:16.698 15762 16013 D MediaScannerConnection: Scanned /storage/emulated/0/Download/lsprivilege-debug-log/20261211-173116/profile.conf to content://media/external_primary/file/1000000896
+12-11 17:31:16.705 15762 16013 D MediaScannerConnection: Scanned /storage/emulated/0/Download/lsprivilege-debug-log/20261211-173116/profile.bin to content://media/external_primary/file/1000000897
+12-11 17:31:16.842 15762 15762 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:31:16.876  1395  1395 I SurfaceFlinger: [6]org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity#269 current buffer do not need release ,gbId=67697274519558
+12-11 17:31:22.954  2734  2857 D AppStartReporter: event_package: me.weishu.kernelsu eventType: 2
+12-11 17:31:22.961  2734  2857 D AppStartReporter: event_package: org.lsposed.lsprivilege eventType: 2
+12-11 17:31:22.980  2929  2958 W DynamicDDSService: appName is not found in cache: me.weishu.kernelsu
+12-11 17:31:22.980  2929  2958 W DynamicDDSService: appName is not found in cache: org.lsposed.lsprivilege
+12-11 17:31:22.990  2096  2191 I InputManager-JNI: Viewport [5] to add: virtual:android,1000,NS_APP[me.weishu.kernelsu],0, isActive: true
+12-11 17:31:22.990  2096  2191 I InputManager-JNI: Viewport [6] to add: virtual:android,1000,NS_APP[org.lsposed.lsprivilege],0, isActive: true
+12-11 17:31:22.991  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] MSG_STOP_MARKED_PKG marked pkg:me.weishu.kernelsu uid:10137 ar:ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t6} ar.hash:181159491 n.pkg: n.uid:-1 mCachedPairVrApp.first:
+12-11 17:31:23.003  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] MSG_STOP_MARKED_PKG marked pkg:org.lsposed.lsprivilege uid:10126 ar:ActivityRecord{f17c4c9 u0 org.lsposed.lsprivilege/.ui.MainActivity t7} ar.hash:253215945 n.pkg: n.uid:-1 mCachedPairVrApp.first:
+12-11 17:31:26.085  2096  2197 D PowerEvents: [FEAT_POWER_MONITOR_COMMON][0] front app： org.lsposed.lsprivilege after screen off
+12-11 17:31:30.110     0     0 I KERNEL  : [  142.271503] T16099] (1)[16099|sh             ] KernelSU: newfstatat su->ksud!
+12-11 17:31:30.111     0     0 I KERNEL  : [  142.271530] T16099] (1)[16099|sh             ] KernelSU: faccessat su->ksud!
+12-11 17:31:30.111     0     0 I KERNEL  : [  142.271974] T16101] (0)[16101|sh             ] KernelSU: sys_execve su found
+12-11 17:31:30.111     0     0 I KERNEL  : [  142.272421] T16101] (0)[16101|3              ] KernelSU: ksu fd installed: 3 for pid 16101
+12-11 17:31:30.119     0     0 I KERNEL  : [  142.279846] T16101] (5)[16101|sh             ] KernelSU: ksu fd released

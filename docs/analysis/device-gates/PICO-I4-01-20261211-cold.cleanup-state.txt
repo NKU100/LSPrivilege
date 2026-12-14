@@ -1,0 +1,17 @@
+uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0
+Enforcing
+502bec03-60c9-44f4-b236-a481958d8514
+kernelsu 233472 1 - Live 0xffffffd525168000 (O)
+0
+30000
+total 6
+drwx------ 2 shell shell 3452 2026-12-11 16:56 .
+drwxrwxrwx 3 shell shell 3452 2026-12-11 16:56 ..
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<map>
+    <boolean name="shizuku_explicit" value="true" />
+    <boolean name="shizuku_enabled" value="false" />
+    <boolean name="zygote_explicit" value="true" />
+    <boolean name="zygote_enabled" value="true" />
+    <string name="manager_package">me.weishu.kernelsu</string>
+</map>

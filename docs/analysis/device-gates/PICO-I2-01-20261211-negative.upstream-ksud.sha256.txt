@@ -1,0 +1,1 @@
+3e72086add7a049fd32d1c4f9fffe82c4c8a654218e504b6eff8487f91d50187  $HOME/Documents/KernelSU/target/aarch64-linux-android/release/ksud

@@ -1,0 +1,520 @@
+# Sanitized evidence copy. Unrelated system lines were omitted; retained context covers LSPrivilege, Zygote, KernelSU, module loading, SELinux, seccomp, and faults.
+12-11 17:29:39.521  2096  2197 D single3DApp: [FEAT_SINGLE3D][40] MSG_UPDATE_VRAPP n:org.lsposed.lsprivilege n.uid:10126 n.displayType:5
+12-11 17:29:39.521  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] isConsideredVrApp ret:false pkg:org.lsposed.lsprivilege uid:10126 reason:next in appSet2D
+12-11 17:29:39.568  2096  2225 I PowerModeService: [FEAT_POWER_MODE][0] front org.lsposed.lsprivilege
+12-11 17:29:39.658  2096  3847 I ResManagerLowRefreshPolicy: updateFocusWindow pkg org.lsposed.lsprivilege, pid 6945, displayId 6
+12-11 17:29:39.659  2096  3847 I WindowManager: updateFocusedWindowLocked, displayId: 6, focus: Window{3a4dde5 u0 org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity}, isTop: true
+12-11 17:29:39.673     0     0 I KERNEL  : [   31.834174] T1810] (0)[ 1810|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(6945 0) to 13
+12-11 17:29:39.664  6945  6945 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:29:39.717  2096  2179 I WindowManager: finishDrawingWindow uid:10126 pid:6945 packageName: org.lsposed.lsprivilege isvrapp:false
+12-11 17:29:39.718  2096  2179 I AppStartEventOwner: notifyEvent done. uid 10126 pid 6945 event 1 pkg org.lsposed.lsprivilege timeCost=1ms isVrApp false
+12-11 17:29:39.805     0     0 E KERNEL  : [   31.966268] T233] (0)[  233|init           ] init: Unable to set property 'persist.pxr.log.appprocess' from uid:2000 gid:2000 pid:7177: SELinux permission check failed
+12-11 17:29:40.290     0     0 I KERNEL  : [   32.451453] T1810] (2)[ 1810|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(6945 0) to 8
+12-11 17:29:40.726  2096  3847 D WindowManager: allowReuse, startActivity: ActivityRecord{d0b3122 u0 org.lsposed.lsprivilege/.ui.MainActivity, findRecord: ActivityRecord{80eede7 u0 org.lsposed.lsprivilege/.ui.MainActivity t5}
+12-11 17:29:40.726  2096  3847 D WindowManager: reuse prev task: Task{efc36d5 #5 type=standard A=10126:org.lsposed.lsprivilege}, findRecord: ActivityRecord{80eede7 u0 org.lsposed.lsprivilege/.ui.MainActivity t5}, rootActivity: ActivityRecord{80eede7 u0 org.lsposed.lsprivilege/.ui.MainActivity t5}
+12-11 17:29:40.726  2096  3847 D WindowManager: allowReuse, startActivity: ActivityRecord{d0b3122 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:40.727  2096  3847 W SYSTEM_EXT: VDM handleStartActivity : ActivityInfo{90877b3 org.lsposed.lsprivilege.ui.MainActivity}, sourceActivityInfo : null, callingPackage : com.android.shell, intent=Intent { flg=0x10000000 cmp=org.lsposed.lsprivilege/.ui.MainActivity }, currentResumed: true
+12-11 17:29:40.727  2096  3847 W SYSTEM_EXT: VDM quick allow start activity in vrShell : org.lsposed.lsprivilege/.ui.MainActivity,space3DCameraComponent:null,aigcSceneComponent:null
+12-11 17:29:40.727  2096  3847 I ActivityTaskManager: check if allow start activity : ActivityRecord{d0b3122 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, source: null, startResult: 0
+12-11 17:29:40.727  2096  3847 I ActivityTaskManager: calculateDisplayId for activity: ActivityRecord{d0b3122 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, candidateTask: Task{efc36d5 #5 type=standard A=10126:org.lsposed.lsprivilege}, launchParams: com.android.server.wm.LaunchParamsController$LaunchParams@65b0c466
+12-11 17:29:40.729  2096  3847 W ActivityTaskManager: addStartActivityResTeaTrackerEvent res: true, activity: ActivityInfo{90877b3 org.lsposed.lsprivilege.ui.MainActivity}
+12-11 17:29:40.729  2096  3847 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.lsposed.lsprivilege/.ui.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-11 17:29:41.851  6945  6945 W sed.lsprivilege: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, allowed)
+12-11 17:29:43.671     0     0 E KERNEL  : [   35.831913] T233] (1)[  233|init           ] init: Unable to set property 'persist.pxr.log.system.bin.audioserver.PxrNotificationClient' from uid:1041 gid:1005 pid:1381: SELinux permission check failed
+12-11 17:29:43.681  6945  6945 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:29:43.690  3527  3815 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-172943/lsprivilege-direct-0.log.txt. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:29:44.137  3527  3815 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-172943/profile.conf. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:29:44.151  3527  3815 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-172943/profile.bin. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:29:44.155  6945  7272 D MediaScannerConnection: Scanned /storage/emulated/0/Download/lsprivilege-debug-log/20261211-172943/profile.conf to content://media/external_primary/file/1000000892
+12-11 17:29:44.158  6945  7272 D MediaScannerConnection: Scanned /storage/emulated/0/Download/lsprivilege-debug-log/20261211-172943/profile.bin to content://media/external_primary/file/1000000893
+12-11 17:29:47.646     0     0 E KERNEL  : [   39.807245] T233] (0)[  233|init           ] init: Unable to set property 'persist.dump.sched.enabled' from uid:0 gid:0 pid:1398: SELinux permission check failed
+12-11 17:29:47.648     0     0 E KERNEL  : [   39.808655] T233] (0)[  233|init           ] init: Unable to set property 'persist.dump.sched.enabled' from uid:0 gid:0 pid:1398: SELinux permission check failed
+12-11 17:29:48.516  7274  7274 I liblsprivilege.: type=1400 audit(0.0:982): avc:  denied  { read } for  name="enforce" dev="selinuxfs" ino=4 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:selinuxfs:s0 tclass=file permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:50.433  2096  2191 I InputManager-JNI: Viewport [5] to add: virtual:android,1000,NS_APP[org.lsposed.lsprivilege],0, isActive: true
+12-11 17:29:50.457  2734  2857 D AppStartReporter: event_package: org.lsposed.lsprivilege eventType: 2
+12-11 17:29:50.462  2929  2977 W DynamicDDSService: appName is not found in cache: org.lsposed.lsprivilege
+12-11 17:29:50.482  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] MSG_STOP_MARKED_PKG marked pkg:org.lsposed.lsprivilege uid:10126 ar:ActivityRecord{80eede7 u0 org.lsposed.lsprivilege/.ui.MainActivity t5} ar.hash:135196135 n.pkg: n.uid:-1 mCachedPairVrApp.first:
+12-11 17:29:52.672 12520 12520 I ghostleaf_01234: type=1400 audit(0.0:1036): avc:  denied  { use } for  path="pipe:[106866]" dev="pipefs" ino=106866 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fd permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:52.672 12520 12520 I ghostleaf_01234: type=1400 audit(0.0:1037): avc:  denied  { write } for  path="pipe:[106866]" dev="pipefs" ino=106866 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fifo_file permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:52.672 12520 12520 I ghostleaf_01234: type=1400 audit(0.0:1038): avc:  denied  { read } for  path="pipe:[106865]" dev="pipefs" ino=106865 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=fifo_file permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:53.487  2096  2197 D PowerEvents: [FEAT_POWER_MONITOR_COMMON][0] front app： org.lsposed.lsprivilege after screen off
+12-11 17:29:54.780 12520 12520 I ghostleaf_01234: type=1400 audit(0.0:1048): avc:  denied  { write } for  path="/data/data/org.lsposed.lsprivilege/files/.lsprivilege_native.log" dev="dm-50" ino=85824 scontext=u:r:kernel:s0 tcontext=u:object_r:app_data_file:s0:c126,c256,c512,c768 tclass=file permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:54.780  7274  7274 I liblsprivilege.: type=1400 audit(0.0:1049): avc:  denied  { read } for  name="modules" dev="proc" ino=4026532080 scontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tcontext=u:object_r:proc_modules:s0 tclass=file permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:54.788 12520 12520 I ghostleaf_01234: type=1400 audit(0.0:1050): avc:  denied  { search } for  name="12520" dev="proc" ino=112100 scontext=u:r:kernel:s0 tcontext=u:r:untrusted_app:s0:c126,c256,c512,c768 tclass=dir permissive=1 app=org.lsposed.lsprivilege
+12-11 17:29:55.069     0     0 I KERNEL  : [   47.230169] T15197] (4)[15197|load_policy    ] SELinux:  Permission bpf in class capability2 not defined in policy.
+12-11 17:29:55.069     0     0 I KERNEL  : [   47.230175] T15197] (4)[15197|load_policy    ] SELinux:  Permission checkpoint_restore in class capability2 not defined in policy.
+12-11 17:29:55.069     0     0 I KERNEL  : [   47.230180] T15197] (4)[15197|load_policy    ] SELinux:  Permission bpf in class cap2_userns not defined in policy.
+12-11 17:29:55.069     0     0 I KERNEL  : [   47.230182] T15197] (4)[15197|load_policy    ] SELinux:  Permission checkpoint_restore in class cap2_userns not defined in policy.
+12-11 17:29:55.069     0     0 I KERNEL  : [   47.230209] T15197] (4)[15197|load_policy    ] SELinux: the above unknown classes and permissions will be denied
+12-11 17:29:55.069     0     0 I KERNEL  : [   47.230217] T15197] (4)[15197|load_policy    ] SELinux:  Converting 1805 SID table entries...
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235330] T15197] (4)[15197|load_policy    ] SELinux:  policy capability network_peer_controls=1
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235333] T15197] (4)[15197|load_policy    ] SELinux:  policy capability open_perms=1
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235334] T15197] (4)[15197|load_policy    ] SELinux:  policy capability extended_socket_class=1
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235335] T15197] (4)[15197|load_policy    ] SELinux:  policy capability always_check_network=0
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235336] T15197] (4)[15197|load_policy    ] SELinux:  policy capability cgroup_seclabel=0
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235337] T15197] (4)[15197|load_policy    ] SELinux:  policy capability nnp_nosuid_transition=1
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235338] T15197] (4)[15197|load_policy    ] SELinux:  policy capability genfs_seclabel_symlinks=0
+12-11 17:29:55.074     0     0 I KERNEL  : [   47.235340] T15197] (4)[15197|load_policy    ] SELinux:  policy capability ioctl_skip_cloexec=0
+12-11 17:29:55.114 15204 15204 I KernelSU: ksud::cli: command: LateLoad { magica: None, module: Some("/data/local/tmp/.lsprivilege_module.R09AIL"), allow_shell: false, post_magica: false, kmi: None, package_name: "me.weishu.kernelsu" }
+12-11 17:29:55.115 15206 15206 I KernelSU: ksud::late_load: late-load command triggered!
+12-11 17:29:55.116 15206 15206 I KernelSU: ksud::late_load: [late-load start] pid=15206, uid=0, gid=0, groups=[1065,3009], selinux=u:r:zygote:s0 , Seccomp:	0
+12-11 17:29:55.116 15206 15206 I KernelSU: ksuinit: KernelSU version: 0
+12-11 17:29:55.116 15206 15206 I KernelSU: ksuinit: KernelSU version: 0
+12-11 17:29:55.116 15206 15206 I KernelSU: ksud::late_load: Loading kernel module from /data/local/tmp/.lsprivilege_module.R09AIL...
+12-11 17:29:55.272 15206 15206 I KernelSU: ksuinit: Reading kernel log from /dev/kmsg
+12-11 17:29:55.286     0     0 W KERNEL  : [   47.447028] T15206] (4)[15206|libksud.so     ] kernelsu: no symbol version for module_layout
+12-11 17:29:55.288     0     0 I KERNEL  : [   47.448588] T15206] (4)[15206|libksud.so     ] KernelSU: welcome to KernelSU version 32750, package name me.weishu.kernelsu
+12-11 17:29:55.288     0     0 I KERNEL  : [   47.448592] T15206] (4)[15206|libksud.so     ] KernelSU: initializing symbol resolver
+12-11 17:29:55.319     0     0 I KERNEL  : [   47.479977] T15206] (4)[15206|libksud.so     ] found variant: sys_call_table
+12-11 17:29:55.342     0     0 I KERNEL  : [   47.502624] T15206] (4)[15206|libksud.so     ] KernelSU: sys_call_table=0xffffffe0cf5881b8
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510278] T15206] (4)[15206|libksud.so     ] KernelSU: sys_ni_syscall: 0xffffffe0cec2a950
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510280] T15206] (4)[15206|libksud.so     ] KernelSU: ni_syscall 1: 42
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510282] T15206] (4)[15206|libksud.so     ] KernelSU: patch syscall 42, 0xffffffe0cec2a950 -> 0xffffffe0cae09dc8
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510320] T15206] (4)[15206|libksud.so     ] KernelSU: dispatcher installed at slot 42
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510321] T15206] (4)[15206|libksud.so     ] KernelSU: feature: feature management initialized
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510323] T15206] (4)[15206|libksud.so     ] KernelSU: feature: registered handler for sulog (id=2)
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510325] T15206] (4)[15206|libksud.so     ] KernelSU: feature: registered handler for adb_root (id=3)
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510326] T15206] (4)[15206|libksud.so     ] KernelSU: lsm_hook: init, tracked hooks=0
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510327] T15206] (4)[15206|libksud.so     ] KernelSU: feature: registered handler for selinux_hide (id=4)
+12-11 17:29:55.349     0     0 I KERNEL  : [   47.510330] T15206] (4)[15206|libksud.so     ] KernelSU: initialize_fake_status initialized: sequence=0, policyload=0, enforcing=1
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519787] T15206] (4)[15206|libksud.so     ] KernelSU: feature: registered handler for shell_su_adb_only (id=6)
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519788] T15206] (4)[15206|libksud.so     ] KernelSU: KernelSU IOCTL Commands:
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519790] T15206] (4)[15206|libksud.so     ] KernelSU:   GRANT_ROOT         = 0x00004b01
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519791] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_INFO           = 0x80104b02
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519792] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_INFO_LEGACY    = 0x80004b02
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519793] T15206] (4)[15206|libksud.so     ] KernelSU:   REPORT_EVENT       = 0x40004b03
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519794] T15206] (4)[15206|libksud.so     ] KernelSU:   SET_SEPOLICY       = 0xc0004b04
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519795] T15206] (4)[15206|libksud.so     ] KernelSU:   CHECK_SAFEMODE     = 0x80004b05
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519796] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_ALLOW_LIST     = 0xc0004b06
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519797] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_DENY_LIST      = 0xc0004b07
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519798] T15206] (4)[15206|libksud.so     ] KernelSU:   NEW_GET_ALLOW_LIST = 0xc0044b06
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519799] T15206] (4)[15206|libksud.so     ] KernelSU:   NEW_GET_DENY_LIST  = 0xc0044b07
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519800] T15206] (4)[15206|libksud.so     ] KernelSU:   UID_GRANTED_ROOT   = 0xc0004b08
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519801] T15206] (4)[15206|libksud.so     ] KernelSU:   UID_SHOULD_UMOUNT  = 0xc0004b09
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519802] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_MANAGER_APPID  = 0x80004b0a
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519803] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_APP_PROFILE    = 0xc0004b0b
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519804] T15206] (4)[15206|libksud.so     ] KernelSU:   SET_APP_PROFILE    = 0x40004b0c
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519805] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_FEATURE        = 0xc0004b0d
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519806] T15206] (4)[15206|libksud.so     ] KernelSU:   SET_FEATURE        = 0x40004b0e
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519807] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_WRAPPER_FD     = 0x40004b0f
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519808] T15206] (4)[15206|libksud.so     ] KernelSU:   MANAGE_MARK        = 0xc0004b10
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519809] T15206] (4)[15206|libksud.so     ] KernelSU:   NUKE_EXT4_SYSFS    = 0x40004b11
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519809] T15206] (4)[15206|libksud.so     ] KernelSU:   ADD_TRY_UMOUNT     = 0x40004b12
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519810] T15206] (4)[15206|libksud.so     ] KernelSU:   SET_INIT_PGRP      = 0x00004b13
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519811] T15206] (4)[15206|libksud.so     ] KernelSU:   GET_SULOG_FD       = 0x40044b14
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519812] T15206] (4)[15206|libksud.so     ] KernelSU:   DISABLE_ESCAPE_TO_ROOT = 0x00004b15
+12-11 17:29:55.359     0     0 I KERNEL  : [   47.519813] T15206] (4)[15206|libksud.so     ] KernelSU:   LOOKUP_SYMBOLS     = 0x40184b16
+12-11 17:29:55.360     0     0 I KERNEL  : [   47.520727] T15206] (4)[15206|libksud.so     ] KernelSU: reboot kprobe registered successfully
+12-11 17:29:55.360     0     0 I KERNEL  : [   47.520728] T15206] (4)[15206|libksud.so     ] KernelSU: late load mode, skipping kprobe hooks
+12-11 17:29:55.360     0     0 I KERNEL  : [   47.520730] T15206] (4)[15206|libksud.so     ] KernelSU: SELinux permissive or disabled, apply rules!
+12-11 17:29:55.362     0     0 I KERNEL  : [   47.522790] T15206] (4)[15206|libksud.so     ] KernelSU: old config: 1
+12-11 17:29:55.362     0     0 I KERNEL  : [   47.522792] T15206] (4)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+12-11 17:29:55.362     0     0 I KERNEL  : [   47.522793] T15206] (4)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+12-11 17:29:55.362     0     0 I KERNEL  : [   47.522794] T15206] (4)[15206|libksud.so     ] KernelSU: new config: 3221225473
+12-11 17:29:55.371     0     0 I KERNEL  : [   47.532444] T15206] (4)[15206|libksud.so     ] KernelSU: backup sepolicy success! latest_granting=2
+12-11 17:29:55.373     0     0 I KERNEL  : [   47.534261] T15206] (4)[15206|libksud.so     ] KernelSU: old config: 1
+12-11 17:29:55.373     0     0 I KERNEL  : [   47.534264] T15206] (4)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+12-11 17:29:55.373     0     0 I KERNEL  : [   47.534266] T15206] (4)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+12-11 17:29:55.373     0     0 I KERNEL  : [   47.534267] T15206] (4)[15206|libksud.so     ] KernelSU: new config: 3221225473
+12-11 17:29:55.371  1241  1241 I Zygote  : Process 15165 exited cleanly (0)
+12-11 17:29:55.392     0     0 I KERNEL  : [   47.553455] T15206] (4)[15206|libksud.so     ] KernelSU: class memfd_file does not exist
+12-11 17:29:55.392     0     0 I KERNEL  : [   47.553460] T15206] (4)[15206|libksud.so     ] KernelSU: class memfd_file does not exist
+12-11 17:29:55.392     0     0 I KERNEL  : [   47.553461] T15206] (4)[15206|libksud.so     ] KernelSU: class memfd_file does not exist
+12-11 17:29:55.392     0     0 I KERNEL  : [   47.553462] T15206] (4)[15206|libksud.so     ] KernelSU: class memfd_file does not exist
+12-11 17:29:55.392     0     0 I KERNEL  : [   47.553463] T15206] (4)[15206|libksud.so     ] KernelSU: class memfd_file does not exist
+12-11 17:29:55.399     0     0 I KERNEL  : [   47.559964] T15206] (4)[15206|libksud.so     ] KernelSU: Cached su SID: 1833
+12-11 17:29:55.399     0     0 I KERNEL  : [   47.559969] T15206] (4)[15206|libksud.so     ] KernelSU: Cached zygote SID: 1066
+12-11 17:29:55.399     0     0 I KERNEL  : [   47.559972] T15206] (4)[15206|libksud.so     ] KernelSU: Cached init SID: 81
+12-11 17:29:55.399     0     0 I KERNEL  : [   47.559974] T15206] (4)[15206|libksud.so     ] KernelSU: Cached adbd SID: 1751
+12-11 17:29:55.399     0     0 I KERNEL  : [   47.559977] T15206] (4)[15206|libksud.so     ] KernelSU: Cached ksu_file SID: 1834
+12-11 17:29:55.402     0     0 I KERNEL  : [   47.562809] T15206] (4)[15206|libksud.so     ] KernelSU: allowlist version: 4
+12-11 17:29:55.402     0     0 I KERNEL  : [   47.562813] T15206] (4)[15206|libksud.so     ] KernelSU: load_allow_uid, name: com.android.shell, uid: 2000, allow: 1
+12-11 17:29:55.402     0     0 I KERNEL  : [   47.562816] T15206] (4)[15206|libksud.so     ] KernelSU: set root profile, key: com.android.shell, uid: 2000, gid: 0, context: u:r:ksu:s0
+12-11 17:29:55.402     0     0 I KERNEL  : [   47.562826] T15206] (4)[15206|libksud.so     ] KernelSU: hook_manager: ksu_hook_manager_init called
+12-11 17:29:55.404     0     0 I KERNEL  : [   47.564576] T15206] (4)[15206|libksud.so     ] KernelSU: hook_manager: register_syscall_regfunc kretprobe: 0
+12-11 17:29:55.405     0     0 I KERNEL  : [   47.566285] T15206] (4)[15206|libksud.so     ] KernelSU: hook_manager: register_syscall_unregfunc kretprobe: 0
+12-11 17:29:55.405     0     0 I KERNEL  : [   47.566287] T15206] (4)[15206|libksud.so     ] KernelSU: registered syscall hook for nr=147
+12-11 17:29:55.405     0     0 I KERNEL  : [   47.566288] T15206] (4)[15206|libksud.so     ] KernelSU: registered syscall hook for nr=221
+12-11 17:29:55.405     0     0 I KERNEL  : [   47.566289] T15206] (4)[15206|libksud.so     ] KernelSU: registered syscall hook for nr=281
+12-11 17:29:55.405     0     0 I KERNEL  : [   47.566290] T15206] (4)[15206|libksud.so     ] KernelSU: registered syscall hook for nr=79
+12-11 17:29:55.405     0     0 I KERNEL  : [   47.566291] T15206] (4)[15206|libksud.so     ] KernelSU: registered syscall hook for nr=48
+12-11 17:29:55.407     0     0 I KERNEL  : [   47.567737] T15206] (4)[15206|libksud.so     ] KernelSU: hook_manager: sys_enter tracepoint registered
+12-11 17:29:55.407     0     0 I KERNEL  : [   47.567740] T15206] (4)[15206|libksud.so     ] KernelSU: feature: registered handler for kernel_umount (id=1)
+12-11 17:29:55.407     0     0 I KERNEL  : [   47.567741] T15206] (4)[15206|libksud.so     ] KernelSU: feature: registered handler for su_compat (id=0)
+12-11 17:29:55.407     0     0 I KERNEL  : [   47.567785] T15206] (4)[15206|libksud.so     ] KernelSU: watching /data/system
+12-11 17:29:55.407     0     0 I KERNEL  : [   47.567786] T15206] (4)[15206|libksud.so     ] KernelSU: observer init done
+12-11 17:29:55.401 15206 15206 I KernelSU: ksud::late_load: Kernel module loaded successfully!
+12-11 17:29:55.401 15206 15206 I KernelSU: ksud::late_load: [after load_module] pid=15206, uid=0, gid=0, groups=[1065,3009], selinux=u:r:ksu:s0 , Seccomp:	0
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.574816] T15206] (4)[15206|libksud.so     ] KernelSU: Searching manager me.weishu.kernelsu...
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.574828] T15206] (4)[15206|libksud.so     ] KernelSU: search_manager: dir: /data/app got magic! 0xf2f52010
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.575023] T15206] (4)[15206|libksud.so     ] KernelSU: sha256: 483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551, expected: 483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.575026] T15206] (4)[15206|libksud.so     ] KernelSU: Found manager base.apk at path: /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk, is_manager: 1
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.575029] T15206] (4)[15206|libksud.so     ] KernelSU: Crowning manager: uid=10137
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.575031] T15206] (4)[15206|libksud.so     ] KernelSU: Search manager finished
+12-11 17:29:55.414     0     0 I KERNEL  : [   47.575056] T15206] (4)[15206|libksud.so     ] KernelSU: Permissive SELinux, enforcing
+12-11 17:29:55.465 15206 15206 I KernelSU: ksud::module: load policy: /data/adb/modules/zygisksu/sepolicy.rule
+12-11 17:29:55.479     0     0 I KERNEL  : [   47.640309] T15206] (4)[15206|libksud.so     ] KernelSU: ksu fd installed: 5 for pid 15206
+12-11 17:29:55.479     0     0 I KERNEL  : [   47.640314] T15206] (4)[15206|libksud.so     ] KernelSU: [15206] install ksu fd: 5
+12-11 17:29:55.483     0     0 I KERNEL  : [   47.644240] T15206] (4)[15206|libksud.so     ] KernelSU: old config: 1
+12-11 17:29:55.483     0     0 I KERNEL  : [   47.644244] T15206] (4)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+12-11 17:29:55.483     0     0 I KERNEL  : [   47.644245] T15206] (4)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+12-11 17:29:55.483     0     0 I KERNEL  : [   47.644246] T15206] (4)[15206|libksud.so     ] KernelSU: new config: 3221225473
+12-11 17:29:55.488     0     0 E KERNEL  : [   47.648625] T638] (0)[  638|servicemanager ] SELinux: avc:  op=load_policy lsm=selinux seqno=3 res=1
+12-11 17:29:55.489     0     0 W KERNEL  : [   47.649658] T638] (0)[  638|servicemanager ] SELinux: Multiple same specifications for vendor.qti.gnss.ILocAidlGnss/default.
+12-11 17:29:55.489     0     0 W KERNEL  : [   47.649886] T638] (0)[  638|servicemanager ] SELinux: Multiple same specifications for stabservice.
+12-11 17:29:55.490     0     0 I KERNEL  : [   47.650801] T638] (0)[  638|servicemanager ] SELinux: SELinux: Loaded service context from:
+12-11 17:29:55.490     0     0 I KERNEL  : [   47.650825] T638] (0)[  638|servicemanager ] SELinux: 		/system/etc/selinux/plat_service_contexts
+12-11 17:29:55.490     0     0 I KERNEL  : [   47.650834] T638] (0)[  638|servicemanager ] SELinux: 		/system_ext/etc/selinux/system_ext_service_contexts
+12-11 17:29:55.490     0     0 I KERNEL  : [   47.650840] T638] (0)[  638|servicemanager ] SELinux: 		/product/etc/selinux/product_service_contexts
+12-11 17:29:55.490     0     0 I KERNEL  : [   47.650845] T638] (0)[  638|servicemanager ] SELinux: 		/vendor/etc/selinux/vendor_service_contexts
+12-11 17:29:55.496     0     0 I KERNEL  : [   47.656951] T15206] (4)[15206|libksud.so     ] KernelSU: target type nsfs does not exist
+12-11 17:29:55.496     0     0 E KERNEL  : [   47.656954] T15206] (4)[15206|libksud.so     ] KernelSU: sepol: cmd #3 failed, cmd=1 subcmd=1.
+12-11 17:29:55.496     0     0 I KERNEL  : [   47.656957] T15206] (4)[15206|libksud.so     ] KernelSU: target type nsfs does not exist
+12-11 17:29:55.496     0     0 E KERNEL  : [   47.656958] T15206] (4)[15206|libksud.so     ] KernelSU: sepol: cmd #4 failed, cmd=1 subcmd=1.
+12-11 17:29:55.499     0     0 E KERNEL  : [   47.660300] T233] (0)[  233|init           ] selinux: avc:  op=load_policy lsm=selinux seqno=3 res=1
+12-11 17:29:55.492 15206 15206 W KernelSU: ksud::sepolicy: apply sepolicy batch partially succeeded: 10/12
+12-11 17:29:55.493 15206 15206 I KernelSU: ksud::module: load policy: /data/adb/modules/zygisk_lsposed/sepolicy.rule
+12-11 17:29:55.510     0     0 I KERNEL  : [   47.670917] T15206] (3)[15206|libksud.so     ] KernelSU: old config: 1
+12-11 17:29:55.510     0     0 I KERNEL  : [   47.670922] T15206] (3)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+12-11 17:29:55.510     0     0 I KERNEL  : [   47.670923] T15206] (3)[15206|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+12-11 17:29:55.510     0     0 I KERNEL  : [   47.670925] T15206] (3)[15206|libksud.so     ] KernelSU: new config: 3221225473
+12-11 17:29:55.517 15206 15206 I KernelSU: ksud::profile: profile sepolicy dir not exists.
+12-11 17:29:55.517 15206 15206 I KernelSU: ksud::feature: Initializing features from config...
+12-11 17:29:55.519 15206 15206 I KernelSU: ksud::feature: Loaded 6 features from config
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Applying feature configuration to kernel...
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Set feature kernel_umount to 1
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Set feature sulog to 0
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Set feature su_compat to 1
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Set feature selinux_hide to 0
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Set feature adb_root to 0
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Set feature shell_su_adb_only to 0
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Applied 6 features successfully
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Saved 6 features to config
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::feature: Saved feature configuration to file
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::utils: safemode: false
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::utils: kernel_safemode: false
+12-11 17:29:55.520 15206 15206 I KernelSU: ksud::module: /data/adb/late-load.d not exists, skip
+12-11 17:29:55.522 15206 15206 I KernelSU: ksud::utils: safemode: false
+12-11 17:29:55.522 15206 15206 I KernelSU: ksud::utils: kernel_safemode: false
+12-11 17:29:55.522 15206 15206 I KernelSU: ksud::module: /data/adb/post-mount.d not exists, skip
+12-11 17:29:55.522 15206 15206 I KernelSU: ksud::utils: safemode: false
+12-11 17:29:55.522 15206 15206 I KernelSU: ksud::utils: kernel_safemode: false
+12-11 17:29:55.533     0     0 I KERNEL  : [   47.694505] T15206] (4)[15206|libksud.so     ] KernelSU: kernel_umount: set to 1
+12-11 17:29:55.533     0     0 I KERNEL  : [   47.694517] T15206] (4)[15206|libksud.so     ] KernelSU: sulog: set to 0
+12-11 17:29:55.534     0     0 I KERNEL  : [   47.694530] T15206] (4)[15206|libksud.so     ] KernelSU: su_compat: set to 1
+12-11 17:29:55.534     0     0 I KERNEL  : [   47.694534] T15206] (4)[15206|libksud.so     ] KernelSU: selinux_hide: set to 0
+12-11 17:29:55.523 15206 15206 I KernelSU: ksud::module: exec /data/adb/service.d/.zn_cleanup.sh
+12-11 17:29:55.534     0     0 I KERNEL  : [   47.694539] T15206] (4)[15206|libksud.so     ] KernelSU: adb_root: set to 0
+12-11 17:29:55.534     0     0 I KERNEL  : [   47.694544] T15206] (4)[15206|libksud.so     ] KernelSU: shell_su_adb_only: set to 0
+12-11 17:29:55.525 15206 15206 I KernelSU: ksud::module: exec /data/adb/modules/zygisksu/service.sh
+12-11 17:29:55.525 15206 15206 I KernelSU: ksud::module: exec /data/adb/modules/zygisk_lsposed/service.sh
+12-11 17:29:55.526 15206 15206 I KernelSU: ksud::utils: safemode: false
+12-11 17:29:55.526 15206 15206 I KernelSU: ksud::utils: kernel_safemode: false
+12-11 17:29:55.526 15206 15206 I KernelSU: ksud::module: /data/adb/boot-completed.d not exists, skip
+12-11 17:29:55.527 15206 15206 I KernelSU: ksud::late_load: Restarting KernelSU Manager me.weishu.kernelsu...
+12-11 17:29:55.551     0     0 E KERNEL  : [   47.711996] T638] (0)[  638|servicemanager ] SELinux: avc:  op=load_policy lsm=selinux seqno=5 res=1
+12-11 17:29:55.552     0     0 W KERNEL  : [   47.712973] T638] (0)[  638|servicemanager ] SELinux: Multiple same specifications for vendor.qti.gnss.ILocAidlGnss/default.
+12-11 17:29:55.540  2096  2397 W ActivityManager: forceStopPackage me.weishu.kernelsu, callingPid 15226
+12-11 17:29:55.555     0     0 E KERNEL  : [   47.716237] T233] (0)[  233|init           ] selinux: avc:  op=load_policy lsm=selinux seqno=5 res=1
+12-11 17:29:55.543  2096  2397 I ActivityManager: Force stopping me.weishu.kernelsu appid=10137 user=0: from pid=15226 uid=0 pkg=cmd
+12-11 17:29:55.552 15232 15232 E dexoptanalyzer: Command: /apex/com.android.art/bin/dexoptanalyzer --dex-file=/data/adb/modules/zygisk_lsposed/daemon.apk --isa=arm64 --compiler-filter=speed --class-loader-context=PCL[]
+12-11 17:29:55.559 15233 15233 I LSPosed : starting lspd --force
+12-11 17:29:55.566 15235 15235 I LSPosed : started lspd 15234
+12-11 17:29:55.573  1402  1587 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.573  2448  2448 I PxrAppSplashManager: ActivityStartingListener packageName == me.weishu.kernelsu
+12-11 17:29:55.573  1410  1650 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1410  3203 V EyeTrackingService: [###][###:77]: onEventChange, activity_status activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1411  1411 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1425  1425 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1418  3577 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1439  2031 D PvrManagerImplementation: onEventChanged PvrManagerImplementation::onEventChanged, key:activity_status, value:activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1425  2690 I PxrSeethroughService: [PxrSeethroughServiceCore][###][###:101]: [sleep/wakeUp] event=activity_status, value=activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity startFlag=565288856
+12-11 17:29:55.574  1439  2015 E Stationservice: KEYLOG:stationservice power control onEventChange, activity_status activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.574  1418  2086 I PxrMRService: [###][###:106]: onEventChange:key=activity_status value=activityStarting:me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity.
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 D WindowManager: allowReuse, startActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, findRecord: null
+12-11 17:29:55.577  2096  2397 W SYSTEM_EXT: VDM handleStartActivity : ActivityInfo{13484c0 me.weishu.kernelsu.ui.MainActivity}, sourceActivityInfo : null, callingPackage : com.android.shell, intent=Intent { flg=0x10000000 cmp=me.weishu.kernelsu/.ui.MainActivity }, currentResumed: false
+12-11 17:29:55.577  2096  2397 W SYSTEM_EXT: VDM quick allow start activity in vrShell : me.weishu.kernelsu/.ui.MainActivity,space3DCameraComponent:null,aigcSceneComponent:null
+12-11 17:29:55.577  2096  2397 I ActivityTaskManager: check if allow start activity : ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, source: null, startResult: 0
+12-11 17:29:55.578  2096  2397 I ActivityTaskManager: calculateDisplayId for activity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}, candidateTask: null, launchParams: com.android.server.wm.LaunchParamsController$LaunchParams@c521c51
+12-11 17:29:55.578  2096  2397 D ActivityTaskManager: getReusedDisplayId, task: Task{efc36d5 #5 type=standard A=10126:org.lsposed.lsprivilege}, displayId: 6, package: org.lsposed.lsprivilege
+12-11 17:29:55.578  2096  2397 I SystemExt: requestCreateVirtualDisplay : me.weishu.kernelsu, me.weishu.kernelsu.ui.MainActivity, callingDisplayId : -1, callingPackage : com.android.shell
+12-11 17:29:55.579   639   639 E SELinux : avc:  op=load_policy lsm=selinux seqno=5 res=1
+12-11 17:29:55.581  2096  2397 D CaptureDisplayUtils: not a capture display: NS_APP[me.weishu.kernelsu]
+12-11 17:29:55.581  2096  2397 W VirtualDisplayAdapter: onCreateVirtualDisplayDevice VirtualDisplayConfig( mName=NS_APP[me.weishu.kernelsu] mHeight=900 mWidth=1600 mDensityDpi=200 mFlags=2097220 mSurface=Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e mUniqueId=null mDisplayIdToMirror=0 mWindowManagerMirroringEnabled=false mDisplayCategories={} mRequestedRefreshRate=0.0 mPanelId=5)
+12-11 17:29:55.581  2096  2397 I DisplayDeviceRepository: Display device added: DisplayDeviceInfo{"NS_APP[me.weishu.kernelsu]": uniqueId="virtual:android,1000,NS_APP[me.weishu.kernelsu],0", 1600 x 900, modeId 37, renderFrameRate 60.0, defaultModeId 37, supportedModes [{id=37, width=1600, height=900, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities null, allmSupported false, gameContentTypeSupported false, density 200, 200.0 x 200.0 dpi, appVsyncOff 0, presDeadline 16666666, touch VIRTUAL, rotation 0, type VIRTUAL, deviceProductInfo null, state ON, committedState UNKNOWN, owner android (uid 1000), frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, hdrSdrRatio NaN, FLAG_SECURE, FLAG_PRIVATE, FLAG_NEVER_BLANK, FLAG_OWN_CONTENT_ONLY, FLAG_TRUSTED, installOrientation 0, displayShape DisplayShape{ spec=-507171439 displayWidth=1600 displayHeight=900 physicalPixelDisplaySizeRatio=1.0 rotation=0 offsetX=0 offsetY=0 scale=1.0}}
+12-11 17:29:55.583  2096  2397 I LogicalDisplayMapper: Adding new display: 7: DisplayInfo{"NS_APP[me.weishu.kernelsu]", displayId 7, displayGroupId 0, FLAG_SECURE, FLAG_PRIVATE, FLAG_TRUSTED, real 1600 x 900, largest app 1600 x 900, smallest app 1600 x 900, appVsyncOff 0, presDeadline 16666666, mode 3760.0, defaultMode 37, modes [{id=37, width=1600, height=900, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN, type VIRTUAL, uniqueId "virtual:android,1000,NS_APP[me.weishu.kernelsu],0", app 1600 x 900, density 200 (200.0 x 200.0) dpi, layerStack 7, colorMode 0, supportedColorModes [0], deviceProductInfo null, owner android (uid 1000), removeMode 1, refreshRateOverride 0.0, brightnessMinimum 0.0, brightnessMaximum 0.0, brightnessDefault 0.0, installOrientation ROTATION_0, layoutLimitedRefreshRate null, hdrSdrRatio not_available, thermalRefreshRateThrottling {}, thermalBrightnessThrottlingDataId default, panelId 0}
+12-11 17:29:55.587  2096  2397 W SYSTEM_EXT: createVirtualDisplay:7, name:NS_APP[me.weishu.kernelsu], w:1600, h:900, density:200, panelId:5, Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e
+12-11 17:29:55.588  2744  4251 I XRShell : CODE_WIN_CREATE, windowId=5, windowType=3002, shapeType=0, parentId=-1, subType=0, displayId=7, flags=100000000000, hasBinder=false, pkg=me.weishu.kernelsu, width=1600, height=900, x=0, y=0
+12-11 17:29:55.588  2096  2397 W SYSTEM_EXT: AppRecord [me.weishu.kernelsu], orientation [-1] panelId:5, displayId:7, visible:false, windowType:3002, subType:0, w:1600, h:900, density:200, flags:800, pkg:me.weishu.kernelsu, className:me.weishu.kernelsu.ui.MainActivity, title:null, lastUserActiveTime:0, isInterceptHomeKey:true,x:0,y:0, ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}
+12-11 17:29:55.588  2096  2397 I SYSTEM_EXT: VDM handleNewA2DTask : ActivityInfo{13484c0 me.weishu.kernelsu.ui.MainActivity}, record[155465909]AppRecord 0x94438b5, panelId:5, displayId:7, visible:false, windowType:3002, subType:0, w:1600, h:900, density:200, flags:800, pkg:me.weishu.kernelsu, className:me.weishu.kernelsu.ui.MainActivity, title:null, lastUserActiveTime:0, isInterceptHomeKey:true,x:0,y:0, taskId: -1, InFovArea: false, VD Surface: Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e, AnimRunning: false, name: null, ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}, calling: null
+12-11 17:29:55.588  2096  2397 I ActivityTaskManager: calculateDisplayId: 7, for activity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}
+12-11 17:29:55.589  2744  3024 I XRShell-Native: PanelManager::createPanel, panelId=5, pkg=me.weishu.kernelsu, isSystemApp=0, isMultiBuffer=0, isBBQSwapChain=1
+12-11 17:29:55.589  2096  2296 W SYSTEM_EXT: prepareAppData : AppRecord 0x94438b5, panelId:5, displayId:7, visible:false, windowType:3002, subType:0, w:1600, h:900, density:200, flags:800, pkg:me.weishu.kernelsu, className:me.weishu.kernelsu.ui.MainActivity, title:null, lastUserActiveTime:0, isInterceptHomeKey:true,x:0,y:0, taskId: -1, InFovArea: false, VD Surface: Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e, AnimRunning: false, name: KernelSU, ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}, calling: null
+12-11 17:29:55.589  2096  2296 W SYSTEM_EXT: prepareLaunchApp [155465909] AppRecord 0x94438b5, panelId:5, displayId:7, visible:false, windowType:3002, subType:0, w:1600, h:900, density:200, flags:800, pkg:me.weishu.kernelsu, className:me.weishu.kernelsu.ui.MainActivity, title:null, lastUserActiveTime:0, isInterceptHomeKey:true,x:0,y:0, taskId: -1, InFovArea: false, VD Surface: Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e, AnimRunning: false, name: KernelSU, ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}, calling: null
+12-11 17:29:55.604  2096  2397 W WindowManager: setIntent, get real sourceRecord: null, record: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}
+12-11 17:29:55.604  2096  2397 W WindowManager: setIntent, get real sourceRecord: null, record: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t-1}
+12-11 17:29:55.607  2096  2397 I WindowManager: notifyVirtualDisplayTaskMoveToFront : TaskInfo{userId=0 taskId=6 displayId=7 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=me.weishu.kernelsu/.ui.MainActivity } baseActivity=ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity} topActivity=ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity} origActivity=null realActivity=ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity} numActivities=1 lastActiveTime=47764 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f14dd77 Task{bfb9611 #6 type=standard A=10137:me.weishu.kernelsu}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{13484c0 me.weishu.kernelsu.ui.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=true topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, display ID : 7
+12-11 17:29:55.607  2096  2397 I WindowManager: onTaskMovedToFront and notify show VirtualDisplay : ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t6}, displayId : 7,com.android.server.wm.ExtTaskImpl.whenTaskMovedToFront:214 com.android.server.wm.Task.moveToFront:4846 com.android.server.wm.ActivityStarter.startActivityInner:1949 com.android.server.wm.ActivityStarter.startActivityUnchecked:1642 com.android.server.wm.ActivityStarter.executeRequest:1469 com.android.server.wm.ActivityStarter.execute:780 com.android.server.wm.ActivityTaskManagerService.startActivityAsUser:1345 com.android.server.wm.ActivityTaskManagerService.startActivityAsUser:1296 com.android.server.am.ActivityManagerService.startActivityAsUserWithFeature:3432 com.android.server.am.ActivityManagerShellCommand.runStartActivity:738 com.android.server.am.ActivityManagerShellCommand.onCommand:236 com.android.modules.utils.BasicShellCommandHandler.exec:97
+12-11 17:29:55.607  2096  2296 W SYSTEM_EXT: processAppMoveToFrontLocked AppRecord 0x94438b5, panelId:5, displayId:7, visible:false, windowType:3002, subType:0, w:1600, h:900, density:200, flags:800, pkg:me.weishu.kernelsu, className:me.weishu.kernelsu.ui.MainActivity, title:null, lastUserActiveTime:1796981395607, isInterceptHomeKey:true,x:0,y:0, taskId: 6, InFovArea: false, VD Surface: Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e, AnimRunning: false, name: KernelSU, ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}, calling: com.android.shell
+12-11 17:29:55.607  2096  2296 W VirtualDisplayAdapter: setPanelVisibleToDisplayLocked panelVisible:true, NS_APP[me.weishu.kernelsu]
+12-11 17:29:55.608  2096  2296 W SYSTEM_EXT: updatePanelAttributes : AppRecord 0x94438b5, panelId:5, displayId:7, visible:true, windowType:3002, subType:0, w:1600, h:900, density:200, flags:800, pkg:me.weishu.kernelsu, className:me.weishu.kernelsu.ui.MainActivity, title:null, lastUserActiveTime:1796981395607, isInterceptHomeKey:true,x:0,y:0, taskId: 6, InFovArea: false, VD Surface: Surface(name=android.graphics.SurfaceTexture@4f35f9)/@0xbc2093e, AnimRunning: true, name: KernelSU, ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}, calling: com.android.shell
+12-11 17:29:55.608  2929  3042 I DynamicDDSService: handleMessage(ACTIVITY_INVOKE{appInfo=me.weishu.kernelsu isFullScreen=}true)
+12-11 17:29:55.609  2744  3024 I XRShell-Native: PanelManager::setPanelVisible, panelId=5, animationID=1, visible=1, frameNum=0, frameNumber=1357, panelType=AppPanel, packageName=me.weishu.kernelsu, processState=1
+12-11 17:29:55.613  2096  2397 I DisplayDevice: [7] Layerstack set to 7 for virtual:android,1000,NS_APP[me.weishu.kernelsu],0
+12-11 17:29:55.615  2096  2397 W ActivityTaskManager: addStartActivityResTeaTrackerEvent res: true, activity: ActivityInfo{13484c0 me.weishu.kernelsu.ui.MainActivity}
+12-11 17:29:55.615  2096  2397 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=me.weishu.kernelsu/.ui.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-11 17:29:55.616  2096  2191 I InputManager-JNI: Viewport [5] to add: virtual:android,1000,NS_APP[org.lsposed.lsprivilege],0, isActive: true
+12-11 17:29:55.616  2096  2191 I InputManager-JNI: Viewport [6] to add: virtual:android,1000,NS_APP[me.weishu.kernelsu],0, isActive: true
+12-11 17:29:55.632     0     0 I KERNEL  : [   47.793063] T15206] (5)[15206|libksud.so     ] KernelSU: ksu fd released
+12-11 17:29:55.619  3812  4117 I Shortcut: RunningAppDataManager , onScenesChanged, panelSize=5, panelList=[{com.pvr.shortcut,dID=5,pID=32003,v=true,wh=[2938-200],,ct=1796981359633,at0}{com.bytedance.pico.inputmethod,dID=2,pID=11001,v=false,wh=[1020-540],,ct=0,at0}{me.weishu.kernelsu,dID=7,pID=53002,v=true,wh=[1600-900],,ct=1796981395588,at1796981395607}{org.lsposed.lsprivilege,dID=6,pID=43002,v=true,wh=[1600-900],,ct=1796981368872,at1796981368901}{com.pvr.home,dID=4,pID=23002,v=true,wh=[2100-900],,ct=1796981358759,at1796981358815}]
+12-11 17:29:55.621  3812  4200 I Shortcut: TaskStackListener , onTaskCreated, taskId=6, componentName=ComponentInfo{me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}
+12-11 17:29:55.623  2096  2191 I ActivityTaskManager: processName: me.weishu.kernelsu, topActivity: null, updateConfiguration from: {1.0 ?mcc0mnc [zh_CN_#Hans] ldltr sw540dp w1080dp h540dp 640dpi lrg long land finger -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 4320, 2160) mAppBounds=Rect(0, 0 - 4320, 2160) mMaxBounds=Rect(0, 0 - 4320, 2160) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.13 fontWeightAdjustment=0}, to: {1.0 ?mcc0mnc [zh_CN_#Hans] ldltr sw720dp w1280dp h720dp 200dpi xlrg long land finger -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 1600, 900) mAppBounds=Rect(0, 0 - 1600, 900) mMaxBounds=Rect(0, 0 - 1600, 900) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.13 fontWeightAdjustment=0}
+12-11 17:29:55.623  1395  1395 I SurfaceFlinger: BBQ createSurface line=[55] displayName=NS_APP[me.weishu.kernelsu],resolution=[1600,900],is2DVirtual=2097152,panelId=5
+12-11 17:29:55.625  1395  1395 I BufferQueueProducer: [VDS: NS_APP[me.weishu.kernelsu]](id:5730000000b,api:0,p:0,c:1395) connect: api 1, w*h = 1600 * 900
+12-11 17:29:55.632  1241  1241 D Zygote  : Forked child process 15244
+12-11 17:29:55.632  2096  2203 I system_server: setSvpTask pid 15244 tid 15244 pri 3 packageName me.weishu.kernelsu fg 1 startType 0
+12-11 17:29:55.632  2096  2203 I AppStartEventOwner: notifyEvent done. uid 10137 pid 15244 event 0 pkg me.weishu.kernelsu timeCost=0ms isVrApp false
+12-11 17:29:55.632  1736  1795 D IOPreload: callbackFunc recv event:10026, uid:10137 pid:15244 type:0 pkg:me.weishu.kernelsu valid:1 isvr:0
+12-11 17:29:55.633  2096  2203 I ActivityManager: Start proc 15244:me.weishu.kernelsu/u0a137 for top-activity {me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}
+12-11 17:29:55.635  1736  1820 W IOPreload: fadviseFile: !fileFd.ok(),path:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/oat/arm/base.odex error:No such file or directory
+12-11 17:29:55.635  1736  1820 I IOPreload: fadvise file:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/oat/arm64/base.odex size=11739464
+12-11 17:29:55.652     0     0 I KERNEL  : [   47.812896] T15244] (3)[15244|main           ] KernelSU: ksu fd installed: 4 for pid 15244
+12-11 17:29:55.642 15244 15244 I weishu.kernelsu: Using CollectorTypeCC GC.
+12-11 17:29:55.644 15244 15244 E weishu.kernelsu: Not starting debugger since process cannot load the jdwp agent.
+12-11 17:29:55.649  2096  2298 W SYSTEM_EXT: dispatchRunningAppState [[{"clientId":3,"displayId":5,"type":2003,"visible":true},{"clientId":5,"displayId":7,"type":3002,"visible":true,"pkg":"me.weishu.kernelsu","cmp":"me.weishu.kernelsu.ui.MainActivity"},{"clientId":4,"displayId":6,"type":3002,"visible":true,"pkg":"org.lsposed.lsprivilege","cmp":"org.lsposed.lsprivilege.ui.MainActivity"},{"clientId":2,"displayId":4,"type":3002,"visible":true,"pkg":"com.pvr.home","cmp":"com.pvr.home.RecActivity"}]]
+12-11 17:29:55.655  2096  2938 I ActivityTaskManager: processName: me.weishu.kernelsu, topActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t6}, updateConfiguration from: {1.0 ?mcc0mnc [zh_CN_#Hans] ldltr sw540dp w1080dp h540dp 640dpi lrg long land finger -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 4320, 2160) mAppBounds=Rect(0, 0 - 4320, 2160) mMaxBounds=Rect(0, 0 - 4320, 2160) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.13 fontWeightAdjustment=0}, to: {1.0 ?mcc0mnc [zh_CN_#Hans] ldltr sw720dp w1280dp h720dp 200dpi xlrg long land finger -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 1600, 900) mAppBounds=Rect(0, 0 - 1600, 900) mMaxBounds=Rect(0, 0 - 1600, 900) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.13 fontWeightAdjustment=0}
+12-11 17:29:55.655  2096  2938 I ActivityTaskManager: processName: me.weishu.kernelsu, topActivity: ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t6}, updateConfiguration from: {1.0 ?mcc0mnc [zh_CN_#Hans] ldltr sw540dp w1080dp h540dp 640dpi lrg long land finger -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 4320, 2160) mAppBounds=Rect(0, 0 - 4320, 2160) mMaxBounds=Rect(0, 0 - 4320, 2160) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.13 fontWeightAdjustment=0}, to: {1.0 ?mcc0mnc [zh_CN_#Hans] ldltr sw720dp w1280dp h720dp 200dpi xlrg long land finger -keyb/v/h dpad/v winConfig={ mBounds=Rect(0, 0 - 1600, 900) mAppBounds=Rect(0, 0 - 1600, 900) mMaxBounds=Rect(0, 0 - 1600, 900) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.13 fontWeightAdjustment=0}
+12-11 17:29:55.656 15244 15260 I ActivityThread: onBindApplication, processName: me.weishu.kernelsu, displayId: 7, initDensityDpi: 200
+12-11 17:29:55.658  2096  2197 D single3DApp: [FEAT_SINGLE3D][40] MSG_UPDATE_VRAPP n:me.weishu.kernelsu n.uid:10137 n.displayType:5
+12-11 17:29:55.658  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] isConsideredVrApp ret:false pkg:me.weishu.kernelsu uid:10137 reason:next in appSet2D
+12-11 17:29:55.660  2734  2857 D AppStartReporter: event_package: me.weishu.kernelsu eventType: 1
+12-11 17:29:55.660  2734  2857 D AppStartReporter: current package: me.weishu.kernelsu
+12-11 17:29:55.671  2096  2197 D PowerEvents: [FEAT_POWER_MONITOR_COMMON][0] front app： me.weishu.kernelsu after screen off
+12-11 17:29:55.672  2096  2225 I PowerModeService: [FEAT_POWER_MODE][0] front me.weishu.kernelsu
+12-11 17:29:55.673  3812  4038 I Shortcut: RunningAppDataManager , loadRunningApp start, 190960419, taskSize=4, taskList=[{pkg=me.weishu.kernelsu,dId=7,tId=6}{pkg=org.lsposed.lsprivilege,dId=6,tId=5}{pkg=com.pvr.home,dId=4,tId=4}{pkg=com.pvr.vrshell,dId=0,tId=3}]
+12-11 17:29:55.682  1736  1820 I IOPreload: fadvise file:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/oat/arm64/base.vdex size=5828200
+12-11 17:29:55.700  1736  1820 W IOPreload: fadviseFile: !fileFd.ok(),path:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/oat/arm/base.vdex error:No such file or directory
+12-11 17:29:55.710  3812  4038 I Shortcut: RunningAppDataManager , loadRunningApp end, 190960419, runningSize=3, runningList=[{me.weishu.kernelsu,KernelSU,1,me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity,,[{dID=7,pID=5,tID=6,vis=true,cTime=1796981395588,aTime=1796981395607,exclude=false}]}, {org.lsposed.lsprivilege,LSPrivilege,1,org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity,,[{dID=6,pID=4,tID=5,vis=true,cTime=1796981368872,aTime=1796981368901,exclude=false}]}, {com.pvr.home,推荐,1,com.pvr.home,com.pvr.home.RecActivity,,[{dID=4,pID=2,tID=4,vis=true,cTime=1796981358759,aTime=1796981358815,exclude=true}]}]
+12-11 17:29:55.711 15244 15244 D nativeloader: Configuring clns-4 for other apk /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/me.weishu.kernelsu
+12-11 17:29:55.711  3812  4038 I Shortcut: RunningAppDataManager , showList, showSize=2, fixSize=6, showList=[{me.weishu.kernelsu,KernelSU,1,me.weishu.kernelsu,me.weishu.kernelsu.ui.MainActivity,,[{dID=7,pID=5,tID=6,vis=true,cTime=1796981395588,aTime=1796981395607,exclude=false}]}, {org.lsposed.lsprivilege,LSPrivilege,1,org.lsposed.lsprivilege,org.lsposed.lsprivilege.ui.MainActivity,,[{dID=6,pID=4,tID=5,vis=true,cTime=1796981368872,aTime=1796981368901,exclude=false}]}]
+12-11 17:29:55.711  3812  4059 I Shortcut: BadgeTipObserver , register ContentObserver, name=dockFixAppTip_me.weishu.kernelsu
+12-11 17:29:55.712  3812  4038 I Shortcut: DockTrack , key=show_app , jsonParams={"package_name":"me.weishu.kernelsu","activity_name":"me.weishu.kernelsu.ui.MainActivity","package_position":"active","app_position_rank":1,"app_rank":7,"is_active":1,"is_auto_find":0,"have_window_focus":1,"window_num":1,"minimize_window_num":0,"maximize_window_num":1,"is_tunnel":0}
+12-11 17:29:55.719 15244 15244 V GraphicsEnvironment: ANGLE GameManagerService for me.weishu.kernelsu: false
+12-11 17:29:55.719 15244 15244 V GraphicsEnvironment: me.weishu.kernelsu is not listed in per-application setting
+12-11 17:29:55.724 15244 15244 I ActivityThread: getDisplayNoVerify, display: Display id 7: DisplayInfo{"NS_APP[me.weishu.kernelsu]", displayId 7, displayGroupId 0, FLAG_SECURE, FLAG_PRIVATE, FLAG_TRUSTED, real 1600 x 900, largest app 1600 x 1600, smallest app 900 x 900, appVsyncOff 0, presDeadline 16666666, mode 3760.0, defaultMode 37, modes [{id=37, width=1600, height=900, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN}, DisplayMetrics{density=1.25, width=1600, height=900, scaledDensity=1.25, xdpi=200.0, ydpi=200.0}, isValid=true
+12-11 17:29:55.730 15244 15244 W weishu.kernelsu: Unsupported class loader
+12-11 17:29:55.751 15244 15244 W weishu.kernelsu: Unsupported class loader
+12-11 17:29:55.751 15244 15244 W weishu.kernelsu: Unsupported class loader
+12-11 17:29:55.756 15272 15272 W libksud.so: type=1400 audit(0.0:1354): avc:  denied  { search } for  name="tests" dev="dm-50" ino=107 scontext=u:r:untrusted_app:s0:c137,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=me.weishu.kernelsu
+12-11 17:29:55.756 15272 15272 W libksud.so: type=1400 audit(0.0:1355): avc:  denied  { search } for  name="tests" dev="dm-50" ino=107 scontext=u:r:untrusted_app:s0:c137,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=me.weishu.kernelsu
+12-11 17:29:55.756 15272 15272 W libksud.so: type=1400 audit(0.0:1356): avc:  denied  { search } for  name="tests" dev="dm-50" ino=107 scontext=u:r:untrusted_app:s0:c137,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=me.weishu.kernelsu
+12-11 17:29:55.759 15244 15244 I weishu.kernelsu: hprofopt setDumpFlag: 0
+12-11 17:29:55.760 15244 15244 W ActivityThread: notifyAppLaunchStatus me.weishu.kernelsu me.weishu.kernelsu.ui.MainActivity
+12-11 17:29:55.763 15244 15277 D RmClient: setName me.weishu.kernelsu success
+12-11 17:29:55.763 15244 15277 D RmClient: call back init setname 2 = notify_me.weishu.kernelsu_15244
+12-11 17:29:55.764 15244 15279 D RmClient: update rms config 0 , the name notify_me.weishu.kernelsu_15244
+12-11 17:29:55.771 15272 15272 I KernelSU: ksud::cli: command: Debug { command: Su { global_mnt: false } }
+12-11 17:29:55.785     0     0 I KERNEL  : [   47.946366] T15272] (1)[15272|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 15272
+12-11 17:29:55.785     0     0 I KERNEL  : [   47.946372] T15272] (1)[15272|libksud.so     ] KernelSU: [15272] install ksu fd: 4
+12-11 17:29:55.785     0     0 I KERNEL  : [   47.946379] T15272] (1)[15272|libksud.so     ] KernelSU: allow root for: 10137
+12-11 17:29:55.786     0     0 I KERNEL  : [   47.947259] T15272] (1)[15272|sh             ] KernelSU: ksu fd released
+12-11 17:29:55.782 15281 15281 I KernelSU: ksud::cli: command: Debug { command: Su { global_mnt: false } }
+12-11 17:29:55.797     0     0 I KERNEL  : [   47.957552] T15281] (0)[15281|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 15281
+12-11 17:29:55.797     0     0 I KERNEL  : [   47.957559] T15281] (0)[15281|libksud.so     ] KernelSU: [15281] install ksu fd: 4
+12-11 17:29:55.797     0     0 I KERNEL  : [   47.957564] T15281] (0)[15281|libksud.so     ] KernelSU: allow root for: 10137
+12-11 17:29:55.798     0     0 I KERNEL  : [   47.959245] T15281] (2)[15281|sh             ] KernelSU: ksu fd released
+12-11 17:29:55.793 15285 15285 I KernelSU: ksud::cli: command: Debug { command: Su { global_mnt: true } }
+12-11 17:29:55.807     0     0 I KERNEL  : [   47.967783] T15285] (2)[15285|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 15285
+12-11 17:29:55.807     0     0 I KERNEL  : [   47.967788] T15285] (2)[15285|libksud.so     ] KernelSU: [15285] install ksu fd: 4
+12-11 17:29:55.807     0     0 I KERNEL  : [   47.967792] T15285] (2)[15285|libksud.so     ] KernelSU: allow root for: 10137
+12-11 17:29:55.808     0     0 I KERNEL  : [   47.968587] T15285] (2)[15285|sh             ] KernelSU: ksu fd released
+12-11 17:29:55.808 15290 15290 I KernelSU: ksud::cli: command: Install { libadbroot: Some("/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64/libadbroot.so"), data_path: Some("/data/user_de/0/me.weishu.kernelsu") }
+12-11 17:29:55.823  2096  2712 W XrAppIorapServer: update appinfo: failed to query the AppInfo of app = me.weishu.kernelsu ret = 2
+12-11 17:29:55.859  2793  2842 W PvrManagerService: isSystemApp applicationInfo.flags:818462276,name:me.weishu.kernelsu
+12-11 17:29:55.861 15244 15244 I ActivityThread: getDisplayNoVerify, display: Display id 7: DisplayInfo{"NS_APP[me.weishu.kernelsu]", displayId 7, displayGroupId 0, FLAG_SECURE, FLAG_PRIVATE, FLAG_TRUSTED, real 1600 x 900, largest app 1600 x 1600, smallest app 900 x 900, appVsyncOff 0, presDeadline 16666666, mode 3760.0, defaultMode 37, modes [{id=37, width=1600, height=900, fps=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], hdrCapabilities null, userDisabledHdrTypes [], minimalPostProcessingSupported false, rotation 0, state ON, committedState UNKNOWN}, DisplayMetrics{density=1.25, width=1600, height=900, scaledDensity=1.25, xdpi=200.0, ydpi=200.0}, isValid=true
+12-11 17:29:55.867  2734  2857 D AppStartReporter: event_package: me.weishu.kernelsu eventType: 2
+12-11 17:29:55.868  2929  3042 I DynamicDDSService: handleMessage(ACTIVITY_SUSPEND{appInfo=me.weishu.kernelsu isFullScreen=}true)
+12-11 17:29:55.876  2096  2956 D CoreBackPreview: Window{992399d u0 me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f5f2fe0, mPriority=0, mIsAnimationCallback=false}
+12-11 17:29:55.949 15244 15244 I ViewRootImplExt: setScaleInfo, ViewRootImpl[me.weishu.kernelsu/me.weishu.kernelsu.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:29:55.949 15244 15277 I AdrenoGLES-0: Process Name                     : me.weishu.kernelsu
+12-11 17:29:55.990 15304 15304 I KernelSU: ksud::cli: command: Module { command: List }
+12-11 17:29:56.004     0     0 I KERNEL  : [   48.165213] T15304] (0)[15304|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 15304
+12-11 17:29:56.004     0     0 I KERNEL  : [   48.165218] T15304] (0)[15304|libksud.so     ] KernelSU: [15304] install ksu fd: 4
+12-11 17:29:55.994 15304 15304 I KernelSU: ksud::module: path: /data/adb/modules/zygisksu
+12-11 17:29:55.995 15304 15304 I KernelSU: ksud::module: path: /data/adb/modules/zygisk_lsposed
+12-11 17:29:56.010     0     0 I KERNEL  : [   48.171001] T15304] (2)[15304|libksud.so     ] KernelSU: ksu fd released
+12-11 17:29:55.996  2096  2197 D single3DApp: [FEAT_SINGLE3D][50] MSG_STOP_MARKED_PKG marked pkg:me.weishu.kernelsu uid:10137 ar:ActivityRecord{acc4643 u0 me.weishu.kernelsu/.ui.MainActivity t6} ar.hash:181159491 n.pkg: n.uid:-1 mCachedPairVrApp.first:
+12-11 17:29:55.998 15244 15244 I ModuleViewModel: load cost: 25, modules: [Module(id=zygisksu, name=Zygisk Next, author=LSPosed Developers, version=1.5.3 (880-22a1bf5-release), versionCode=880, description=[Root: ✅KernelSU (32745), ZL] Standalone implementation of Zygisk., enabled=true, update=false, remove=false, updateJson=https://lsposed.zip/zygisk-next/update.json, hasWebUi=true, hasActionScript=true, metamodule=false, actionIconPath=null, webUiIconPath=null, preinit=), Module(id=zygisk_lsposed, name=LSPosed, author=LSPosed Developers, version=v2.2.2 (7954), versionCode=7954, description=Another enhanced implementation of Xposed Framework. Supports Android 9 ~ 17. Requires Zygisk enabled., enabled=true, update=false, remove=false, updateJson=https://lsposed.zip/update.json, hasWebUi=false, hasActionScript=true, metamodule=false, actionIconPath=/data/adb/modules/zygisk_lsposed/launcher.png, webUiIconPath=null, preinit=)]
+12-11 17:29:56.054 15294 15294 I me.weishu.kernelsu:root:0: Using CollectorTypeCC GC.
+12-11 17:29:56.097 15294 15294 I me.weishu.kernelsu:root:0: java trace enabled!
+12-11 17:29:56.126 15294 15294 I me.weishu.kernelsu:root:0: [###][###:59]: setPersistModuleLevel Totaltime: 10029 us start: 0 us get level from memory: 36 us set level to property: 9990 us set level to memory: 2 us
+12-11 17:29:56.149 15294 15294 D me.weishu.kernelsu:root:0: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 17:29:56.149 15294 15294 D me.weishu.kernelsu:root:0: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-11 17:29:56.155 15294 15294 W ziparchive: Unable to open '/data/user_de/0/me.weishu.kernelsu/cache/main.dm': No such file or directory
+12-11 17:29:56.170 15294 15294 D me.weishu.kernelsu:root:0: Egbert register_android_view_ExtBlastSurfaceTexture:0
+12-11 17:29:56.262 15294 15294 D nativeloader: Configuring clns-1 for other apk /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/me.weishu.kernelsu
+12-11 17:29:56.353 15294 15294 I me.weishu.kernelsu:root:0: System.exit called, status: 0
+12-11 17:29:58.855     0     0 I KERNEL  : [   51.016389] T15356] (0)[15356|sh             ] KernelSU: newfstatat su->ksud!
+12-11 17:29:58.855     0     0 I KERNEL  : [   51.016421] T15356] (0)[15356|sh             ] KernelSU: faccessat su->ksud!
+12-11 17:29:58.856     0     0 I KERNEL  : [   51.016897] T15358] (1)[15358|sh             ] KernelSU: sys_execve su found
+12-11 17:29:58.856     0     0 I KERNEL  : [   51.017355] T15358] (1)[15358|3              ] KernelSU: ksu fd installed: 3 for pid 15358
+12-11 17:29:58.864     0     0 I KERNEL  : [   51.025055] T15358] (1)[15358|sh             ] KernelSU: ksu fd released
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001e2a0, dev:000000000fd00032, len:100 name:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/oat/arm64/base.art byte:0/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001dd3a, dev:000000000fd00032, len:56 name:/data/data/me.weishu.kernelsu/shared_prefs/settings.xml byte:116/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001d93b, dev:000000000fd00032, len:108 name:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/lib/arm64/libkernelsu.so byte:188/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001d92f, dev:000000000fd00032, len:92 name:/data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk byte:312/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001dd4a, dev:000000000fd00032, len:72 name:/data/user_de/0/me.weishu.kernelsu/cache/com.android.skia.shaders_cache byte:420/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001dc9b, dev:000000000fd00032, len:52 name:/data/data/me.weishu.kernelsu/cache/okhttp/journal byte:508/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000002117c, dev:000000000fd00032, len:80 name:/data/data/me.weishu.kernelsu/cache/okhttp/ca067b04e3d7421b5c967cb724f83c5a.0 byte:576/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000002117d, dev:000000000fd00032, len:80 name:/data/data/me.weishu.kernelsu/cache/okhttp/2cd610b6fd883964add491a1cb6917f3.0 byte:672/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:00000000000212d5, dev:000000000fd00032, len:80 name:/data/data/me.weishu.kernelsu/cache/okhttp/7d6697b3ffed1bc30e9729f5a38dd7f3.0 byte:768/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001dd40, dev:000000000fd00032, len:80 name:/data/data/me.weishu.kernelsu/cache/okhttp/2cd610b6fd883964add491a1cb6917f3.1 byte:864/1120
+12-11 17:30:00.679  1736  1822 I IOPreload: read fileName: ino:000000000001dd3f, dev:000000000fd00032, len:80 name:/data/data/me.weishu.kernelsu/cache/okhttp/ca067b04e3d7421b5c967cb724f83c5a.1 byte:960/1120
+12-11 17:30:01.565 15244 15382 D ProfileInstaller: Skipping profile installation for me.weishu.kernelsu
+12-11 17:30:23.234 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Sougou_inputmethod/Sougou_inputmethod.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/configserverservice/configserverservice.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoFeedback/PicoFeedback.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/QColor/QColor.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FirmwareUpdate/FirmwareUpdate.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApk@UKQ1.240321.001/AdServicesApk.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/RoomCapture/RoomCapture.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+12-11 17:30:23.235 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectController@UKQ1.240321.001/HealthConnectController.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LSpace/LSpace.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/settings/settings.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ShortcutMenu2/ShortcutMenu2.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/xrwifiservice/xrwifiservice.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/QtiWifiService/QtiWifiService.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PvrPreview/PvrPreview.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PVRVerify/PVRVerify.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~9BcjVSVoU4WuDmInKiBqNQ==/com.bytedance.pico.matrix-e0iHqDSZEeF9j1g-fQSyKw==/base.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PanoramaPlayer/PanoramaPlayer.apk' with 1 weak references
+12-11 17:30:23.236 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OpenMR/OpenMR.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUI/DocumentsUI.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoSyshub/PicoSyshub.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PxrConnectivityCTS/PxrConnectivityCTS.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~0n_JUjFkcDroPJFl5WrTdw==/com.tencent.wifihelper-M-9Gg3FjEajdHQj9Lu646g==/base.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/QualcommVoiceActivation/QualcommVoiceActivation.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/PerformanceMode/PerformanceMode.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SeethroughCameraCalibration/SeethroughCameraCalibration.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/SafetyCenterResources@UKQ1.240321.001/SafetyCenterResources.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStack/NetworkStack.apk' with 1 weak references
+12-11 17:30:23.237 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/tobUserCenter/tobUserCenter.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/tobPVRHome/tobPVRHome.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SceneManager/SceneManager.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/VRUserCenter2/VRUserCenter2.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~J9EmiqrlgS9xacyJjRzL9g==/com.pvr.home-XzSdkxcrf5JxGZomT_OpWw==/base.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WfdService/WfdService.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/aptxacu/aptxacu.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/aptxals/aptxals.apk' with 1 weak references
+12-11 17:30:23.238 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BusinessAutoConfigProject/BusinessAutoConfigProject.apk' with 1 weak references
+12-11 17:30:23.239 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+12-11 17:30:23.239 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+12-11 17:30:23.239 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/EnterpriseAssistant-HMD/EnterpriseAssistant-HMD.apk' with 1 weak references
+12-11 17:30:23.239 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/VideoPlayer2/VideoPlayer2.apk' with 1 weak references
+12-11 17:30:23.239 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/provision2d/provision2d.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/StatementService/StatementService.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PicoIME/PicoIME.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SlardarOsClient/SlardarOsClient.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~EPAQMYCq6-gEWfL4eIPGpQ==/com.microsoft.emmx-rz2tz49sO1mSowF6KGuLjw==/base.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligence/SettingsIntelligence.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/XRRuntime/XRRuntime.apk' with 1 weak references
+12-11 17:30:23.240 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FileManager/FileManager.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/tobMDM/tobMDM.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/xrvdservice/xrvdservice.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoExtProxy/PicoExtProxy.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OsTeaTracker/OsTeaTracker.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Sji9iOLs-v4NJtdLGh6Y5g==/com.tencent.qqlive-3lWHznuLllGPuiGyFJuP3g==/base.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+12-11 17:30:23.241 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp@UKQ1.240321.001/rkpdapp.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BStreamingAssistant2/BStreamingAssistant2.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/ExtShared/ExtShared.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/QdcmFF/QdcmFF.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/ControllerTest_Phoenix_v2/ControllerTest_Phoenix_v2.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintRecommendationService/PrintRecommendationService.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoFactoryTest4/PicoFactoryTest4.apk' with 1 weak references
+12-11 17:30:23.242 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/tobStore/tobStore.apk' with 1 weak references
+12-11 17:30:23.243 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/ExtServices@UKQ1.240321.001/ExtServices.apk' with 1 weak references
+12-11 17:30:23.243 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoMirrorCast/PicoMirrorCast.apk' with 1 weak references
+12-11 17:30:23.243 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+12-11 17:30:23.243 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoPackageInstaller/PicoPackageInstaller.apk' with 1 weak references
+12-11 17:30:23.243 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/PowerSaveMode/PowerSaveMode.apk' with 1 weak references
+12-11 17:30:23.243 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/MRService/MRService.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIME/LatinIME.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/VersionManager/VersionManager.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/XRGuardianService/XRGuardianService.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PHoMyDIgjwnbPHLRsZ_RSg==/org.lsposed.lsprivilege-cpkATUlDNCv2C1ARqEwlZw==/base.apk' with 1 weak references
+12-11 17:30:23.244 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/XRShell/XRShell.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/TobUserService/TobUserService.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PUIShare/PUIShare.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~80ZzMO09JrAIBmBgyjSF1A==/com.picovr.store-jww7EuQmDgmxocjZ5fhJDQ==/base.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/AppManager/AppManager.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Cae/Cae.apk' with 1 weak references
+12-11 17:30:23.245 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~ddYzctozv--a7uChZErDpA==/com.coolapk.market-7r1wy_IZzVdBK35gC1stdQ==/base.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoScreenRecorder/PicoScreenRecorder.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Tag/Tag.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/PvrManager/PvrManager.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/VRShell2/VRShell2.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SystemExt/SystemExt.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/Settings/Settings.apk' with 1 weak references
+12-11 17:30:23.246 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsResCommon_Sys.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/seethroughsetting/seethroughsetting.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LightSeethrough/LightSeethrough.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/tobSettings/tobSettings.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Performance_Tuner/Performance_Tuner.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PicoKeyguard/PicoKeyguard.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LANServer/LANServer.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+12-11 17:30:23.247 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProvider@UKQ1.240321.001/MediaProvider.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/EmergencyInfo/EmergencyInfo.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLogin@UKQ1.240321.001/OsuLogin.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/xrcbservice/xrcbservice.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/AvatarEditor/AvatarEditor.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PvrMdm/PvrMdm.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/PowerOffAlarm/PowerOffAlarm.apk' with 1 weak references
+12-11 17:30:23.248 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/PermissionController@UKQ1.240321.001/PermissionController.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/tobActivate/tobActivate.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/aptxui/aptxui.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Bluetooth/Bluetooth.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/BluetoothResTarget_Vendor.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SystemUpdate2/SystemUpdate2.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLogin/CaptivePortalLogin.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/PicoCast/PicoCast.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockController@UKQ1.240321.001/DeviceLockController.apk' with 1 weak references
+12-11 17:30:23.249 15244 15257 W weishu.kernelsu: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/AdExtServicesApk@UKQ1.240321.001/AdExtServicesApk.apk' with 1 weak references
+12-11 17:30:25.423  2096  2197 I appStartStatistics: [FEAT_APPSTART_STATISTICS][0] doReportEvent pkg:org.lsposed.lsprivilege uid:10126 duration:21s gone:false
+12-11 17:30:25.423  2096  2197 D appStartStatistics: onReportAppStartEvent item pkgName:org.lsposed.lsprivilege uid:10126 label:LSPrivilege duration:21s focusTime:Fri Dec 11 17:29:29 GMT+08:00 2026 isSystemApp:false versionCode:1 versionName:1.2

@@ -1,0 +1,58 @@
+12-11 17:14:42.994  2092  4216 I ResManagerLowRefreshPolicy: updateFocusWindow pkg org.lsposed.lsprivilege, pid 19157, displayId 8
+12-11 17:14:42.994  2092  4216 I WindowManager: updateFocusedWindowLocked, displayId: 8, focus: Window{bf29c12 u0 org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity}, isTop: true
+12-11 17:14:42.998 19157 19157 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:14:43.012     0     0 I KERNEL  : [  380.181643] T1833] (0)[ 1833|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(19157 0) to 8
+12-11 17:14:43.014  2092  4214 I WindowManager: finishDrawingWindow uid:10126 pid:19157 packageName: org.lsposed.lsprivilege isvrapp:false
+12-11 17:14:43.015  2092  4214 I AppStartEventOwner: notifyEvent done. uid 10126 pid 19157 event 1 pkg org.lsposed.lsprivilege timeCost=0ms isVrApp false
+12-11 17:14:43.028     0     0 I KERNEL  : [  380.197655] T1833] (2)[ 1833|ProcSched_T    ] kgsl: shifted render task prio of sed.lsprivilege(19157 0) to 12
+12-11 17:14:43.045  2092  2277 D single3DApp: [FEAT_SINGLE3D][40] MSG_UPDATE_VRAPP n:org.lsposed.lsprivilege n.uid:10126 n.displayType:5
+12-11 17:14:43.045  2092  2277 D single3DApp: [FEAT_SINGLE3D][50] isConsideredVrApp ret:false pkg:org.lsposed.lsprivilege uid:10126 reason:next in appSet2D
+12-11 17:14:43.047  2092  2307 I PowerModeService: [FEAT_POWER_MODE][0] front org.lsposed.lsprivilege
+12-11 17:14:43.050  2092  2277 I appStartStatistics: [FEAT_APPSTART_STATISTICS][0] doReportEvent pkg:org.lsposed.lsprivilege uid:10126 duration:10s gone:false
+12-11 17:14:43.051  2092  2277 D appStartStatistics: onReportAppStartEvent item pkgName:org.lsposed.lsprivilege uid:10126 label:LSPrivilege duration:10s focusTime:Fri Dec 11 17:13:58 GMT+08:00 2026 isSystemApp:false versionCode:1 versionName:1.2
+12-11 17:14:43.059  2092  4216 D WindowManager: allowReuse, startActivity: ActivityRecord{2c928c7 u0 org.lsposed.lsprivilege/.ui.MainActivity, findRecord: ActivityRecord{55542c0 u0 org.lsposed.lsprivilege/.ui.MainActivity t7}
+12-11 17:14:43.059  2092  4216 D WindowManager: reuse prev task: Task{1b6f176 #7 type=standard A=10126:org.lsposed.lsprivilege}, findRecord: ActivityRecord{55542c0 u0 org.lsposed.lsprivilege/.ui.MainActivity t7}, rootActivity: ActivityRecord{55542c0 u0 org.lsposed.lsprivilege/.ui.MainActivity t7}
+12-11 17:14:43.059  2092  4216 D WindowManager: allowReuse, startActivity: ActivityRecord{2c928c7 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, findRecord: null
+12-11 17:14:43.060  2092  4216 W SYSTEM_EXT: VDM handleStartActivity : ActivityInfo{afd2ef4 org.lsposed.lsprivilege.ui.MainActivity}, sourceActivityInfo : null, callingPackage : com.android.shell, intent=Intent { flg=0x10000000 cmp=org.lsposed.lsprivilege/.ui.MainActivity }, currentResumed: true
+12-11 17:14:43.060  2092  4216 W SYSTEM_EXT: VDM quick allow start activity in vrShell : org.lsposed.lsprivilege/.ui.MainActivity,space3DCameraComponent:null,aigcSceneComponent:null
+12-11 17:14:43.060  2092  4216 I ActivityTaskManager: check if allow start activity : ActivityRecord{2c928c7 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, source: null, startResult: 0
+12-11 17:14:43.060  2092  4216 I ActivityTaskManager: calculateDisplayId for activity: ActivityRecord{2c928c7 u0 org.lsposed.lsprivilege/.ui.MainActivity t-1}, candidateTask: Task{1b6f176 #7 type=standard A=10126:org.lsposed.lsprivilege}, launchParams: com.android.server.wm.LaunchParamsController$LaunchParams@4a334905
+12-11 17:14:43.062  2092  4216 W ActivityTaskManager: addStartActivityResTeaTrackerEvent res: true, activity: ActivityInfo{afd2ef4 org.lsposed.lsprivilege.ui.MainActivity}
+12-11 17:14:43.063  2092  4216 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=org.lsposed.lsprivilege/.ui.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+12-11 17:14:44.200 19157 19157 W sed.lsprivilege: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, allowed)
+12-11 17:14:45.997  3396  3426 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-171445/lsprivilege-shizuku-0.log.txt. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:14:46.031 19157 19157 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:14:46.065  1394  1394 I SurfaceFlinger: [6]org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity#311 current buffer do not need release ,gbId=82278688489488
+12-11 17:14:46.240     0     0 I KERNEL  : [  383.409529] C4] (4)[19157|sed.lsprivilege] RT Watchdog Timeout (soft): sed.lsprivilege[19157], tgid=19157 timeout=26 tickets prio=98
+12-11 17:14:46.334  3396  3426 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-171445/profile.conf. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:14:46.354  3396  3426 D MediaProvider: Open with FUSE. FilePath: /storage/emulated/0/Download/lsprivilege-debug-log/20261211-171445/profile.bin. Uid: 10126. Media Capabilities Uid: 0. ShouldRedact: false. ShouldTranscode: false
+12-11 17:14:46.358 19157 19980 D MediaScannerConnection: Scanned /storage/emulated/0/Download/lsprivilege-debug-log/20261211-171445/profile.conf to content://media/external_primary/file/1000000885
+12-11 17:14:46.362 19157 19980 D MediaScannerConnection: Scanned /storage/emulated/0/Download/lsprivilege-debug-log/20261211-171445/profile.bin to content://media/external_primary/file/1000000886
+12-11 17:14:46.375  7045  7062 I UserServiceManager: New service record org.lsposed.lsprivilege:org.lsposed.lsprivilege.shizuku.LSPrivilegeUserService (a3377b24-8478-4f57-bf3d-3bdb7068856c-1796980486375): version=1, daemon=false, apk=/data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==/base.apk
+12-11 17:14:46.372  7045  7045 W binder:7045_1: type=1400 audit(0.0:1652): avc:  denied  { watch } for  path="/data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==" dev="dm-50" ino=135578 scontext=u:r:shell:s0 tcontext=u:object_r:apk_data_file:s0 tclass=dir permissive=0
+12-11 17:14:46.375  7045  7903 V UserServiceManager: Starting process for service record org.lsposed.lsprivilege:org.lsposed.lsprivilege.shizuku.LSPrivilegeUserService (a3377b24-8478-4f57-bf3d-3bdb7068856c-1796980486375)...
+12-11 17:14:46.466 19983 19983 I org.lsposed.lsprivilege:lsprivilege: Using CollectorTypeCC GC.
+12-11 17:14:46.514 19983 19983 I org.lsposed.lsprivilege:lsprivilege: java trace enabled!
+12-11 17:14:46.532     1     1 W /system/bin/init: type=1107 audit(0.0:1654): uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.pxr.log.org.lsposed.lsprivilegelsprivilege pid=19983 uid=2000 gid=2000 scontext=u:r:shell:s0 tcontext=u:object_r:system_prop:s0 tclass=property_service permissive=0'
+12-11 17:14:46.536 19983 19983 W libc    : Unable to set property "persist.pxr.log.org.lsposed.lsprivilegelsprivilege" to "4": error code: 0x18
+12-11 17:14:46.549     0     0 E KERNEL  : [  383.718930] T235] (1)[  235|init           ] init: Unable to set property 'persist.pxr.log.org.lsposed.lsprivilegelsprivilege' from uid:2000 gid:2000 pid:19983: SELinux permission check failed
+12-11 17:14:46.536 19983 19983 E org.lsposed.lsprivilege:lsprivilege: [###][###:160]: set property persist.pxr.log.org.lsposed.lsprivilegelsprivilege failed.
+12-11 17:14:46.536 19983 19983 I org.lsposed.lsprivilege:lsprivilege: [###][###:59]: setPersistModuleLevel Totaltime: 662 us start: 0 us get level from memory: 41 us set level to property: 619 us
+12-11 17:14:46.557 19983 19983 D org.lsposed.lsprivilege:lsprivilege: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-11 17:14:46.557 19983 19983 D org.lsposed.lsprivilege:lsprivilege: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-11 17:14:46.577 19983 19983 D org.lsposed.lsprivilege:lsprivilege: Egbert register_android_view_ExtBlastSurfaceTexture:0
+12-11 17:14:46.583 19983 19983 D AndroidRuntime: Calling main entry moe.shizuku.starter.ServiceStarter
+12-11 17:14:46.583 19983 19983 I ShizukuServiceStarter: starting service org.lsposed.lsprivilege/org.lsposed.lsprivilege.shizuku.LSPrivilegeUserService...
+12-11 17:14:46.601 19983 19983 W org.lsposed.lsprivilege:lsprivilege: unable to execute idmap2: Permission denied
+12-11 17:14:46.615 19983 19983 W ziparchive: Unable to open '/data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==/base.dm': No such file or directory
+12-11 17:14:46.615 19983 19983 W ziparchive: Unable to open '/data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==/base.dm': No such file or directory
+12-11 17:14:47.026 19983 19983 D nativeloader: Configuring clns-1 for other apk /data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==/lib/arm64:/data/app/~~p2qBZaAlAwhU_Ab7z05CDw==/org.lsposed.lsprivilege-Ul0_ci7tUp84KV4Z1sa0Zg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand
+12-11 17:14:47.035  2092 19050 V AMS.Freeze: unfreezeProcessLocked oneApp:ProcessRecord{555a3c8 0:moe.shizuku.privileged.api/u0a132 PRSmt{b9d8ef8 p:7167 t:android.app.IApplicationThread$Stub$Proxy@26e9e sa:915 usps:19 sps:19 kt:0 fs:2 inSfile:false freezeBlockFlags:0 pendingInstallProviderCount:0}}, allAppInUid= true
+12-11 17:14:47.056 19983 19983 I ShizukuServiceStarter: send binder to moe.shizuku.privileged.api in user 0
+12-11 17:14:47.089 19983 19995 I org.lsposed.lsprivilege:lsprivilege: System.exit called, status: 0
+12-11 17:14:47.229 19157 19157 I ViewRootImplExt: setScaleInfo, ViewRootImpl[org.lsposed.lsprivilege/org.lsposed.lsprivilege.ui.MainActivity] scaleChanged=false, byServer=false, isHwui=true
+12-11 17:14:53.408  2767  2944 D AppStartReporter: event_package: org.lsposed.lsprivilege eventType: 2
+12-11 17:14:53.417  2929  3032 W DynamicDDSService: appName is not found in cache: org.lsposed.lsprivilege
+12-11 17:14:53.422  2092  2268 I InputManager-JNI: Viewport [6] to add: virtual:android,1000,NS_APP[org.lsposed.lsprivilege],0, isActive: true
+12-11 17:14:53.457  2092  2277 D single3DApp: [FEAT_SINGLE3D][50] MSG_STOP_MARKED_PKG marked pkg:org.lsposed.lsprivilege uid:10126 ar:ActivityRecord{55542c0 u0 org.lsposed.lsprivilege/.ui.MainActivity t7} ar.hash:89473728 n.pkg: n.uid:-1 mCachedPairVrApp.first:
+12-11 17:14:56.482  2092  2277 D PowerEvents: [FEAT_POWER_MONITOR_COMMON][0] front app： org.lsposed.lsprivilege after screen off

@@ -1,0 +1,10 @@
+total 431
+drwx------ 2 u0_a126 u0_a126   3452 2026-12-11 20:04 .
+drwxrwx--x 4 u0_a126 u0_a126   8192 2026-12-11 20:04 ..
+-rw------- 1 u0_a126 u0_a126 422208 2026-12-11 15:34 1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko
+-rw------- 1 u0_a126 u0_a126    344 2026-12-11 20:04 kernel-module.json
+/data/user/0/org.lsposed.lsprivilege/files/kernel_modules/1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d.ko
+/data/user/0/org.lsposed.lsprivilege/files/kernel_modules/kernel-module.json
+total 11
+drwx------ 2 u0_a126 u0_a126 3452 2026-12-11 20:04 .
+drwxrwx--x 4 u0_a126 u0_a126 8192 2026-12-11 20:04 ..

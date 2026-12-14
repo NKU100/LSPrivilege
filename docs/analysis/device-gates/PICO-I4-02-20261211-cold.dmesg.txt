@@ -1,0 +1,154 @@
+85:[    0.000000] (0)[    0|swapper        ] Kernel command line: stack_depot_disable=on kasan.stacktrace=off kvm-arm.mode=protected cgroup_disable=pressure cgroup.memory=nokmem ramoops_memreserve=2M log_buf_len=1024K kernel.panic_on_rcu_stall=1 loop.max_part=7 pcie_ports=compat service_locator.enable=1 msm_rtb.filter=0x237 allow_mismatched_32bit_el0 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-5 ftrace_dump_on_oops pstore.compress=none kpti=off swiotlb=noforce cgroup.memory=nokmem,nosocket allow_file_spec_access can.stats_timer=0 disable_dma32=on cpufreq.default_governor=performance kswapd_per_node=2 video=vfb:640x400,bpp=32,memsize=3072000 bootconfig  msm_drm.dsi_display0=qcom,mdss_dsi_sparrow_sharp_dualmipi_2160p_90hz_video: msm_drm.dsi_display1=qcom,mdss_dsi_sparrow_sharp_dualmipi_2160p_90hz_video: msm_drm.panelbacklightcali=1000,985 msm_drm.vcom=025f025b025a0255 msm_geni_serial.con_enabled=0 loglevel=6 rootwait ro init=/init
+172:[    0.111647] (5)[    1|swapper/0      ] pstore: Registered ramoops as persistent store backend
+5427:[   79.550156] (0)[18749|libksud.so     ] KernelSU: welcome to KernelSU version 32750, package name me.weishu.kernelsu
+5428:[   79.550160] (0)[18749|libksud.so     ] KernelSU: initializing symbol resolver
+5430:[   79.637600] (0)[18749|libksud.so     ] KernelSU: sys_call_table=0xffffffe50b9881b8
+5431:[   79.656214] (0)[18749|libksud.so     ] KernelSU: sys_ni_syscall: 0xffffffe50b02a950
+5432:[   79.656220] (0)[18749|libksud.so     ] KernelSU: ni_syscall 1: 42
+5433:[   79.656224] (0)[18749|libksud.so     ] KernelSU: patch syscall 42, 0xffffffe50b02a950 -> 0xffffffe5062dcdc8
+5434:[   79.658207] (0)[18749|libksud.so     ] KernelSU: dispatcher installed at slot 42
+5435:[   79.658211] (0)[18749|libksud.so     ] KernelSU: feature: feature management initialized
+5436:[   79.658214] (0)[18749|libksud.so     ] KernelSU: feature: registered handler for sulog (id=2)
+5437:[   79.658217] (0)[18749|libksud.so     ] KernelSU: feature: registered handler for adb_root (id=3)
+5438:[   79.658219] (0)[18749|libksud.so     ] KernelSU: lsm_hook: init, tracked hooks=0
+5439:[   79.658222] (0)[18749|libksud.so     ] KernelSU: feature: registered handler for selinux_hide (id=4)
+5440:[   79.658225] (0)[18749|libksud.so     ] KernelSU: initialize_fake_status initialized: sequence=0, policyload=0, enforcing=1
+5441:[   79.676488] (0)[18749|libksud.so     ] KernelSU: feature: registered handler for shell_su_adb_only (id=6)
+5442:[   79.676493] (0)[18749|libksud.so     ] KernelSU: KernelSU IOCTL Commands:
+5443:[   79.676495] (0)[18749|libksud.so     ] KernelSU:   GRANT_ROOT         = 0x00004b01
+5444:[   79.676497] (0)[18749|libksud.so     ] KernelSU:   GET_INFO           = 0x80104b02
+5445:[   79.676498] (0)[18749|libksud.so     ] KernelSU:   GET_INFO_LEGACY    = 0x80004b02
+5446:[   79.676499] (0)[18749|libksud.so     ] KernelSU:   REPORT_EVENT       = 0x40004b03
+5447:[   79.676501] (0)[18749|libksud.so     ] KernelSU:   SET_SEPOLICY       = 0xc0004b04
+5448:[   79.676502] (0)[18749|libksud.so     ] KernelSU:   CHECK_SAFEMODE     = 0x80004b05
+5449:[   79.676503] (0)[18749|libksud.so     ] KernelSU:   GET_ALLOW_LIST     = 0xc0004b06
+5450:[   79.676504] (0)[18749|libksud.so     ] KernelSU:   GET_DENY_LIST      = 0xc0004b07
+5451:[   79.676505] (0)[18749|libksud.so     ] KernelSU:   NEW_GET_ALLOW_LIST = 0xc0044b06
+5452:[   79.676506] (0)[18749|libksud.so     ] KernelSU:   NEW_GET_DENY_LIST  = 0xc0044b07
+5453:[   79.676508] (0)[18749|libksud.so     ] KernelSU:   UID_GRANTED_ROOT   = 0xc0004b08
+5454:[   79.676509] (0)[18749|libksud.so     ] KernelSU:   UID_SHOULD_UMOUNT  = 0xc0004b09
+5455:[   79.676510] (0)[18749|libksud.so     ] KernelSU:   GET_MANAGER_APPID  = 0x80004b0a
+5456:[   79.676511] (0)[18749|libksud.so     ] KernelSU:   GET_APP_PROFILE    = 0xc0004b0b
+5457:[   79.676512] (0)[18749|libksud.so     ] KernelSU:   SET_APP_PROFILE    = 0x40004b0c
+5458:[   79.676513] (0)[18749|libksud.so     ] KernelSU:   GET_FEATURE        = 0xc0004b0d
+5459:[   79.676516] (0)[18749|libksud.so     ] KernelSU:   SET_FEATURE        = 0x40004b0e
+5460:[   79.676895] (0)[18749|libksud.so     ] KernelSU:   GET_WRAPPER_FD     = 0x40004b0f
+5461:[   79.676897] (0)[18749|libksud.so     ] KernelSU:   MANAGE_MARK        = 0xc0004b10
+5462:[   79.676899] (0)[18749|libksud.so     ] KernelSU:   NUKE_EXT4_SYSFS    = 0x40004b11
+5463:[   79.676901] (0)[18749|libksud.so     ] KernelSU:   ADD_TRY_UMOUNT     = 0x40004b12
+5464:[   79.676903] (0)[18749|libksud.so     ] KernelSU:   SET_INIT_PGRP      = 0x00004b13
+5465:[   79.676905] (0)[18749|libksud.so     ] KernelSU:   GET_SULOG_FD       = 0x40044b14
+5466:[   79.676907] (0)[18749|libksud.so     ] KernelSU:   DISABLE_ESCAPE_TO_ROOT = 0x00004b15
+5467:[   79.676909] (0)[18749|libksud.so     ] KernelSU:   LOOKUP_SYMBOLS     = 0x40184b16
+5468:[   79.677845] (0)[18749|libksud.so     ] KernelSU: reboot kprobe registered successfully
+5469:[   79.677848] (0)[18749|libksud.so     ] KernelSU: late load mode, skipping kprobe hooks
+5470:[   79.677850] (0)[18749|libksud.so     ] KernelSU: SELinux permissive or disabled, apply rules!
+5471:[   79.680286] (0)[18749|libksud.so     ] KernelSU: old config: 1
+5472:[   79.680288] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+5473:[   79.680289] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+5474:[   79.680291] (0)[18749|libksud.so     ] KernelSU: new config: 3221225473
+5475:[   79.699281] (0)[18749|libksud.so     ] KernelSU: backup sepolicy success! latest_granting=2
+5476:[   79.701690] (0)[18749|libksud.so     ] KernelSU: old config: 1
+5477:[   79.701693] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+5478:[   79.701695] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+5479:[   79.701696] (0)[18749|libksud.so     ] KernelSU: new config: 3221225473
+5480:[   79.740914] (0)[18749|libksud.so     ] KernelSU: class memfd_file does not exist
+5481:[   79.740920] (0)[18749|libksud.so     ] KernelSU: class memfd_file does not exist
+5482:[   79.740922] (0)[18749|libksud.so     ] KernelSU: class memfd_file does not exist
+5483:[   79.740923] (0)[18749|libksud.so     ] KernelSU: class memfd_file does not exist
+5484:[   79.740925] (0)[18749|libksud.so     ] KernelSU: class memfd_file does not exist
+5485:[   79.756564] (0)[18749|libksud.so     ] KernelSU: Cached su SID: 1830
+5486:[   79.756574] (0)[18749|libksud.so     ] KernelSU: Cached zygote SID: 1066
+5487:[   79.756579] (0)[18749|libksud.so     ] KernelSU: Cached init SID: 81
+5488:[   79.756582] (0)[18749|libksud.so     ] KernelSU: Cached adbd SID: 1747
+5489:[   79.756585] (0)[18749|libksud.so     ] KernelSU: Cached ksu_file SID: 1831
+5490:[   79.759498] (0)[18749|libksud.so     ] KernelSU: allowlist version: 4
+5491:[   79.759503] (0)[18749|libksud.so     ] KernelSU: load_allow_uid, name: com.android.shell, uid: 2000, allow: 1
+5492:[   79.759507] (0)[18749|libksud.so     ] KernelSU: set root profile, key: com.android.shell, uid: 2000, gid: 0, context: u:r:ksu:s0
+5493:[   79.759518] (0)[18749|libksud.so     ] KernelSU: hook_manager: ksu_hook_manager_init called
+5494:[   79.761650] (0)[18749|libksud.so     ] KernelSU: hook_manager: register_syscall_regfunc kretprobe: 0
+5495:[   79.769460] (0)[18749|libksud.so     ] KernelSU: hook_manager: register_syscall_unregfunc kretprobe: 0
+5496:[   79.769464] (0)[18749|libksud.so     ] KernelSU: registered syscall hook for nr=147
+5497:[   79.769466] (0)[18749|libksud.so     ] KernelSU: registered syscall hook for nr=221
+5498:[   79.769468] (0)[18749|libksud.so     ] KernelSU: registered syscall hook for nr=281
+5499:[   79.769470] (0)[18749|libksud.so     ] KernelSU: registered syscall hook for nr=79
+5500:[   79.769471] (0)[18749|libksud.so     ] KernelSU: registered syscall hook for nr=48
+5501:[   79.771007] (0)[18749|libksud.so     ] KernelSU: hook_manager: sys_enter tracepoint registered
+5502:[   79.771010] (0)[18749|libksud.so     ] KernelSU: feature: registered handler for kernel_umount (id=1)
+5503:[   79.771012] (0)[18749|libksud.so     ] KernelSU: feature: registered handler for su_compat (id=0)
+5504:[   79.771059] (0)[18749|libksud.so     ] KernelSU: watching /data/system
+5505:[   79.771061] (0)[18749|libksud.so     ] KernelSU: observer init done
+5506:[   79.779769] (0)[18749|libksud.so     ] KernelSU: Searching manager me.weishu.kernelsu...
+5507:[   79.779784] (0)[18749|libksud.so     ] KernelSU: search_manager: dir: /data/app got magic! 0xf2f52010
+5508:[   79.789608] (0)[18749|libksud.so     ] KernelSU: sha256: 483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551, expected: 483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551
+5509:[   79.789631] (0)[18749|libksud.so     ] KernelSU: Found manager base.apk at path: /data/app/~~LCfWW0Np7XeL9-XWE-B9lQ==/me.weishu.kernelsu-pIkX0nZDeuonsFpv8dQPHg==/base.apk, is_manager: 1
+5510:[   79.789637] (0)[18749|libksud.so     ] KernelSU: Crowning manager: uid=10137
+5511:[   79.789640] (0)[18749|libksud.so     ] KernelSU: Search manager finished
+5512:[   79.789677] (0)[18749|libksud.so     ] KernelSU: Permissive SELinux, enforcing
+5513:[   79.912594] (0)[18749|libksud.so     ] KernelSU: ksu fd installed: 5 for pid 18749
+5514:[   79.912599] (0)[18749|libksud.so     ] KernelSU: [18749] install ksu fd: 5
+5515:[   79.917797] (0)[18749|libksud.so     ] KernelSU: old config: 1
+5516:[   79.917802] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+5517:[   79.917804] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+5518:[   79.917806] (0)[18749|libksud.so     ] KernelSU: new config: 3221225473
+5519:[   79.933327] (0)[18749|libksud.so     ] KernelSU: target type nsfs does not exist
+5520:[   79.933331] (0)[18749|libksud.so     ] KernelSU: sepol: cmd #3 failed, cmd=1 subcmd=1.
+5521:[   79.933335] (0)[18749|libksud.so     ] KernelSU: target type nsfs does not exist
+5522:[   79.933337] (0)[18749|libksud.so     ] KernelSU: sepol: cmd #4 failed, cmd=1 subcmd=1.
+5523:[   79.950349] (0)[18749|libksud.so     ] KernelSU: old config: 1
+5524:[   79.950354] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE
+5525:[   79.950356] (0)[18749|libksud.so     ] KernelSU: adding POLICYDB_CONFIG_ANDROID_NETLINK_GETNEIGH
+5526:[   79.950358] (0)[18749|libksud.so     ] KernelSU: new config: 3221225473
+5529:[   79.979292] (0)[18749|libksud.so     ] KernelSU: sulog: set to 0
+5530:[   79.979338] (0)[18749|libksud.so     ] KernelSU: kernel_umount: set to 1
+5531:[   79.979379] (0)[18749|libksud.so     ] KernelSU: shell_su_adb_only: set to 0
+5532:[   79.979420] (0)[18749|libksud.so     ] KernelSU: su_compat: set to 1
+5533:[   79.979458] (0)[18749|libksud.so     ] KernelSU: selinux_hide: set to 0
+5534:[   79.979497] (0)[18749|libksud.so     ] KernelSU: adb_root: set to 0
+5536:[   80.163848] (0)[18749|libksud.so     ] KernelSU: ksu fd released
+5538:[   80.190114] (5)[18796|main           ] KernelSU: ksu fd installed: 4 for pid 18796
+5543:[   80.338238] (1)[18823|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 18823
+5544:[   80.338244] (1)[18823|libksud.so     ] KernelSU: [18823] install ksu fd: 4
+5545:[   80.338248] (1)[18823|libksud.so     ] KernelSU: allow root for: 10137
+5546:[   80.340334] (1)[18823|sh             ] KernelSU: ksu fd released
+5547:[   80.347551] (2)[18831|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 18831
+5548:[   80.347559] (2)[18831|libksud.so     ] KernelSU: [18831] install ksu fd: 4
+5549:[   80.347573] (2)[18831|libksud.so     ] KernelSU: allow root for: 10137
+5550:[   80.348294] (2)[18831|sh             ] KernelSU: ksu fd released
+5551:[   80.381192] (2)[18838|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 18838
+5552:[   80.381197] (2)[18838|libksud.so     ] KernelSU: [18838] install ksu fd: 4
+5553:[   80.381200] (2)[18838|libksud.so     ] KernelSU: allow root for: 10137
+5554:[   80.388728] (2)[18838|sh             ] KernelSU: ksu fd released
+5556:[   80.575636] (2)[18874|libksud.so     ] KernelSU: ksu fd installed: 4 for pid 18874
+5557:[   80.575640] (2)[18874|libksud.so     ] KernelSU: [18874] install ksu fd: 4
+5558:[   80.599607] (2)[18874|libksud.so     ] KernelSU: ksu fd released
+5579:[   92.740944] (5)[18926|sh             ] KernelSU: newfstatat su->ksud!
+5580:[   92.740986] (5)[18926|sh             ] KernelSU: faccessat su->ksud!
+5581:[   92.741626] (0)[18931|sh             ] KernelSU: sys_execve su found
+5582:[   92.742067] (0)[18931|3              ] KernelSU: ksu fd installed: 3 for pid 18931
+5583:[   92.750438] (4)[18931|sh             ] KernelSU: ksu fd released
+5584:[   92.892140] (1)[18934|sh             ] KernelSU: newfstatat su->ksud!
+5585:[   92.892154] (1)[18934|sh             ] KernelSU: faccessat su->ksud!
+5586:[   92.892670] (0)[18939|sh             ] KernelSU: sys_execve su found
+5587:[   92.893171] (0)[18939|3              ] KernelSU: ksu fd installed: 3 for pid 18939
+5588:[   92.901166] (0)[18939|sh             ] KernelSU: ksu fd released
+5598:[   98.817153] (0)[18941|sh             ] KernelSU: newfstatat su->ksud!
+5599:[   98.817166] (0)[18941|sh             ] KernelSU: faccessat su->ksud!
+5600:[   98.817714] (1)[18943|sh             ] KernelSU: sys_execve su found
+5601:[   98.818168] (1)[18943|3              ] KernelSU: ksu fd installed: 3 for pid 18943
+5602:[   98.824932] (1)[18943|sh             ] KernelSU: ksu fd released
+5603:[  103.600099] (4)[18948|sh             ] KernelSU: newfstatat su->ksud!
+5604:[  103.600124] (4)[18948|sh             ] KernelSU: faccessat su->ksud!
+5605:[  103.600791] (0)[18950|sh             ] KernelSU: sys_execve su found
+5606:[  103.601230] (0)[18950|3              ] KernelSU: ksu fd installed: 3 for pid 18950
+5607:[  103.608087] (0)[18950|sh             ] KernelSU: ksu fd released
+5731:[  194.596450] (0)[18996|sh             ] KernelSU: newfstatat su->ksud!
+5732:[  194.596493] (0)[18996|sh             ] KernelSU: faccessat su->ksud!
+5733:[  194.597328] (1)[18998|sh             ] KernelSU: sys_execve su found
+5734:[  194.598271] (1)[18998|3              ] KernelSU: ksu fd installed: 3 for pid 18998
+5735:[  194.611519] (1)[18998|sh             ] KernelSU: ksu fd released
+5736:[  195.141204] (1)[19018|sh             ] KernelSU: newfstatat su->ksud!
+5737:[  195.141225] (1)[19018|sh             ] KernelSU: faccessat su->ksud!
+5738:[  195.141270] (1)[19018|sh             ] KernelSU: sys_execve su found
+5739:[  195.142459] (1)[19018|3              ] KernelSU: ksu fd installed: 3 for pid 19018
+5740:[  195.152472] (2)[19018|sh             ] KernelSU: ksu fd released
