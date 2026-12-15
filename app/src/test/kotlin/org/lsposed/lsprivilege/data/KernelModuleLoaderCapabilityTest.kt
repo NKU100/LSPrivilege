@@ -125,7 +125,7 @@ class KernelModuleLoaderCapabilityTest {
         candidate = if (withCandidate) {
             KernelModuleCandidate(
                 loader = KernelModuleLoaders.KERNELSU,
-                asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
+                asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko",
                 sha256 = "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d",
                 size = 422208,
                 uapi = 6,

@@ -52,14 +52,14 @@ class BuiltinProfilesTest {
 
         assertNotNull(plan)
         assertEquals(false, plan!!.fallbackToLoaderDefault)
-        assertEquals(2, plan.candidates.size)
-        assertEquals(listOf("kernelsu", "apatch"), plan.candidates.map { it.loader })
+        assertEquals(3, plan.candidates.size)
+        assertEquals(listOf("kernelsu", "kernelsu", "apatch"), plan.candidates.map { it.loader })
 
         val kernelsuUapi6 = plan.candidates[0]
         assertEquals("kernelsu", kernelsuUapi6.loader)
         assertEquals(6, kernelsuUapi6.uapi)
         assertEquals(
-            "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
+            "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko",
             kernelsuUapi6.asset,
         )
         assertEquals(
@@ -68,7 +68,20 @@ class BuiltinProfilesTest {
         )
         assertEquals(422208L, kernelsuUapi6.size)
 
-        val apatch = plan.candidates[1]
+        val kernelsuUapi7 = plan.candidates[1]
+        assertEquals("kernelsu", kernelsuUapi7.loader)
+        assertEquals(7, kernelsuUapi7.uapi)
+        assertEquals(
+            "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi7.ko",
+            kernelsuUapi7.asset,
+        )
+        assertEquals(
+            "60b1d2f92588560ea47c7d09e55d4ba36279c1c3b5e163e4b98c68579076c227",
+            kernelsuUapi7.sha256,
+        )
+        assertEquals(447584L, kernelsuUapi7.size)
+
+        val apatch = plan.candidates[2]
         assertEquals("apatch", apatch.loader)
         assertNull(apatch.uapi)
         assertEquals(

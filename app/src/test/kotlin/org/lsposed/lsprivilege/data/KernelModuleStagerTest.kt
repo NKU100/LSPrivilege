@@ -23,7 +23,7 @@ import java.security.MessageDigest
 @Config(sdk = [35])
 class KernelModuleStagerTest {
     private val context: Application = RuntimeEnvironment.getApplication()
-    private val asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko"
+    private val asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko"
     private val sha256 = "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d"
     private val size = 422208L
 
@@ -128,6 +128,9 @@ class KernelModuleStagerTest {
         val checksums = assetText("kernel_modules/SHA256SUMS")
 
         assertTrue(notice.contains("Source commit: `24d0b541"))
+        assertTrue(notice.contains("Source commit: `45deccab55a5658c11156a186b459b1954b2c194"))
+        assertTrue(notice.contains("KernelSU UAPI: `6`"))
+        assertTrue(notice.contains("KernelSU UAPI: `7`"))
         assertTrue(notice.contains("Source commit: `48c21d79"))
         assertTrue(notice.contains("MODULE_LICENSE(\"GPL\")"))
         assertTrue(license.contains("GNU GENERAL PUBLIC LICENSE"))
@@ -135,6 +138,12 @@ class KernelModuleStagerTest {
         assertTrue(
             checksums.contains(
                 "$sha256  ${asset.removePrefix("kernel_modules/")}",
+            ),
+        )
+        assertTrue(
+            checksums.contains(
+                "60b1d2f92588560ea47c7d09e55d4ba36279c1c3b5e163e4b98c68579076c227  " +
+                    "kernelsu/android12-5.10-pico-ab176-uapi7.ko",
             ),
         )
         assertTrue(

@@ -1,2 +1,3 @@
-1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d  kernelsu/android12-5.10-pico-ab176.ko
+1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d  kernelsu/android12-5.10-pico-ab176-uapi6.ko
+60b1d2f92588560ea47c7d09e55d4ba36279c1c3b5e163e4b98c68579076c227  kernelsu/android12-5.10-pico-ab176-uapi7.ko
 9c05d1dc9d7e5a54d7a279a0adfac699029ca2b8692f28ca2783632c6a7666d5  apatch/android12-5.10-pico-ab176.ko
