@@ -48,6 +48,7 @@ class KernelModuleStagerTest {
 
             val metadata = JSONObject(File(staged.file.parentFile, "kernel-module.json").readText())
             assertEquals("kernelsu", metadata.getString("loader"))
+            assertEquals(6, metadata.getInt("uapi"))
             assertEquals(asset, metadata.getString("asset"))
             assertEquals(sha256, metadata.getString("sha256"))
             assertEquals(size, metadata.getLong("size"))
@@ -175,6 +176,38 @@ class KernelModuleStagerTest {
     }
 
     @Test
+    fun `kernelSU candidate requires uapi`() {
+        val root = Files.createTempDirectory("kernel-module-missing-uapi").toFile()
+        try {
+            val stager = KernelModuleStager(context, root)
+            assertThrows(IllegalArgumentException::class.java) {
+                stager.stage(
+                    KernelModuleLoaders.KERNELSU,
+                    candidate().copy(uapi = null),
+                ) {}
+            }
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
+    fun `apatch candidate rejects uapi`() {
+        val root = Files.createTempDirectory("kernel-module-apatch-uapi").toFile()
+        try {
+            val stager = KernelModuleStager(context, root)
+            assertThrows(IllegalArgumentException::class.java) {
+                stager.stage(
+                    KernelModuleLoaders.APATCH,
+                    candidate().copy(loader = KernelModuleLoaders.APATCH, uapi = 6),
+                ) {}
+            }
+        } finally {
+            root.deleteRecursively()
+        }
+    }
+
+    @Test
     fun `staging directory is private and stale temporaries are removed`() {
         val root = Files.createTempDirectory("kernel-module-private").toFile()
         try {
@@ -223,7 +256,7 @@ class KernelModuleStagerTest {
         }
     }
 
-    private fun candidate() = KernelModuleCandidate("kernelsu", asset, sha256, size)
+    private fun candidate() = KernelModuleCandidate("kernelsu", asset, sha256, size, uapi = 6)
 
     private fun assetText(path: String): String =
         context.assets.open(path).bufferedReader().use { it.readText() }

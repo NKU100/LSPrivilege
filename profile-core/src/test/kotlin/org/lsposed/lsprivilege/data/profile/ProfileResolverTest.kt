@@ -102,9 +102,95 @@ class ProfileResolverTest {
     }
 
     @Test
-    fun `validateMerged rejects duplicate loaders`() {
+    fun `validateMerged accepts multiple kernelSU candidates with distinct uapi`() {
         val profile = validProfile()
-        profile["kernel_modules"] = valueListOf(moduleCandidate(), moduleCandidate())
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(uapi = 6L),
+            moduleCandidate(
+                uapi = 7L,
+                asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi7.ko",
+                sha256 = "60b1d2f92588560ea47c7d09e55d4ba36279c1c3b5e163e4b98c68579076c227",
+                size = 447584L,
+            ),
+        )
+        assertEquals(emptyList<ConfigError>(), ProfileResolver.validateMerged(profile, "select_stack", "none"))
+    }
+
+    @Test
+    fun `validateMerged rejects duplicate kernelSU uapi`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(moduleCandidate(uapi = 6L), moduleCandidate(uapi = 6L))
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(
+            errors.any {
+                it.fieldPath == "kernel_modules.1.uapi" &&
+                    it.message == "duplicate loader uapi"
+            },
+        )
+    }
+
+    @Test
+    fun `validateMerged requires uapi for kernelSU candidates`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(moduleCandidate(uapi = null))
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(errors.any { it.fieldPath == "kernel_modules.0.uapi" && it.message == "missing" })
+    }
+
+    @Test
+    fun `validateMerged rejects uapi for apatch candidates`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(
+                loader = "apatch",
+                uapi = 6L,
+                asset = "kernel_modules/apatch/android12-5.10-pico-ab176.ko",
+            ),
+        )
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(
+            errors.any {
+                it.fieldPath == "kernel_modules.0.uapi" &&
+                    it.message == "not supported for apatch"
+            },
+        )
+    }
+
+    @Test
+    fun `validateMerged rejects invalid kernelSU uapi values`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(uapi = 0L),
+            moduleCandidate(uapi = "6", asset = "kernel_modules/kernelsu/other.ko"),
+        )
+        val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
+        assertTrue(
+            errors.any {
+                it.fieldPath == "kernel_modules.0.uapi" &&
+                    it.message == "out of range"
+            },
+        )
+        assertTrue(
+            errors.any {
+                it.fieldPath == "kernel_modules.1.uapi" &&
+                    it.message == "not an integer"
+            },
+        )
+    }
+
+    @Test
+    fun `validateMerged rejects duplicate apatch loaders`() {
+        val profile = validProfile()
+        profile["kernel_modules"] = valueListOf(
+            moduleCandidate(
+                loader = "apatch",
+                asset = "kernel_modules/apatch/android12-5.10-pico-ab176.ko",
+            ),
+            moduleCandidate(
+                loader = "apatch",
+                asset = "kernel_modules/apatch/android12-5.10-pico-ab176.ko",
+            ),
+        )
         val errors = ProfileResolver.validateMerged(profile, "select_stack", "none")
         assertTrue(errors.any { it.fieldPath == "kernel_modules.1.loader" && it.message == "duplicate loader" })
     }
@@ -217,13 +303,16 @@ class ProfileResolverTest {
 
     private fun moduleCandidate(
         loader: String = "kernelsu",
-        asset: String = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
+        asset: String = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko",
         sha256: String = "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d",
         size: Long = 422208L,
+        uapi: Any? = if (loader == "kernelsu") 6L else null,
     ): MutableMap<String, Any?> = valueMapOf(
         "loader" to loader,
         "asset" to asset,
         "sha256" to sha256,
         "size" to size,
-    )
+    ).apply {
+        if (uapi != null) put("uapi", uapi)
+    }
 }

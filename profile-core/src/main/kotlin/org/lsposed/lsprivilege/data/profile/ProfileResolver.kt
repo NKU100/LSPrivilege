@@ -27,7 +27,7 @@ object ProfileResolver {
     private val RequiredOffset = listOf(
         "init_task", "init_cred", "root_task_group", "selinux_enforcing",
     )
-    private val KernelModuleFields = setOf("loader", "asset", "sha256", "size")
+    private val KernelModuleFields = setOf("loader", "uapi", "asset", "sha256", "size")
     private val AssetPath = Regex("""kernel_modules/([a-z0-9][a-z0-9_-]*)/[A-Za-z0-9._-]+\.ko""")
     private val Sha256 = Regex("[0-9a-f]{64}")
     const val MAX_KERNEL_MODULE_SIZE = 8L * 1024 * 1024
@@ -152,7 +152,7 @@ object ProfileResolver {
             errors += ConfigError("kernel_modules", "not an array")
             return errors
         }
-        val loaders = mutableSetOf<String>()
+        val selectors = mutableSetOf<String>()
         for ((index, raw) in modules.withIndex()) {
             val prefix = "kernel_modules.$index"
             val module = raw as? Map<*, *>
@@ -166,12 +166,52 @@ object ProfileResolver {
                 }
             }
             val loader = module["loader"] as? String
+            var loaderValid = false
             if (loader.isNullOrEmpty()) {
                 errors += ConfigError("$prefix.loader", "missing or empty")
             } else if (loader !in KernelModuleLoaders.supported) {
                 errors += ConfigError("$prefix.loader", "unsupported loader")
-            } else if (!loaders.add(loader)) {
-                errors += ConfigError("$prefix.loader", "duplicate loader")
+            } else {
+                loaderValid = true
+            }
+
+            val rawUapi = module["uapi"]
+            var uapi: Int? = null
+            var uapiValid = true
+            if (rawUapi != null) {
+                val value = integerValue(rawUapi)
+                if (value == null) {
+                    errors += ConfigError("$prefix.uapi", "not an integer")
+                    uapiValid = false
+                } else if (value !in 1L..Int.MAX_VALUE.toLong()) {
+                    errors += ConfigError("$prefix.uapi", "out of range")
+                    uapiValid = false
+                } else {
+                    uapi = value.toInt()
+                }
+            }
+            if (loader == KernelModuleLoaders.KERNELSU && rawUapi == null) {
+                errors += ConfigError("$prefix.uapi", "missing")
+                uapiValid = false
+            } else if (loader == KernelModuleLoaders.APATCH && rawUapi != null) {
+                errors += ConfigError("$prefix.uapi", "not supported for apatch")
+                uapiValid = false
+            }
+
+            val validLoader = loader.takeIf { loaderValid }
+            if (validLoader != null && uapiValid) {
+                val selector = when {
+                    KernelModuleLoaders.requiresUapi(validLoader) && uapi != null -> "$validLoader:$uapi"
+                    validLoader == KernelModuleLoaders.APATCH && rawUapi == null -> validLoader
+                    else -> null
+                }
+                if (selector != null && !selectors.add(selector)) {
+                    errors += if (KernelModuleLoaders.requiresUapi(validLoader)) {
+                        ConfigError("$prefix.uapi", "duplicate loader uapi")
+                    } else {
+                        ConfigError("$prefix.loader", "duplicate loader")
+                    }
+                }
             }
             val asset = module["asset"] as? String
             val match = asset?.let(AssetPath::matchEntire)
@@ -187,13 +227,7 @@ object ProfileResolver {
             when (val size = module["size"]) {
                 null -> errors += ConfigError("$prefix.size", "missing")
                 else -> {
-                    val value = when (size) {
-                        is Byte -> size.toLong()
-                        is Short -> size.toLong()
-                        is Int -> size.toLong()
-                        is Long -> size
-                        else -> null
-                    }
+                    val value = integerValue(size)
                     if (value == null) {
                         errors += ConfigError("$prefix.size", "not an integer")
                     } else if (value < 1 || value > MAX_KERNEL_MODULE_SIZE) {
@@ -203,6 +237,14 @@ object ProfileResolver {
             }
         }
         return errors
+    }
+
+    private fun integerValue(value: Any?): Long? = when (value) {
+        is Byte -> value.toLong()
+        is Short -> value.toLong()
+        is Int -> value.toLong()
+        is Long -> value
+        else -> null
     }
 
     /** Flattens the `execution` object into path -> value. */

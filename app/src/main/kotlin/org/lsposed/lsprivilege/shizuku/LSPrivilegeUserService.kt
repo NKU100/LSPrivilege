@@ -200,7 +200,10 @@ class LSPrivilegeUserService(private val context: Context) : ILSPrivilegeUserSer
                         require(ksudPath?.isFile == true) {
                             "resolved daemon is unavailable for ${kernelModule.loader}"
                         }
-                        require(ManagerScanner.loaderFor(ksudPath) == kernelModule.loader) {
+                        val manager = requireNotNull(selectedManager) {
+                            "manager package is missing for ${kernelModule.loader}"
+                        }
+                        require(ManagerScanner.moduleLoaderFor(manager, ksudPath) == kernelModule.loader) {
                             "resolved daemon loader does not match ${kernelModule.loader}"
                         }
                     }

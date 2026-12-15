@@ -3,11 +3,14 @@ package org.lsposed.lsprivilege.data
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
+import org.lsposed.lsprivilege.domain.model.DaemonKind
 import java.io.File
 
 /** Finds root-manager candidates and orders them for ksud resolution. */
 object ManagerScanner {
     const val PREF_KEY = "manager_package"
+    private const val KERNELSU_PACKAGE = "me.weishu.kernelsu"
+    private const val APATCH_PACKAGE = "me.bmax.apatch"
 
     /** Built-in KernelSU-family and APatch managers, priority order. */
     val BUILTIN = listOf(
@@ -74,11 +77,24 @@ object ManagerScanner {
     data class DaemonCandidate(
         val packageName: String,
         val binary: File,
-        val loader: String,
+        val daemonKind: DaemonKind,
+        val loader: String?,
+        val uapi: Int? = null,
     )
 
-    fun loaderFor(binary: File?): String =
-        if (isApatch(binary)) KernelModuleLoaders.APATCH else KernelModuleLoaders.KERNELSU
+    fun daemonKindFor(binary: File?): DaemonKind =
+        if (isApatch(binary)) DaemonKind.APD else DaemonKind.KSUD
+
+    /**
+     * Profile-driven KernelSU candidates target the release package only.
+     * KernelSU PR builds use per-run certificates, while downstream forks use
+     * divergent UAPI extensions and keep the loader-default path.
+     */
+    fun moduleLoaderFor(packageName: String, binary: File?): String? = when {
+        isApatch(binary) -> if (packageName == APATCH_PACKAGE) KernelModuleLoaders.APATCH else null
+        packageName == KERNELSU_PACKAGE -> KernelModuleLoaders.KERNELSU
+        else -> null
+    }
 
     internal fun daemonPackages(chosen: String?): List<String> =
         chosen?.trim()?.takeIf { it.isNotEmpty() }?.let(::listOf) ?: BUILTIN
@@ -91,7 +107,12 @@ object ManagerScanner {
             runCatching {
                 findDaemonBinary(pkg, pm.getApplicationInfo(pkg, 0).nativeLibraryDir)
                     ?.let { binary ->
-                        DaemonCandidate(pkg, binary, loaderFor(binary))
+                        DaemonCandidate(
+                            packageName = pkg,
+                            binary = binary,
+                            daemonKind = daemonKindFor(binary),
+                            loader = moduleLoaderFor(pkg, binary),
+                        )
                     }
             }.getOrNull()
         }

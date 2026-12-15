@@ -100,7 +100,7 @@ fallback_to_loader_default = true
 | `route` | object | Explicit route parent with exactly one branch; see section 3 |
 | `fallback` | object | Fallback declaration (`to` plus an optional `route` branch); see section 3 |
 | geometry | object/int | Grouped by namespace: `task_struct` / `cred` / `offset` / `kernelsnitch`. Include every field of the active route and the shared geometry; use explicit `null` for unavailable values, never `0` as a placeholder. Omit unused route branches except a declared fallback |
-| `kernel_modules` | array | Optional built-in-only loader candidates. Each object contains `loader`, `asset`, `sha256`, and `size`; imported profiles and overrides must not define it |
+| `kernel_modules` | array | Optional built-in-only loader candidates. Each object contains `loader`, `asset`, `sha256`, and `size`; `uapi` is required for `kernelsu`. Imported profiles and overrides must not define it |
 | `fallback_to_loader_default` | bool | Built-in-only switch that permits the loader's default path when no candidate matches. Defaults to `true`; imported profiles and overrides must not define it |
 | `execution` | object | Advisory tuning. General values come from `execution-tuning.conf`, per-route values from `execution-<route>.conf`; the resolver loads both as presets, device profiles don't `include` them. Write only differences |
 
@@ -115,20 +115,39 @@ fallback_to_loader_default = false
 kernel_modules = [
   {
     loader = "kernelsu"
-    asset = "kernel_modules/kernelsu/<module>.ko"
+    uapi = 6
+    asset = "kernel_modules/kernelsu/<module-uapi6>.ko"
     sha256 = "<64 lowercase hexadecimal characters>"
     size = 422208
+  }
+  {
+    loader = "kernelsu"
+    uapi = 7
+    asset = "kernel_modules/kernelsu/<module-uapi7>.ko"
+    sha256 = "<64 lowercase hexadecimal characters>"
+    size = 447584
   }
 ]
 ```
 
-- At most one candidate per implemented `loader` is allowed.
+- `kernelsu` candidates must declare a positive integer `uapi`. The runtime
+  probes the installed `ksud --version` output for `(uapi: N)` and selects the
+  exact matching candidate. Multiple `kernelsu` candidates are allowed when
+  each `(loader, uapi)` pair is unique.
+- `uapi` is not accepted for `apatch`, and at most one `apatch` candidate is
+  allowed.
+- Profile-driven `kernelsu` candidates match the official release package
+  `me.weishu.kernelsu`. KernelSU PR builds and downstream forks do not match
+  these candidates and remain on the loader-default path.
 - `asset` must match `kernel_modules/<loader>/<file>.ko`, must not contain
   `..`, and its directory must equal `loader`.
 - `sha256` must be the lowercase SHA-256 of the exact packaged bytes.
 - `size` must be an integer from 1 byte through 8 MiB.
 - A matching candidate with a missing asset, wrong size, or wrong digest fails
   closed and never falls back.
+- If the daemon version probe fails or reports a UAPI with no matching
+  candidate, the candidate is not selected. `fallback_to_loader_default`
+  decides whether the loader default path is allowed.
 - `fallback_to_loader_default` only governs the no-candidate case. `true`
   preserves the existing loader default path for GKI and unconfigured profiles.
 - Imported profiles, sparse overrides, rendered exports, save-modified output,

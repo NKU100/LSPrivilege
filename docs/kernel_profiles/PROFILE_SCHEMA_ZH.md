@@ -88,7 +88,7 @@ fallback_to_loader_default = true
 | `route` | object | 显式路由父项，只含一个分支，见第 3 节 |
 | `fallback` | object | 回退声明（`to` + 可选 `route` 分支），见第 3 节 |
 | 几何字段 | object/int | 按命名空间分组：`task_struct` / `cred` / `offset` / `kernelsnitch`。当前路由的全字段与公共几何必须全部出现；无法提供的值写显式 `null`（不要用 `0` 占位）；非当前路由的分支省略，声明的 fallback 除外 |
-| `kernel_modules` | array | 可选的内置专属 loader 候选。每个对象包含 `loader`、`asset`、`sha256`、`size`；导入 profile 和覆盖层不得定义 |
+| `kernel_modules` | array | 可选的内置专属 loader 候选。每个对象包含 `loader`、`asset`、`sha256`、`size`；`kernelsu` 必须填写 `uapi`。导入 profile 和覆盖层不得定义 |
 | `fallback_to_loader_default` | bool | 仅内置 profile 使用的开关。无候选匹配时是否允许 loader 默认路径，缺省为 `true`；导入 profile 和覆盖层不得定义 |
 | `execution` | object | 调优参数（advisory）。通用项来自 `execution-tuning.conf`，路由项来自 `execution-<route>.conf`；两者由 resolver 作为 preset 加载，设备 profile 不 include。只写差异 |
 
@@ -102,19 +102,34 @@ fallback_to_loader_default = false
 kernel_modules = [
   {
     loader = "kernelsu"
-    asset = "kernel_modules/kernelsu/<module>.ko"
+    uapi = 6
+    asset = "kernel_modules/kernelsu/<module-uapi6>.ko"
     sha256 = "<64 个小写十六进制字符>"
     size = 422208
+  }
+  {
+    loader = "kernelsu"
+    uapi = 7
+    asset = "kernel_modules/kernelsu/<module-uapi7>.ko"
+    sha256 = "<64 个小写十六进制字符>"
+    size = 447584
   }
 ]
 ```
 
-- 每种已实现的 `loader` 最多一个候选。
+- `kernelsu` 候选必须声明正整数的 `uapi`。运行时通过已安装的
+  `ksud --version` 输出中的 `(uapi: N)` 精确匹配候选。`(loader, uapi)` 唯一时，
+  同一个 `kernelsu` loader 可以配置多个候选。
+- `apatch` 不接受 `uapi`，且最多只能配置一个候选。
+- profile 驱动的 `kernelsu` 候选只匹配官方发布包 `me.weishu.kernelsu`。
+  KernelSU PR 构建和下游 fork 不参与这些候选的匹配，继续使用 loader 默认路径。
 - `asset` 必须匹配 `kernel_modules/<loader>/<file>.ko`，不得包含 `..`，
   且目录段必须等于 `loader`。
 - `sha256` 必须是实际打包字节的小写 SHA-256。
 - `size` 必须是从 1 字节到 8 MiB 的整数。
 - 候选已匹配但 asset 缺失、大小或摘要错误时 fail closed，绝不回退。
+- daemon 版本探测失败，或探测到的 UAPI 没有匹配候选时，不选择候选，由
+  `fallback_to_loader_default` 决定是否允许走 loader 默认路径。
 - `fallback_to_loader_default` 只控制“没有候选”的情况。缺省 `true`
   保持 GKI 和未配置 profile 的既有 loader 默认路径。
 - 导入 profile、sparse 覆盖、resolved render、save-modified 和 native PRIV1

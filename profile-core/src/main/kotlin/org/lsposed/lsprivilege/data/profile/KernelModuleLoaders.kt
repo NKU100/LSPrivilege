@@ -6,4 +6,6 @@ object KernelModuleLoaders {
     const val APATCH = "apatch"
 
     val supported = setOf(KERNELSU, APATCH)
+
+    fun requiresUapi(loader: String): Boolean = loader == KERNELSU
 }

@@ -3,6 +3,7 @@ package org.lsposed.lsprivilege.data
 import android.content.Context
 import android.content.res.AssetManager
 import org.json.JSONObject
+import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
 import org.lsposed.lsprivilege.data.profile.ProfileResolver
 import org.lsposed.lsprivilege.domain.model.KernelModuleCandidate
 import org.lsposed.lsprivilege.domain.model.StagedKernelModule
@@ -57,10 +58,12 @@ internal class KernelModuleStager(
             file = finalFile,
             sha256 = candidate.sha256,
             size = candidate.size,
+            uapi = candidate.uapi,
         )
         writeMetadata(directory, staged)
         onLog(
-            "<k> kernel module staged loader=${staged.loader} asset=${staged.asset} " +
+            "<k> kernel module staged loader=${staged.loader} uapi=${staged.uapi ?: "-"} " +
+                "asset=${staged.asset} " +
                 "sha256=${staged.sha256} size=${staged.size} path=${staged.file.absolutePath}",
         )
         return staged
@@ -68,6 +71,13 @@ internal class KernelModuleStager(
 
     private fun validateCandidate(candidate: KernelModuleCandidate, loader: String) {
         require(candidate.loader == loader) { "kernel module loader mismatch" }
+        if (KernelModuleLoaders.requiresUapi(candidate.loader)) {
+            require(candidate.uapi != null && candidate.uapi > 0) {
+                "kernel module uapi is invalid"
+            }
+        } else {
+            require(candidate.uapi == null) { "kernel module uapi is not supported" }
+        }
         require(candidate.asset.startsWith(AssetPrefix)) { "kernel module asset is outside $AssetPrefix" }
         require(!candidate.asset.contains("..") && !candidate.asset.contains('\\')) {
             "kernel module asset contains an unsafe path"
@@ -147,6 +157,7 @@ internal class KernelModuleStager(
     private fun writeMetadata(directory: File, staged: StagedKernelModule) {
         val metadata = JSONObject()
             .put("loader", staged.loader)
+            .put("uapi", staged.uapi ?: JSONObject.NULL)
             .put("asset", staged.asset)
             .put("sha256", staged.sha256)
             .put("size", staged.size)

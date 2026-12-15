@@ -2,7 +2,9 @@ package org.lsposed.lsprivilege.data
 
 import org.lsposed.lsprivilege.data.ManagerScanner.Candidate
 import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
+import org.lsposed.lsprivilege.domain.model.DaemonKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -59,11 +61,32 @@ class ManagerScannerTest {
     }
 
     @Test
-    fun `loader mapping distinguishes APatch from KernelSU daemons`() {
-        assertEquals(KernelModuleLoaders.APATCH, ManagerScanner.loaderFor(File("libapd.so")))
-        assertEquals(KernelModuleLoaders.APATCH, ManagerScanner.loaderFor(File("apd")))
-        assertEquals(KernelModuleLoaders.KERNELSU, ManagerScanner.loaderFor(File("libksud.so")))
-        assertEquals(KernelModuleLoaders.KERNELSU, ManagerScanner.loaderFor(null))
+    fun `daemon kind distinguishes APatch from ksud executables`() {
+        assertEquals(DaemonKind.APD, ManagerScanner.daemonKindFor(File("libapd.so")))
+        assertEquals(DaemonKind.APD, ManagerScanner.daemonKindFor(File("apd")))
+        assertEquals(DaemonKind.KSUD, ManagerScanner.daemonKindFor(File("libksud.so")))
+        assertEquals(DaemonKind.KSUD, ManagerScanner.daemonKindFor(null))
+    }
+
+    @Test
+    fun `module loader matches official release KernelSU and APatch only`() {
+        val ksud = File("libksud.so")
+        val apd = File("libapd.so")
+
+        assertEquals(
+            KernelModuleLoaders.KERNELSU,
+            ManagerScanner.moduleLoaderFor("me.weishu.kernelsu", ksud),
+        )
+        assertNull(ManagerScanner.moduleLoaderFor("me.weishu.kernelsu.pr", ksud))
+        assertNull(ManagerScanner.moduleLoaderFor("com.sukisu.nova", ksud))
+        assertNull(ManagerScanner.moduleLoaderFor("com.resukisu.resukisu", ksud))
+        assertNull(ManagerScanner.moduleLoaderFor("org.bakasu.bakasu", ksud))
+        assertNull(ManagerScanner.moduleLoaderFor("com.kowx712.supermanager", ksud))
+        assertEquals(
+            KernelModuleLoaders.APATCH,
+            ManagerScanner.moduleLoaderFor("me.bmax.apatch", apd),
+        )
+        assertNull(ManagerScanner.moduleLoaderFor("me.weishu.kernelsu", apd))
     }
 
     @Test

@@ -1,6 +1,6 @@
 package org.lsposed.lsprivilege.data
 
-import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
+import org.lsposed.lsprivilege.domain.model.DaemonKind
 import org.lsposed.lsprivilege.domain.model.RootLoadPlan
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -32,20 +32,20 @@ internal object KernelModuleLoaderCapability {
     fun requireExplicitModule(
         plan: RootLoadPlan,
         onLog: (String) -> Unit,
-        runner: LoaderCapabilityRunner = ProcessLoaderCapabilityRunner,
+        runner: LoaderCapabilityRunner = ProcessProbeRunner,
     ) {
         if (plan.candidate == null) return
 
         val daemon = requireNotNull(plan.daemon) {
             "kernel module loader daemon is unavailable"
         }
-        val loader = requireNotNull(plan.loader) {
-            "kernel module loader is unavailable"
+        val daemonKind = requireNotNull(plan.daemonKind) {
+            "kernel module loader daemon kind is unavailable"
         }
-        val displayName = daemonName(loader)
+        val displayName = daemonKind.displayName
         onLog("<k> checking loader capability: $displayName late-load --module")
         val result = try {
-            runner.run(commandFor(daemon, loader))
+            runner.run(commandFor(daemon, daemonKind))
         } catch (error: IOException) {
             throw IllegalStateException(
                 "$displayName capability probe could not start: ${error.message}",
@@ -61,22 +61,15 @@ internal object KernelModuleLoaderCapability {
         onLog("<k> loader capability verified: $displayName late-load --module")
     }
 
-    internal fun commandFor(daemon: File, loader: String): List<String> {
-        daemonName(loader)
-        return listOf(daemon.absolutePath, "late-load", "--help")
+    internal fun commandFor(daemon: File, daemonKind: DaemonKind): List<String> = when (daemonKind) {
+        DaemonKind.KSUD, DaemonKind.APD -> listOf(daemon.absolutePath, "late-load", "--help")
     }
 
     internal fun supportsExplicitModule(output: String): Boolean =
         ModuleOption.containsMatchIn(output)
-
-    private fun daemonName(loader: String): String = when (loader) {
-        KernelModuleLoaders.KERNELSU -> "ksud"
-        KernelModuleLoaders.APATCH -> "apd"
-        else -> error("unsupported kernel module loader: $loader")
-    }
 }
 
-private object ProcessLoaderCapabilityRunner : LoaderCapabilityRunner {
+internal object ProcessProbeRunner : LoaderCapabilityRunner {
     override fun run(command: List<String>): LoaderCapabilityResult {
         val process = ProcessBuilder(command)
             .redirectErrorStream(true)

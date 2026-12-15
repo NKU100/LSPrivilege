@@ -56,7 +56,7 @@ class ProfileMergerTest {
     @Test
     fun `imported profile cannot define built-in kernel modules`() {
         val imported = valueMapOf(
-            "kernel_modules" to valueListOf(valueMapOf("loader" to "kernelsu")),
+            "kernel_modules" to valueListOf(valueMapOf("loader" to "kernelsu", "uapi" to 6)),
         )
         assertThrows(IllegalArgumentException::class.java) {
             merge(imported = imported)

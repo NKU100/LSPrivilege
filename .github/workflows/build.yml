@@ -76,6 +76,7 @@ jobs:
             --tests 'org.lsposed.lsprivilege.data.FlatWaiterProfileValidationTest' \
             --tests 'org.lsposed.lsprivilege.data.KernelModuleLoaderCapabilityTest' \
             --tests 'org.lsposed.lsprivilege.data.KernelModuleStagerTest' \
+            --tests 'org.lsposed.lsprivilege.data.KernelModuleVersionProbeTest' \
             --tests 'org.lsposed.lsprivilege.data.ManagerScannerScanTest' \
             --tests 'org.lsposed.lsprivilege.data.ManagerScannerTest' \
             --tests 'org.lsposed.lsprivilege.data.NativeProfileDocumentTest' \

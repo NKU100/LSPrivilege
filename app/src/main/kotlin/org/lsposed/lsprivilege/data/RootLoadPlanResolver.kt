@@ -1,5 +1,6 @@
 package org.lsposed.lsprivilege.data
 
+import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
 import org.lsposed.lsprivilege.domain.model.KernelModuleCandidate
 import org.lsposed.lsprivilege.domain.model.KernelModulePlan
 import org.lsposed.lsprivilege.domain.model.RootLoadPlan
@@ -10,13 +11,7 @@ internal object RootLoadPlanResolver {
         daemons: List<ManagerScanner.DaemonCandidate>,
         modulePlan: KernelModulePlan?,
     ): RootLoadPlan {
-        modulePlan?.candidates
-            ?.groupBy { it.loader }
-            ?.forEach { (loader, candidates) ->
-                require(candidates.size == 1) {
-                    "multiple kernel module candidates for $loader"
-                }
-            }
+        validateModulePlan(modulePlan)
 
         val requested = requestedPackage?.trim()?.takeIf { it.isNotEmpty() }
         val scopedDaemons = if (requested == null) {
@@ -34,25 +29,62 @@ internal object RootLoadPlanResolver {
                     },
                 )
             }
-            return RootLoadPlan(null, null, null, null)
+            return RootLoadPlan(null, null, null, null, null)
         }
         if (modulePlan == null) {
             return scopedDaemons.first().toRootLoadPlan()
         }
 
         for (daemon in scopedDaemons) {
-            val candidate = modulePlan.candidateFor(daemon.loader)
+            val loader = daemon.loader ?: continue
+            val candidate = modulePlan.candidateFor(loader, daemon.uapi)
             if (candidate != null) {
                 return daemon.toRootLoadPlan(candidate)
             }
         }
         if (!modulePlan.fallbackToLoaderDefault) {
             error(
-                "profile requires a kernel module candidate for one of " +
-                    scopedDaemons.map { it.loader }.distinct().joinToString(),
+                "profile requires a matching kernel module candidate for " +
+                    scopedDaemons.joinToString { it.describe() },
             )
         }
         return scopedDaemons.first().toRootLoadPlan()
+    }
+
+    private fun validateModulePlan(modulePlan: KernelModulePlan?) {
+        val candidates = modulePlan?.candidates ?: return
+        val selectors = mutableSetOf<String>()
+        for (candidate in candidates) {
+            require(candidate.loader in KernelModuleLoaders.supported) {
+                "unsupported kernel module loader: ${candidate.loader}"
+            }
+            if (KernelModuleLoaders.requiresUapi(candidate.loader)) {
+                val uapi = requireNotNull(candidate.uapi) {
+                    "kernel module candidate requires uapi: ${candidate.loader}"
+                }
+                require(uapi > 0) {
+                    "kernel module candidate has invalid uapi: $uapi"
+                }
+            } else {
+                require(candidate.uapi == null) {
+                    "kernel module candidate does not support uapi: ${candidate.loader}"
+                }
+            }
+            val selector = "${candidate.loader}:${candidate.uapi ?: ""}"
+            require(selectors.add(selector)) {
+                "duplicate kernel module selector for ${candidate.loader}"
+            }
+        }
+    }
+
+    private fun ManagerScanner.DaemonCandidate.describe(): String {
+        val loader = loader ?: "unsupported"
+        val version = if (this.loader == KernelModuleLoaders.KERNELSU) {
+            " uapi=${uapi ?: "unknown"}"
+        } else {
+            ""
+        }
+        return "$packageName(${daemonKind.displayName},$loader$version)"
     }
 
     private fun ManagerScanner.DaemonCandidate.toRootLoadPlan(
@@ -60,7 +92,8 @@ internal object RootLoadPlanResolver {
     ) = RootLoadPlan(
         managerPackage = packageName,
         daemon = binary,
-        loader = loader,
+        daemonKind = daemonKind,
+        loader = candidate?.loader,
         candidate = candidate,
     )
 }

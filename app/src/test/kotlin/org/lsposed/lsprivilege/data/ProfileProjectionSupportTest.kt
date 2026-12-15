@@ -11,7 +11,7 @@ class ProfileProjectionSupportTest {
     fun `built-in module fields are stripped from projected documents`() {
         val profile = valueMapOf(
             "release" to "test",
-            "kernel_modules" to valueListOf(valueMapOf("loader" to "kernelsu")),
+            "kernel_modules" to valueListOf(valueMapOf("loader" to "kernelsu", "uapi" to 6)),
             "fallback_to_loader_default" to false,
         )
 

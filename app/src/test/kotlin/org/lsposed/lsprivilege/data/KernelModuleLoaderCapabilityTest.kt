@@ -6,6 +6,7 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
+import org.lsposed.lsprivilege.domain.model.DaemonKind
 import org.lsposed.lsprivilege.domain.model.KernelModuleCandidate
 import org.lsposed.lsprivilege.domain.model.RootLoadPlan
 import java.io.File
@@ -92,7 +93,7 @@ class KernelModuleLoaderCapabilityTest {
             listOf(daemon.absolutePath, "late-load", "--help"),
             KernelModuleLoaderCapability.commandFor(
                 daemon,
-                KernelModuleLoaders.KERNELSU,
+                DaemonKind.KSUD,
             ),
         )
     }
@@ -119,6 +120,7 @@ class KernelModuleLoaderCapabilityTest {
     private fun plan(withCandidate: Boolean = true) = RootLoadPlan(
         managerPackage = "me.weishu.kernelsu",
         daemon = File("/manager/libksud.so"),
+        daemonKind = DaemonKind.KSUD,
         loader = KernelModuleLoaders.KERNELSU,
         candidate = if (withCandidate) {
             KernelModuleCandidate(
@@ -126,6 +128,7 @@ class KernelModuleLoaderCapabilityTest {
                 asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
                 sha256 = "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d",
                 size = 422208,
+                uapi = 6,
             )
         } else {
             null

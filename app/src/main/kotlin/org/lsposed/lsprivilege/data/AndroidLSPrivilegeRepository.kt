@@ -12,7 +12,9 @@ import org.lsposed.lsprivilege.BuildInfo
 import org.lsposed.lsprivilege.data.ManagerScanner
 import org.lsposed.lsprivilege.data.profile.KernelModuleLoaders
 import org.lsposed.lsprivilege.domain.model.CpuPair
+import org.lsposed.lsprivilege.domain.model.DaemonKind
 import org.lsposed.lsprivilege.domain.model.DebugSettings
+import org.lsposed.lsprivilege.domain.model.KernelModulePlan
 import org.lsposed.lsprivilege.domain.model.KernelSnapshot
 import org.lsposed.lsprivilege.domain.model.OffsetCandidate
 import org.lsposed.lsprivilege.data.ota.OtaPayloadExtractor
@@ -516,7 +518,7 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
                         shizukuRunner.run(
                             pair, safeModeEnabled, forceAttackTest, runtimeBlob, debugDir,
                             rootLoadPlan.managerPackage, rootLoadPlan.daemon?.absolutePath,
-                            rootLoadPlan.loader ?: KernelModuleLoaders.KERNELSU, staged, archivedLog,
+                            rootLoadPlan.loader.orEmpty(), staged, archivedLog,
                         ) { step, status ->
                             if (status == "disabled") clearRunState() else applyRunStatus(step, status)
                         }
@@ -704,7 +706,7 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
             val rootLoadPlan = resolveRootLoadPlan(release, onLog)
             val stagedKernelModule = stageKernelModule(rootLoadPlan, onLog)
             val daemonTag =
-                if (rootLoadPlan.loader == KernelModuleLoaders.APATCH) "[apd]" else "[ksu]"
+                if (rootLoadPlan.daemonKind == DaemonKind.APD) "[apd]" else "[ksu]"
             val ksuOffset = AtomicLong()
             val nativeOffset = AtomicLong()
             val processRef = AtomicReference<Process?>(null)
@@ -1173,10 +1175,11 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
     ): RootLoadPlan {
         val profileRelease = profileController.activeBuiltinRelease() ?: release
         val modulePlan = builtinProfiles.kernelModulePlan(profileRelease)
-        val daemonCandidates = ManagerScanner.resolveDaemonCandidates(
+        val rawDaemons = ManagerScanner.resolveDaemonCandidates(
             appContext.packageManager,
             selectedManagerPackage(),
         )
+        val daemonCandidates = probeKernelSuDaemons(rawDaemons, modulePlan, onLog)
         val plan = RootLoadPlanResolver.resolve(
             requestedPackage = selectedManagerPackage(),
             daemons = daemonCandidates,
@@ -1185,21 +1188,54 @@ class AndroidLSPrivilegeRepository(context: Context) : LSPrivilegeRepository {
         if (plan.daemon == null) {
             onLog("<k> warning: ksud/apd not found")
         } else {
-            val daemonName =
-                if (plan.loader == KernelModuleLoaders.APATCH) "apd" else "ksud"
+            val observedUapi = daemonCandidates
+                .firstOrNull { it.binary == plan.daemon }
+                ?.uapi
+            val loaderLabel = plan.loader?.let { " loader=$it" }.orEmpty()
+            val uapiLabel = when {
+                plan.loader == KernelModuleLoaders.KERNELSU ->
+                    " uapi=${observedUapi ?: "unknown"}"
+                plan.daemonKind == DaemonKind.KSUD && observedUapi != null ->
+                    " uapi=$observedUapi"
+                else -> ""
+            }
             onLog(
-                "<k> $daemonName ready: ${plan.daemon.absolutePath} " +
-                    "loader=${plan.loader}",
+                "<k> ${plan.daemonKind?.displayName ?: "loader"} ready: " +
+                    "${plan.daemon.absolutePath}$loaderLabel$uapiLabel",
             )
+            plan.candidate?.let { candidate ->
+                onLog(
+                    "<k> kernel module candidate selected: loader=${candidate.loader} " +
+                        "uapi=${candidate.uapi ?: "-"} asset=${candidate.asset}",
+                )
+            }
         }
         KernelModuleLoaderCapability.requireExplicitModule(plan, onLog)
         if (modulePlan != null && plan.candidate == null) {
             onLog(
-                "<k> kernel module candidate absent for ${plan.loader}; " +
+                "<k> kernel module candidate absent; " +
                     "loader default allowed",
             )
         }
         return plan
+    }
+
+    private fun probeKernelSuDaemons(
+        daemons: List<ManagerScanner.DaemonCandidate>,
+        modulePlan: KernelModulePlan?,
+        onLog: (String) -> Unit,
+    ): List<ManagerScanner.DaemonCandidate> {
+        val needsKernelSuUapi = modulePlan?.candidates?.any {
+            it.loader == KernelModuleLoaders.KERNELSU
+        } == true
+        if (!needsKernelSuUapi) return daemons
+        return daemons.map { daemon ->
+            if (daemon.loader == KernelModuleLoaders.KERNELSU) {
+                daemon.copy(uapi = KernelModuleVersionProbe.probeUapi(daemon, onLog))
+            } else {
+                daemon
+            }
+        }
     }
 
     private fun stageKernelModule(

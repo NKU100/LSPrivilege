@@ -157,7 +157,16 @@ internal fun parseKernelModulePlan(profile: ValueMap): KernelModulePlan? {
             is Long -> rawSize
             else -> error("kernel module size is not an integer")
         }
-        KernelModuleCandidate(loader, asset, sha256, size)
+        val uapi = module["uapi"]?.let { rawUapi ->
+            when (rawUapi) {
+                is Byte -> rawUapi.toInt()
+                is Short -> rawUapi.toInt()
+                is Int -> rawUapi
+                is Long -> rawUapi.toInt()
+                else -> error("kernel module uapi is not an integer")
+            }
+        }
+        KernelModuleCandidate(loader, asset, sha256, size, uapi)
     }
     return KernelModulePlan(
         candidates = candidates,

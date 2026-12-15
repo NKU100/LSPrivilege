@@ -54,20 +54,23 @@ class BuiltinProfilesTest {
         assertEquals(false, plan!!.fallbackToLoaderDefault)
         assertEquals(2, plan.candidates.size)
         assertEquals(listOf("kernelsu", "apatch"), plan.candidates.map { it.loader })
-        val kernelsu = plan.candidates[0]
-        assertEquals("kernelsu", kernelsu.loader)
+
+        val kernelsuUapi6 = plan.candidates[0]
+        assertEquals("kernelsu", kernelsuUapi6.loader)
+        assertEquals(6, kernelsuUapi6.uapi)
         assertEquals(
             "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko",
-            kernelsu.asset,
+            kernelsuUapi6.asset,
         )
         assertEquals(
             "1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d",
-            kernelsu.sha256,
+            kernelsuUapi6.sha256,
         )
-        assertEquals(422208L, kernelsu.size)
+        assertEquals(422208L, kernelsuUapi6.size)
 
         val apatch = plan.candidates[1]
         assertEquals("apatch", apatch.loader)
+        assertNull(apatch.uapi)
         assertEquals(
             "kernel_modules/apatch/android12-5.10-pico-ab176.ko",
             apatch.asset,
@@ -105,9 +108,29 @@ class BuiltinProfilesTest {
             "kernel_modules" to valueListOf(
                 valueMapOf(
                     "loader" to "kernelsu",
+                    "uapi" to 6,
                     "asset" to "kernel_modules/kernelsu/module.ko",
                     "sha256" to "0".repeat(64),
                     "size" to 8L * 1024 * 1024 + 1,
+                ),
+            ),
+        )
+
+        assertThrows(IllegalArgumentException::class.java) {
+            parseKernelModulePlan(profile)
+        }
+    }
+
+    @Test
+    fun `runtime module plan rejects a kernelSU candidate without uapi`() {
+        val profile = valueMapOf(
+            "fallback_to_loader_default" to false,
+            "kernel_modules" to valueListOf(
+                valueMapOf(
+                    "loader" to "kernelsu",
+                    "asset" to "kernel_modules/kernelsu/module.ko",
+                    "sha256" to "0".repeat(64),
+                    "size" to 1,
                 ),
             ),
         )
