@@ -4,7 +4,9 @@
 门禁均已完成。运行时缺陷已通过本地提交 `3da59d0c`、`4d07d2f` 修复，并由干净
 `4d07d2fa` 构建的 627 release 完成最终门禁。2026-12-15 新增 PICO APatch
 候选、固件专用 KernelPatch KO、AndroidPatch 安装和重启持久化门禁，并完成
-双候选 signed release 629 的两轮冷启动门禁。
+双候选 signed release 629 的两轮冷启动门禁。2026-12-15 新增同一 PICO
+profile 内的 KernelSU UAPI 6/7 双 KO 选择，`kernelsu` 候选按 `ksud --version`
+报告的 UAPI 精确匹配，不再用 `kernelsu` 代表下游兼容分支。
 
 来源：MiniMax-M4 子代理只读审查，以及本地对相关文件和调用链的复核。
 
@@ -291,11 +293,12 @@
 
 ## 需要决策
 
-- [x] **D1** 候选数组支持多个 loader，每个 loader 首批最多一个候选；PICO profile 现同时发布 KernelSU 与 APatch 候选。
-- [x] **D2** 不钉 KernelSU Manager 或 `ksud` 版本，按实际 `late-load --module` 能力阻断。版本号本身不参与判定；help 缺少 option、probe 失败或超时均在 W1 前 fail closed。
+- [x] **D1** 候选数组支持多个 loader。`kernelsu` 候选必须声明 `uapi`，同一 `(loader, uapi)` 只能有一个候选；`apatch` 不使用 `uapi`，保持单候选。PICO profile 现同时发布 KernelSU UAPI 6、KernelSU UAPI 7 与 APatch 候选。
+- [x] **D2** 不钉 KernelSU Manager APK 版本或 daemon 版本，按兼容契约阻断。`kernelsu` 候选使用 `ksud --version` 的 `(uapi: N)` 精确匹配；UAPI 缺失、不匹配、help 缺少 `--module`、probe 失败或超时均在 W1 前 fail closed。`apatch` 不使用 UAPI。
+  - 2026-12-15 双 UAPI 冷启动门禁通过：UAPI 6 Manager `32750`（boot ID `98afd1cc-d1e3-4e23-a05c-a2be911acd3b`）加载 `1b6c1970…`，UAPI 7 Manager `32775`（boot ID `d57b2417-e9b7-41c3-ac15-4c60d2ef8576`）加载 `60b1d2f9…`。两次均为 `seccomp=0`、`late-load exit=0`、`su` uid 0、SELinux `Enforcing`、pstore 为空且无内核 fault。
 - [x] **D3** Manager 身份校验失败时，只做事后诊断和 UI 提示，还是前置阻断。当前倾向不做 profile 运行时身份校验。
-  - 决议为不做 profile 运行时 Manager 包名、证书或 daemon 摘要校验。选择依据是已安装 daemon、loader 能力和 profile 候选，证书身份只作为 KO 构建与门禁证据。
-  - `ManagerScanner`、`RootLoadPlanResolver` 和 PICO 门禁继续验证实际 Manager 身份，避免把构建身份误当成通用运行时白名单。
+  - 决议为 profile 不保存也不预校验 Manager 证书或 daemon 摘要，证书身份只作为 KO 构建与门禁证据。
+  - profile 驱动的 `kernelsu` loader 只映射官方发布包 `me.weishu.kernelsu`；KernelSU PR 构建和下游 fork 不匹配该候选，继续走允许的 loader 默认路径。
 - [x] **D4** GPL-2.0 KO 随 fork APK 分发，还是独立下载。
   - 决议为随 fork APK 分发，保证开箱即用。APK asset 同时包含 KO、GPL-2.0 文本、NOTICE 和 SHA256SUMS。
   - 新增分发资产完整性测试，验证源码 commit、`MODULE_LICENSE("GPL")`、GPL 文本和 KO 摘要均随包存在。

@@ -2,24 +2,30 @@
 
 # PICO 4 Ultra 一键 root 内核模块打包计划（2026-12-11）
 
-状态：实现完成。PICO profile 现已同时提供 KernelSU 与 APatch 两个候选。
+状态：实现完成。PICO profile 现已同时提供 KernelSU UAPI 6、KernelSU UAPI 7
+与 APatch 三个候选。
 KernelSU direct/Zygote/Shizuku 路径已于 2026-12-11 完成真机门禁，并在
 2026-12-14 完成 signed release 门禁；APatch 候选已于 2026-12-15 通过冷启动
 加载、AndroidPatch 安装和重启持久化门禁，并在同日通过 signed release 629
-APK 的双 loader 冷启动门禁。
+APK 的双 loader 冷启动门禁。2026-12-15 又扩展为分别携带 KernelSU UAPI 6
+和 UAPI 7 两个模块。
 
 ## 已确认决策
 
 - profile 使用 `kernel_modules` 数组声明 loader 候选。
 - 候选是运行时替代项，一次运行最多选择一个候选并加载一个模块。
-- 同一个 loader ID 首批只允许一个候选。
+- KernelSU 候选必须提供正整数 `uapi`，且 `(loader, uapi)` 必须唯一。
+  APatch 不使用 UAPI selector，继续保持单候选。
 - profile 使用布尔字段 `fallback_to_loader_default` 控制没有匹配候选时是否调用 loader 默认路径。
 - 该字段缺省为 `true`，保持 GKI 和现有 profile 的管理器默认行为。
 - 候选已经匹配但文件、大小或 SHA-256 无效时必须 fail closed，禁止静默回退。
-- 当前 PICO profile 声明 `kernelsu` 与 `apatch` 两个运行时替代候选，一次运行只选择一个匹配候选。
+- PICO profile 声明 KernelSU UAPI 6、KernelSU UAPI 7 与 APatch 三个运行时
+  替代候选，一次运行只选择一个匹配候选。
 - 自动选择保持 `ManagerScanner` 顺序。同时安装两类 Manager 时默认选择 KernelSU 系候选，用户显式选择 APatch 时才使用 APatch 候选。
+- profile 驱动的 `kernelsu` 候选只匹配官方发布包 `me.weishu.kernelsu`。
+  KernelSU PR 构建和下游 fork 在允许时走 loader 默认路径。
 - APatch 候选通过 `apd late-load --module` 加载固件专用 KernelPatch 模块。APatch Manager、`libapd.so` 和 AndroidPatch 用户态安装仍由用户管理。
-- profile 不校验 Manager 包名、Manager 证书或 daemon 摘要。
+- profile 不保存 Manager 包名、Manager 证书或 daemon 摘要。
 - 配套组合指 Manager、daemon 和 KO 使用同一源码基线，KO 编译进目标 Manager 的证书大小与摘要，kernel 与 daemon UAPI 一致，并通过 Manager appid 门禁。
 - 证书身份只属于 KO 构建和门禁记录，不进入 profile，也不由 LSPrivilege 在运行时预校验。
 - 不新增 `LSPRIVILEGE_MODULE_LOADER` 或其他模块配置环境变量。
@@ -43,12 +49,12 @@ APK 的双 loader 冷启动门禁。
 - I5 明确二进制打包契约。Kotlin 使用 `AssetManager.ACCESS_STREAMING` 打开 APK asset，`.ko` 条目以未压缩形式打包。I5 APK 中 KO 是 422208 字节的 `Stored` 条目。I5 APK SHA-256 为 `5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664`。
 - 最终 B3b 冷启动门禁的 boot ID 为 `11096ce3-ef4b-403d-a653-7fb8268ecd2f`，`kernelsu` 已加载，`su` 返回 uid 0，SELinux 为 `Enforcing`。
 - KernelSU 显式模块 PR #4054 仍为 `OPEN`、`BLOCKED`。当前首发使用配套 Manager、配套 `ksud` 和 PICO KO，不依赖该 PR 已合入。
-- 当前内存中和 Manager 内嵌的模块都是 `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`，大小为 422,208 字节，vermagic 为 `5.10.198-perf-g49587cd7a509-ab176 SMP preempt mod_unload modversions aarch64`，kernel version 32750，UAPI 6。
-- 当前安装的 Manager APK 为 `259932519500a7317df7bcece9089f924f39410ee204e6f119e1bbd7307028bf`，版本为 `32750` / `v3.3.1-70-g24d0b541`，package UID 为 10137。其 daemon 为 `62536f2a47b98846c48040632da0571477b3ca220a19f15d671b29242e997345`，UAPI 6。
+- UAPI 6 门禁时，内存中和 Manager 内嵌的模块都是 `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`，大小为 422,208 字节，vermagic 为 `5.10.198-perf-g49587cd7a509-ab176 SMP preempt mod_unload modversions aarch64`，kernel version 32750，UAPI 6。
+- UAPI 6 门禁使用的 Manager APK 为 `259932519500a7317df7bcece9089f924f39410ee204e6f119e1bbd7307028bf`，版本为 `32750` / `v3.3.1-70-g24d0b541`，package UID 为 10137。其 daemon 为 `62536f2a47b98846c48040632da0571477b3ca220a19f15d671b29242e997345`，UAPI 6。
 - 当前 Manager 证书为 `CN=NKU100 KernelSU PICO CN`，DER 大小 `0x316`，摘要 `483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551`。APK 与 KO 已统一到同一证书，内核证书缓冲区无需放宽。
 - 2026-12-11 的两轮冷启动门禁均为 `38/38` 通过，记录 `is_manager: 1`、`Crowning manager: uid=10137` 和 `manager_appid=10137`。Manager 身份已被内核识别。
 - `0ad81625125530104c8b20ea43328375c95bc7d9f1533e752304a6d71d43fcb8`、`b9a56c49e7e28bec3d603f9437d68873d09870f467ba6bbb86c659939ce40b04` 和 `95962b11aeef4dc8832d777448f86ccfb2369ab9ac7f7499b827113073d96e2e` 是 2026-12-03 的历史组合，不属于当前发布组合。
-- 当前候选已满足 ab176 布局、当前 Manager 身份、UAPI 6，并已作为 APK asset 接入 LSPrivilege。审查发现的问题项均已关闭。
+- 初版 UAPI 6 候选已满足 ab176 布局与 Manager 身份，并作为 APK asset 接入 LSPrivilege。审查发现的问题项均已关闭。
 - 最终发布检查 APK `1d84326739d35173da5278d9f5fdc0f847ba0a0cf7f8d6dfc061b9bb46e488e1` 已在 boot ID `d0a9e2c8-b8e4-4484-9b8c-e9914a6cd871` 上完成一次单击冷启动门禁，KernelSU、root、SELinux 和清理状态全部通过。
 - 2026-12-12 CR 加固后的 APK SHA-256 为
   `c5964380ece964b3404ee3d8907d1bd6c7de517ad688fac58b889133b6437031`，
@@ -80,6 +86,21 @@ APK 的双 loader 冷启动门禁。
   `b5fb9cf6-822d-4790-a85c-f3068dffd322`）和双 Manager 已安装时的自动选择
   冷启动门禁（boot ID `9ac68023-369a-4779-8233-a950ef6f1392`），自动模式
   按 `ManagerScanner` 顺序选择了 KernelSU。
+- 双 UAPI 更新把 UAPI 6 asset 重命名为
+  `kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko`，并新增
+  `kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi7.ko`，SHA-256 为
+  `60b1d2f92588560ea47c7d09e55d4ba36279c1c3b5e163e4b98c68579076c227`，
+  大小 `447584` 字节。UAPI 7 模块由 KernelSU
+  `45deccab55a5658c11156a186b459b1954b2c194` 基于同一套 PICO 内核与
+  Manager 证书固定值构建。LSPrivilege 在 W1 前探测 `ksud --version`，选择
+  `(uapi: N)` 精确匹配的候选。
+  2026-12-15 的两组干净冷启动门禁均通过：UAPI 6 Manager `32750` 选择
+  `1b6c1970…`（boot ID `98afd1cc-d1e3-4e23-a05c-a2be911acd3b`），UAPI 7
+  Manager `32775` 选择 `60b1d2f9…`（boot ID
+  `d57b2417-e9b7-41c3-ac15-4c60d2ef8576`）。两次运行最终均确认 `kernelsu`
+  Live、`su` uid 0、SELinux `Enforcing`、pstore 为空且无内核 fault 标记。
+  归档记录见
+  `docs/analysis/device-gates/PICO-DUAL-UAPI-01-20261215-cn-ab176-pass.md`。
 - root script 只在 Kotlin 没有提供 daemon 时执行 Manager 发现。PICO 运行中以选中的 `libksud.so` 为权威，脚本记录 `manager source=selected`，没有进入发现回退。
 
 ## 目标与约束
@@ -246,7 +267,8 @@ root script 从 `$1` 读取模块路径，再次校验大小和 SHA-256，然后
 
 ## Profile 模块契约
 
-`kernel_modules` 是内置 profile 的 loader 候选数组。`loader` 表示加载机制，不表示 Android Manager 包名。
+`kernel_modules` 是内置 profile 的 loader 候选数组。`loader` 表示用于候选
+匹配的内核模块兼容族，daemon 执行方式单独记录。
 
 最终 profile 块只能在门禁通过后填写。以下是字段形状示意，不是可提交的 profile。
 
@@ -256,18 +278,33 @@ fallback_to_loader_default = false
 kernel_modules = [
   {
     loader = "kernelsu"
-    asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko"
+    uapi = 6
+    asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko"
+    sha256 = "<final gated build SHA-256>"
+    size = <final gated build size>
+  }
+  {
+    loader = "kernelsu"
+    uapi = 7
+    asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi7.ko"
     sha256 = "<final gated build SHA-256>"
     size = <final gated build size>
   }
 ]
 ```
 
-`sha256` 和 `size` 必须来自同一个门禁通过的文件。当前候选为 `1b6c1970…`、422,208 字节。不得填入历史上的 `eb4c4df4…`、`977fdb0e…`、`01d689f2…` 或 `0ad81625…`。
+`sha256` 和 `size` 必须来自同一个门禁通过的文件。当前 KernelSU 候选为
+`1b6c1970…`（422,208 字节，UAPI 6）和 `60b1d2f9…`（447,584 字节，UAPI 7）。
+不得填入历史上的 `eb4c4df4…`、`977fdb0e…`、`01d689f2…` 或 `0ad81625…`。
 
 `fallback_to_loader_default` 是严格布尔值，缺省为 `true`。`true` 允许没有匹配候选时调用 loader 默认路径，`false` 要求当前 loader 必须找到候选。该字段只处理“没有候选”，不处理候选校验失败。
 
-`loader` 是可扩展的小写 token。首个实现的路径是 `kernelsu`。`asset` 必须匹配 `kernel_modules/<loader>/[A-Za-z0-9._-]+\.ko`，目录段必须等于候选的 loader ID，且不得包含路径穿越或符号链接。`sha256` 必须包含 64 个小写十六进制字符。`size` 必须在 1 字节到 8 MiB 之间。
+`loader` 是可扩展的小写 token，当前实现取值为 `kernelsu` 和 `apatch`。
+每个 `kernelsu` 候选必须提供正整数 `uapi`；LSPrivilege 执行
+`ksud --version` 并匹配 `(uapi: N)`。`apatch` 不得提供 `uapi`。
+`asset` 必须匹配 `kernel_modules/<loader>/[A-Za-z0-9._-]+\.ko`，目录段必须
+等于候选的 loader ID，且不得包含路径穿越或符号链接。`sha256` 必须包含
+64 个小写十六进制字符。`size` 必须在 1 字节到 8 MiB 之间。
 
 profile 不包含 Manager package、Manager certificate 或 daemon SHA-256。
 
@@ -320,7 +357,7 @@ KO 是固件专用运行时组件，不是通用 profile 几何，也不是用�
 | 文件 | 改动 | 原因 |
 |---|---|---|
 | `app/src/main/assets/kernel_profiles/5.10.198-perf-g49587cd7a509-ab176.conf` | 增加内置 `kernel_modules` 和 fallback | 让内置 profile 成为候选选择权威 |
-| `app/src/main/assets/kernel_modules/kernelsu/android12-5.10-pico-ab176.ko` | 加入当前候选模块 | 去除对 Manager 同目录布局的依赖 |
+| `app/src/main/assets/kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko`、`android12-5.10-pico-ab176-uapi7.ko` | 加入 UAPI 6 和 UAPI 7 候选模块 | 去除对 Manager 同目录布局的依赖，并同时支持两代 KernelSU UAPI |
 | `app/src/main/assets/kernel_modules/NOTICE.md` | 记录源码、补丁、许可证和工具链 | 满足再分发与可复现要求 |
 | `app/src/main/assets/kernel_modules/SHA256SUMS` | 记录 APK 内模块摘要 | 让 APK 检查可机械验证 |
 | `profile-core/src/main/kotlin/org/lsposed/lsprivilege/data/profile/ProfileResolver.kt` | 接受并校验两个内置字段 | 避免内置 profile 被当作未知字段拒绝 |
@@ -395,8 +432,10 @@ built-in profile
 不变量：
 
 - profile 可以省略 `kernel_modules`，此时保持现有默认路径。
-- 同一 loader ID 首批至多一个候选。
 - 未支持的 loader ID 使 profile 无效。
+- 每个 KernelSU 候选必须提供 `uapi`，且 `(loader, uapi)` 必须唯一。
+  UAPI 缺失或不匹配都视为没有匹配候选。
+- `apatch` 保持单候选，且不接受 `uapi`。
 - 候选只能从 APK 内与自身 loader 相同的目录选择 asset。
 - 匹配候选的模块未校验或缺失时不能运行。
 - 没有匹配候选且 fallback 为 `false` 时禁止继续执行。

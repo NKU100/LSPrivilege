@@ -2,25 +2,31 @@ English | [简体中文](pico-bundled-kernel-module-plan_ZH.md)
 
 # PICO 4 Ultra one-click root module packaging plan (2026-12-11)
 
-Status: implementation complete. The PICO profile now ships both KernelSU and
-APatch candidates. The KernelSU direct/Zygote/Shizuku paths passed device gates
+Status: implementation complete. The PICO profile now ships KernelSU UAPI 6,
+KernelSU UAPI 7, and APatch candidates. The KernelSU direct/Zygote/Shizuku paths passed device gates
 on 2026-12-11 and the signed release gate on 2026-12-14. The APatch candidate
 passed cold-boot loading, AndroidPatch installation, and reboot persistence
 gates on 2026-12-15, and the signed release 629 APK passed clean dual-loader
-cold boots on the same day.
+cold boots on the same day. On 2026-12-15 the profile was extended to carry
+separate KernelSU UAPI 6 and UAPI 7 modules.
 
 ## Confirmed decisions
 
 - Profiles declare loader candidates in a `kernel_modules` array.
 - Candidates are runtime alternatives. One run selects at most one candidate and loads one module.
-- A loader ID may appear at most once in the initial candidate contract.
+- KernelSU candidates require a positive `uapi`, and `(loader, uapi)` must be
+  unique. APatch has no UAPI selector and remains single-candidate.
 - The boolean `fallback_to_loader_default` controls whether a missing matching candidate invokes the loader's default path.
 - The field defaults to `true`, preserving manager-default behavior for GKI and existing profiles.
 - A matched candidate with a missing file, wrong size, or wrong SHA-256 fails closed. Silent fallback is prohibited.
-- The current PICO profile declares two runtime alternatives, a `kernelsu` candidate and an `apatch` candidate. One run selects one matching candidate.
+- The PICO profile declares three runtime alternatives: KernelSU UAPI 6,
+  KernelSU UAPI 7, and APatch. One run selects one matching candidate.
 - Automatic selection keeps the `ManagerScanner` order, so an installation with both Manager families selects the KernelSU-family candidate unless the user explicitly selects APatch.
+- Profile-driven `kernelsu` candidates match only the official release package
+  `me.weishu.kernelsu`. KernelSU PR builds and downstream forks use the
+  loader-default path when allowed.
 - The APatch candidate loads a firmware-specific KernelPatch module through `apd late-load --module`. The APatch Manager, `libapd.so`, and AndroidPatch userspace installation remain user-managed.
-- Profiles do not validate the Manager package, Manager certificate, or daemon digest.
+- Profiles do not store the Manager package, Manager certificate, or daemon digest.
 - A paired set means that the Manager, daemon, and KO use one source baseline, the KO contains the target Manager certificate size and digest, kernel and daemon UAPI versions match, and the Manager appid gate passes.
 - Certificate identity belongs only to the KO build and gate record. It does not enter the profile and LSPrivilege does not pre-validate it at runtime.
 - No `LSPRIVILEGE_MODULE_LOADER` or other module-configuration environment variable is added.
@@ -57,12 +63,12 @@ cold boots on the same day.
   `5d3bdc0a0311775af1258dbf75bfcf80f1057a83a3ab631457eaeb85d3464664`.
 - The final B3b cold-boot gate used boot ID `11096ce3-ef4b-403d-a653-7fb8268ecd2f`, with `kernelsu` loaded, `su` returning uid 0, and SELinux `Enforcing`.
 - KernelSU explicit-module PR #4054 remains `OPEN` and `BLOCKED`. The current release uses the paired Manager, paired `ksud`, and PICO KO without depending on that PR being merged.
-- The module currently in memory and the module embedded in the Manager are both `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`, size 422,208 bytes, vermagic `5.10.198-perf-g49587cd7a509-ab176 SMP preempt mod_unload modversions aarch64`, kernel version 32750, UAPI 6.
-- The installed Manager APK is `259932519500a7317df7bcece9089f924f39410ee204e6f119e1bbd7307028bf`, version `32750` / `v3.3.1-70-g24d0b541`, package UID 10137. Its daemon is `62536f2a47b98846c48040632da0571477b3ca220a19f15d671b29242e997345`, UAPI 6.
+- At the UAPI 6 gate, the module in memory and the module embedded in the Manager were both `1b6c1970366d36cc11b82d0ed19eacccfcf52ebda66c00baabe4ca12e545c35d`, size 422,208 bytes, vermagic `5.10.198-perf-g49587cd7a509-ab176 SMP preempt mod_unload modversions aarch64`, kernel version 32750, UAPI 6.
+- The UAPI 6 gate used Manager APK `259932519500a7317df7bcece9089f924f39410ee204e6f119e1bbd7307028bf`, version `32750` / `v3.3.1-70-g24d0b541`, package UID 10137. Its daemon was `62536f2a47b98846c48040632da0571477b3ca220a19f15d671b29242e997345`, UAPI 6.
 - The current Manager certificate is `CN=NKU100 KernelSU PICO CN`, DER size `0x316`, digest `483fce18e3981356fe579f2f01ba7ac084239cd2426deafb4859eeca5f88a551`. The APK and KO now use the same certificate, so the kernel certificate buffer does not need enlarging.
 - Two cold-boot gates on 2026-12-11 passed `38/38`, recording `is_manager: 1`, `Crowning manager: uid=10137`, and `manager_appid=10137`. The kernel recognizes the Manager identity.
 - `0ad81625125530104c8b20ea43328375c95bc7d9f1533e752304a6d71d43fcb8`, `b9a56c49e7e28bec3d603f9437d68873d09870f467ba6bbb86c659939ce40b04`, and `95962b11aeef4dc8832d777448f86ccfb2369ab9ac7f7499b827113073d96e2e` form the historical 2026-12-03 set and are not part of the current release combination.
-- The candidate satisfies the ab176 layout, current Manager identity, and UAPI 6, and is already packaged as the APK asset. All reviewed follow-up items are closed.
+- The original UAPI 6 candidate satisfies the ab176 layout and Manager identity and is packaged as the APK asset. All reviewed follow-up items are closed.
 - The final release-check APK `1d84326739d35173da5278d9f5fdc0f847ba0a0cf7f8d6dfc061b9bb46e488e1` passed a one-tap cold-boot gate on boot ID `d0a9e2c8-b8e4-4484-9b8c-e9914a6cd871`, including KernelSU loading, root, SELinux restoration, and cleanup.
 - The 2026-12-12 CR-hardened APK has SHA-256
   `c5964380ece964b3404ee3d8907d1bd6c7de517ad688fac58b889133b6437031`.
@@ -100,6 +106,21 @@ cold boots on the same day.
   `b5fb9cf6-822d-4790-a85c-f3068dffd322`) and automatic selection with both
   Managers installed (boot ID `9ac68023-369a-4779-8233-a950ef6f1392`), where
   the profile selected KernelSU by ManagerScanner priority.
+- The dual-UAPI update renames the UAPI 6 asset to
+  `kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko` and adds
+  `kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi7.ko`, SHA-256
+  `60b1d2f92588560ea47c7d09e55d4ba36279c1c3b5e163e4b98c68579076c227`, size
+  `447584` bytes. The UAPI 7 module is built from KernelSU
+  `45deccab55a5658c11156a186b459b1954b2c194` against the same PICO kernels
+  and Manager certificate pin. LSPrivilege probes `ksud --version` before W1
+  and selects the candidate whose `uapi` matches `(uapi: N)`.
+  Clean dual-UAPI cold boots passed on 2026-12-15: UAPI 6 Manager `32750`
+  selected `1b6c1970…` (boot `98afd1cc-d1e3-4e23-a05c-a2be911acd3b`), and
+  UAPI 7 Manager `32775` selected `60b1d2f9…` (boot
+  `d57b2417-e9b7-41c3-ac15-4c60d2ef8576`). Both runs ended with `kernelsu`
+  Live, `su` uid 0, SELinux `Enforcing`, empty pstore, and no kernel fault
+  markers. The archived record is
+  `docs/analysis/device-gates/PICO-DUAL-UAPI-01-20261215-cn-ab176-pass.md`.
 - The root script uses Manager discovery only when Kotlin did not provide a daemon. For the PICO run, the selected `libksud.so` path remained authoritative and the script recorded `manager source=selected` with no discovery fallback.
 
 ## Goals and constraints
@@ -271,7 +292,9 @@ This design does not require root to read an app-private path and does not embed
 
 ## Profile module contract
 
-`kernel_modules` is a loader candidate array in a built-in profile. `loader` identifies the loading mechanism, not the Android Manager package.
+`kernel_modules` is a loader candidate array in a built-in profile. `loader`
+identifies the kernel-module compatibility family used for candidate matching.
+Daemon execution is tracked separately.
 
 The final profile block may be filled only after the gate passes. The following shape is illustrative and is not a committable profile.
 
@@ -281,18 +304,36 @@ fallback_to_loader_default = false
 kernel_modules = [
   {
     loader = "kernelsu"
-    asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176.ko"
+    uapi = 6
+    asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko"
+    sha256 = "<final gated build SHA-256>"
+    size = <final gated build size>
+  }
+  {
+    loader = "kernelsu"
+    uapi = 7
+    asset = "kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi7.ko"
     sha256 = "<final gated build SHA-256>"
     size = <final gated build size>
   }
 ]
 ```
 
-`sha256` and `size` must come from the same gate-passing file. The current candidate is `1b6c1970…`, 422,208 bytes. Do not use the historical `eb4c4df4…`, `977fdb0e…`, `01d689f2…`, or `0ad81625…`.
+`sha256` and `size` must come from the same gate-passing file. The current
+KernelSU candidates are `1b6c1970…` (422,208 bytes, UAPI 6) and `60b1d2f9…`
+(447,584 bytes, UAPI 7). Do not use the historical `eb4c4df4…`, `977fdb0e…`,
+`01d689f2…`, or `0ad81625…`.
 
 `fallback_to_loader_default` is a strict boolean and defaults to `true`. `true` allows the loader's default path when no candidate matches. `false` requires a candidate for the selected loader. The field handles only the absence of a candidate and never masks a candidate validation failure.
 
-`loader` is an extensible lowercase token. The first implemented path is `kernelsu`. `asset` must match `kernel_modules/<loader>/[A-Za-z0-9._-]+\.ko`, and the directory segment must equal the candidate's loader ID. Path traversal and symlinks are invalid. `sha256` must contain 64 lowercase hexadecimal characters. `size` must be between 1 byte and 8 MiB.
+`loader` is an extensible lowercase token. The implemented values are
+`kernelsu` and `apatch`. Every `kernelsu` candidate must provide a positive
+integer `uapi`; LSPrivilege runs `ksud --version` and matches `(uapi: N)`.
+`apatch` must not provide `uapi`. `asset` must match
+`kernel_modules/<loader>/[A-Za-z0-9._-]+\.ko`, and the directory segment must
+equal the candidate's loader ID. Path traversal and symlinks are invalid.
+`sha256` must contain 64 lowercase hexadecimal characters. `size` must be
+between 1 byte and 8 MiB.
 
 The profile does not contain a Manager package, Manager certificate, or daemon SHA-256.
 
@@ -345,7 +386,7 @@ The following paths implement the responsibility split for module selection and 
 | File | Change | Reason |
 |---|---|---|
 | `app/src/main/assets/kernel_profiles/5.10.198-perf-g49587cd7a509-ab176.conf` | Add built-in `kernel_modules` and fallback | Make the built-in profile the candidate-selection authority |
-| `app/src/main/assets/kernel_modules/kernelsu/android12-5.10-pico-ab176.ko` | Add the current candidate module | Remove the Manager-sibling layout dependency |
+| `app/src/main/assets/kernel_modules/kernelsu/android12-5.10-pico-ab176-uapi6.ko`, `android12-5.10-pico-ab176-uapi7.ko` | Add the UAPI 6 and UAPI 7 candidate modules | Remove the Manager-sibling layout dependency and support both KernelSU UAPI generations |
 | `app/src/main/assets/kernel_modules/NOTICE.md` | Record source, patch, licenses, and toolchain | Satisfy redistribution and reproducibility requirements |
 | `app/src/main/assets/kernel_modules/SHA256SUMS` | Record the packaged module digest | Make APK inspection mechanically checkable |
 | `profile-core/src/main/kotlin/org/lsposed/lsprivilege/data/profile/ProfileResolver.kt` | Accept and validate both built-in fields | Prevent built-in profiles from being rejected as unknown fields |
@@ -420,7 +461,9 @@ built-in profile
 Invariants:
 
 - A profile may omit `kernel_modules`, preserving the existing default path.
-- A loader ID has at most one candidate in the initial contract.
+- Every KernelSU candidate requires `uapi`, and `(loader, uapi)` must be
+  unique. A missing or mismatched UAPI is not a candidate match.
+- `apatch` is single-candidate and does not accept `uapi`.
 - An unsupported loader ID invalidates the profile.
 - A candidate selects an asset only from its own loader directory.
 - A matched candidate cannot run with an unverified or missing module.
@@ -453,7 +496,7 @@ After KernelSU PR #4054 merges, the paired `ksud` can be replaced with the upstr
 | Batch | Command or observation | Expected result |
 |---|---|---|
 | Profile parsing | `./gradlew :profile-core:test --tests '*ProfileResolverTest'` | Built-in fields are valid and imported/override fields are rejected |
-| Module plan | `./gradlew :app:testDebugUnitTest --tests '*KernelModulePlanTest'` | Candidates, duplicate loaders, boolean defaults, and invalid fields behave as specified |
+| Module plan | `./gradlew :app:testDebugUnitTest --tests '*RootLoadPlanResolverTest'` | Candidates, duplicate selectors, boolean defaults, and invalid fields behave as specified |
 | Editing isolation | `./gradlew :app:testDebugUnitTest --tests '*KernelModuleIsolationTest'` | Editing, saving, ordinary export, and user-profile export omit module fields |
 | Direct staging | `./gradlew :app:testDebugUnitTest --tests '*KernelModuleStagerTest'` | Size, digest, atomic write, missing asset, and cleanup pass |
 | Shizuku staging | `./gradlew :app:testDebugUnitTest --tests '*KernelModuleTransferTest'` | Daemon, metadata, PFD, and shell-owned file agree |
