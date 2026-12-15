@@ -23,6 +23,7 @@ tree or uncommitted changes describe that run, not the current checkout.
 | [PICO-RELEASE-01](PICO-RELEASE-01-20261214-cn-ab176-pass.md) | Clean signed release APK 627, recommendation propagation, and invalid-override recovery | PASS |
 | [PICO-APATCH-01](PICO-APATCH-01-20261215-cn-ab176-pass.md) | APatch KernelPatch KO, AndroidPatch installation, reboot persistence, and signed release 629 dual-loader cold boots | PASS |
 | [PICO-DUAL-UAPI-01](PICO-DUAL-UAPI-01-20261215-cn-ab176-pass.md) | KernelSU UAPI 6 and UAPI 7 candidate selection across two clean cold boots | PASS |
+| [PICO-DUAL-UAPI-02](PICO-DUAL-UAPI-02-20261215-cn-ab176-pass.md) | Signed release 632 UAPI 6 and UAPI 7 cold boots | PASS |
 
 ## Evidence handling
 
